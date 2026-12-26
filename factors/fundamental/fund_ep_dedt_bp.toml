@@ -1,0 +1,10 @@
+# 扣非盈利收益率与账面市值比复合估值因子（基本面估值族系）
+# 金融假设：扣非净利润/总市值（EP_dedt）剔除非经常性损益干扰，与净资产/总市值（BP）等权合成，
+# 两个子项均为 Amount/Amount 无量纲比率，兼具盈利安全边际与资产底线保护且换手极低。
+
+[steps]
+ep_dedt = "safe_div(fin_profit_dedt_ttm, cap)"
+bp = "safe_div(fin_equity, cap)"
+r_ep = "fill_nan(cs_rank(ep_dedt), 0.5)"
+r_bp = "fill_nan(cs_rank(bp), 0.5)"
+output = "mul(add(r_ep, r_bp), 0.5)"

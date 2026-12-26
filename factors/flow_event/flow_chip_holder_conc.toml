@@ -1,0 +1,8 @@
+# 筹码集中度与低质押稳健因子（筹码事件族系）
+# 金融假设：股东户数下降（-evt_holder_num_chg）反映筹码向机构/主力集中，
+# 叠加低股权质押比例（-evt_pledge_ratio）规避流动性与大股东强平风险。
+
+[steps]
+r_holder = "fill_nan(cs_rank(neg(evt_holder_num_chg)), 0.5)"
+r_pledge = "fill_nan(cs_rank(neg(fill_nan(evt_pledge_ratio, 0.0))), 0.5)"
+output = "add(mul(r_holder, 0.6), mul(r_pledge, 0.4))"

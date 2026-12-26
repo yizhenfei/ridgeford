@@ -1,0 +1,12 @@
+# 20日超大单拥挤反转因子（资金流族系，演进自 #66235）
+# 金融假设：A股超大单短期集中净流入常反映游资追涨/短期交易拥挤，机构真实建仓则倾向于拆单温和吸筹；
+# 取超大单净流入占流通市值比的20日均值之相反数（负向拥挤反转），采用20日等权均值进一步压降换手。
+
+[params]
+win = 20
+
+[steps]
+elg_net = "sub(mf_buy_elg_amount, mf_sell_elg_amount)"
+elg_cap_ratio = "safe_div(elg_net, circ_cap)"
+elg_avg = "ts_mean(elg_cap_ratio, win)"
+output = "cs_rank(neg(elg_avg))"

@@ -1,0 +1,7 @@
+# 业绩成长动量因子：净利润同比 + 营收同比（基本面成长族系）
+# 金融假设：盈利与营收同步高速扩张的公司具备更强的基本面景气度与业绩超预期惯性。
+
+[steps]
+r_np = "fill_nan(cs_rank(fin_net_profit_yoy), 0.5)"
+r_rev = "fill_nan(cs_rank(fin_revenue_yoy), 0.5)"
+output = "add(mul(r_np, 0.6), mul(r_rev, 0.4))"

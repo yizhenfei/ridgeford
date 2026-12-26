@@ -1,0 +1,10 @@
+# 20日日内量价相关性因子（基于 id_corr_ret_vol）
+# 金融假设：日内收益与成交量高度正相关往往对应脉冲式放量追涨，后续易均值回归；
+# 持续偏低或负相关的标的筹码承接更稳健，20日均值控制换手。
+
+[params]
+win = 20
+
+[steps]
+corr_avg = "ts_mean(id_corr_ret_vol, win)"
+output = "cs_rank(neg(corr_avg))"

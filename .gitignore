@@ -1,0 +1,25 @@
+# QSuite local SDK cache & build artifacts
+.qsuite/sdk/
+target/
+**/target/
+strategies/**/Cargo.lock
+
+# Raw exports & temporary reports
+reports/raw/
+reports/*.csv
+reports/*.parquet
+
+# Python / OS / Editor
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Credentials & secrets (NEVER commit)
+.env
+.env.*
+client.toml
+*.pem
+*.key
+*secret*
+*token*

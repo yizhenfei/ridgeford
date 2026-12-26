@@ -1,0 +1,9 @@
+# 盈利质量因子：扣非 ROE + 经营现金流资产回报率（基本面质量族系）
+# 金融假设：高扣非 ROE 且由真实经营现金流支撑（OCF_TTM / TotalAssets）的公司盈利质量更高、
+# 长期超额收益更稳健，且低频财务更新具备天然低换手优势。
+
+[steps]
+ocf_roa = "safe_div(fin_ocf_ttm, fin_total_assets)"
+r_roe = "fill_nan(cs_rank(fin_roe_dt), 0.5)"
+r_ocf = "fill_nan(cs_rank(ocf_roa), 0.5)"
+output = "mul(add(r_roe, r_ocf), 0.5)"

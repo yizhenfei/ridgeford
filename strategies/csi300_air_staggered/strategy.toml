@@ -1,0 +1,9 @@
+description = "Ridgeford CSI300 Air-Enhanced v1 纯股票5日分桶滚动策略（ABI v6，零期货零债券零ETF零择时）"
+market = "cn_a"
+name = "csi300_air_staggered"
+source = "strategy.rs"
+
+[[factor_slots]]
+description = "主选股 Alpha 因子槽位"
+required = true
+slot = "alpha"

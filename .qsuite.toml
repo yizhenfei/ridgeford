@@ -1,0 +1,5 @@
+factors_dir = "factors"
+profile = "prod"
+sdk_dir = ".qsuite/sdk/qsuite-strategy-sdk"
+strategies_dir = "strategies"
+study = "22"

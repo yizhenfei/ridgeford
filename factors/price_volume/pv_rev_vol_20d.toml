@@ -1,0 +1,13 @@
+# 20日波动率调整反转因子（5日平滑控制换手）
+# 金融假设：A股中短期收益呈现显著反转效应，按20日波动率缩放并做5日移动平滑以降低日频换手拖累。
+
+[params]
+ret_win = 20
+smooth_win = 5
+
+[steps]
+ret1 = "ts_ret(close, 1)"
+ret_n = "ts_ret(close, ret_win)"
+vol_n = "ts_std(ret1, ret_win)"
+adj_rev = "neg(safe_div(ret_n, vol_n))"
+output = "ts_mean(cs_rank(adj_rev), smooth_win)"

@@ -1,0 +1,10 @@
+# 20日日内聪明钱吸筹因子（基于 id_smart_vwap_ratio）
+# 金融假设：高信息含量分钟的成交均价低于全天 VWAP（id_smart_vwap_ratio 偏低）时，
+# 反映知情资金温和低位吸筹而非高位追涨，20日均值可有效稳定信号并控制换手。
+
+[params]
+win = 20
+
+[steps]
+smart_avg = "ts_mean(id_smart_vwap_ratio, win)"
+output = "cs_rank(neg(smart_avg))"
