@@ -3,7 +3,7 @@
 本仓库承载岭渡基金（Ridgeford）A 股多因子绝对收益核心产品的因果筛选配置、Rust 策略、回测归因脚本、研究纪律与架构蓝图，通过远程 `qsuite` CLI 对接生产环境 `qsuited` 开展研究。
 
 - **一代历史基线**：Study `22`（`ridgeford_csi300_air_v1`）已完成 `M1–M4` 样本内研发并**逻辑封存为只读对照基线**（严禁对其执行任何 QSuite 写操作）。
-- **二代架构重构**：全面升级方案见 **[docs/v2-absolute-return-blueprint.md](docs/v2-absolute-return-blueprint.md)**（确立拒绝全风格硬清零中性化与「长窗收缩 Beta vs 严格成分匹配对冲」双对冲同台实证）与 **[docs/roadmap.md](docs/roadmap.md)**。
+- **二代架构重构**：全面升级方案见 **[docs/v2-absolute-return-blueprint.md](docs/v2-absolute-return-blueprint.md)**（确立拒绝全风格硬清零中性化，主线正式聚焦机制 A「温和去极端低波 `|corr_vol| <= 0.25` + 温和市值均衡 + `120–250d` 长窗贝叶斯收缩 Beta 对冲」，机制 B 严格成分匹配对冲保留于 `TODO / Future Backlog` 供后续独立探索）与 **[docs/roadmap.md](docs/roadmap.md)**。
 
 ## 1. 产品定位与核心研究铁律
 
@@ -30,7 +30,7 @@ ridgeford/
 │   └── factor_sets/                  # 因果滚动正交因子集筛选 spec JSON（可复现）
 ├── docs/
 │   ├── research-discipline.md        # 核心研究纪律（铁律一禁手写因子、铁律二留出信息禁入库与 rg 脱敏门禁）
-│   ├── v2-absolute-return-blueprint.md # 二代绝对收益重构蓝图（拒绝全风格硬清零、双对冲架构同台实证、数学推导与门禁）
+│   ├── v2-absolute-return-blueprint.md # 二代绝对收益重构蓝图（拒绝全风格硬清零、聚焦机制 A 长窗收缩 Beta 主线、机制 B 归入 Backlog）
 │   ├── roadmap.md                    # 产品契约、一代封存基线归档与 v2-M0..M4 推进路线
 │   ├── study-v1-spec.md              # 一代 Study 22 配置快照与 CLI/平台约束记录
 │   ├── baseline-audit.md             # 2026-12-26 存量资产只读基线审计归档（已按铁律二脱敏）
