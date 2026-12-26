@@ -1,4 +1,4 @@
-description = "Ridgeford CSI300 Air-Enhanced v1 纯股票5日分桶滚动策略（ABI v6，支持沪深300行业配平/成分股核心锚定与双槽位净额轧差，零期货零债券零ETF零择时）"
+description = "Ridgeford 绝对收益/空气指增纯股票5日分桶滚动策略 v1.2.0（ABI v6，支持因果反波动率加权、组合级目标波动率仓位管理与双槽位净额轧差，零期货零债券零ETF零择时）"
 market = "cn_a"
 name = "csi300_air_staggered"
 source = "strategy.rs"

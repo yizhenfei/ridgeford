@@ -1,0 +1,9 @@
+description = "Ridgeford 绝对收益多因子股票+极简低参股指期货（IF/IC）部分对冲策略 v1.0.0（ABI v6，零国债零ETF零趋势择时）"
+market = "cn_a"
+name = "ridgeford_abs_hedged"
+source = "strategy.rs"
+
+[[factor_slots]]
+description = "主选股 Alpha 因子槽位（Study 22 因果滚动组合）"
+required = true
+slot = "alpha"

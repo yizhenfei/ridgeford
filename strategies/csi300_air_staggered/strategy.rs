@@ -1,11 +1,11 @@
 use qsuite_strategy_sdk::*;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 const BENCHMARK_INDEX: &str = "000300.SH";
 
-/// Ridgeford CSI300 Air-Enhanced v1 纯股票 5 日分桶滚动策略参数（ABI v6）。
-/// 严格纯多头股票策略：零期货、零债券、零 ETF、零择时。
-/// v1.1.0 默认值与 v1.0.0 完全向后兼容；新增 3 项正交可选风控/集成控制项。
+/// Ridgeford 纯股票 5 日分桶滚动策略参数（ABI v6）。
+/// 严格纯多头股票策略：零期货、零债券、零 ETF、零方向择时。
+/// v1.2.0 新增参数默认全部关闭，与 v1.0.0 / v1.1.0（BT#1905）100% 向后兼容。
 #[derive(StrategyParams)]
 struct Params {
     #[param(default = 50, range = 5..=300, desc = "每子桶目标持仓标的数")]
@@ -61,6 +61,36 @@ struct Params {
         desc = "沪深300成分股核心锚定最低仓位占比（%，0=全市场自由空气指增；其余仓位保留全市场选股自由度）"
     )]
     bench_core_pct: usize,
+    #[param(
+        default = 0,
+        range = 0..=250,
+        desc = "因果个股反波动率加权回看窗口（交易日，0=沿用weight_mode默认等权；>0启用[0.5x,2.0x]夹紧反波加权）"
+    )]
+    inv_vol_lookback_days: usize,
+    #[param(
+        default = 0,
+        range = 0..=50,
+        desc = "组合级目标年化波动率（%，0=关闭满仓运行；仅用<=T-1历史波动率缩放总仓位，零方向择时）"
+    )]
+    target_vol_pct: usize,
+    #[param(
+        default = 20,
+        range = 5..=120,
+        desc = "目标波动率仓位管理的滚动已实现波动率回看窗口（交易日）"
+    )]
+    vol_lookback_days: usize,
+    #[param(
+        default = 40,
+        range = 0..=100,
+        desc = "启用目标波动率管理时的最低股票总仓位下限（%，占max_total_weight_bps）"
+    )]
+    min_exposure_pct: usize,
+    #[param(
+        default = 5,
+        range = 0..=30,
+        desc = "目标波动率仓位调整滞回死区（%，如5表示±5%仓位变化内不调仓以压制无效换手）"
+    )]
+    exposure_band_pct: usize,
 }
 
 struct Csi300AirStaggered {
@@ -78,6 +108,15 @@ struct Csi300AirStaggered {
     match_bench_sectors: bool,
     sector_dev_bps: i32,
     bench_core_pct: usize,
+    target_vol_pct: usize,
+    vol_lookback_days: usize,
+    min_exposure_pct: usize,
+    exposure_band_pct: usize,
+    current_exposure: f64,
+    invested_ret_hist: VecDeque<f64>,
+    sum_exposure: f64,
+    exposure_days: usize,
+    min_obs_exposure: f64,
 }
 
 impl Default for Csi300AirStaggered {
@@ -97,6 +136,15 @@ impl Default for Csi300AirStaggered {
             match_bench_sectors: false,
             sector_dev_bps: 0,
             bench_core_pct: 0,
+            target_vol_pct: 0,
+            vol_lookback_days: 20,
+            min_exposure_pct: 40,
+            exposure_band_pct: 5,
+            current_exposure: 1.0,
+            invested_ret_hist: VecDeque::new(),
+            sum_exposure: 0.0,
+            exposure_days: 0,
+            min_obs_exposure: 1.0,
         }
     }
 }
@@ -679,8 +727,8 @@ impl Strategy for Csi300AirStaggered {
     fn metadata(&self) -> StrategyMeta {
         StrategyMeta {
             name: "csi300_air_staggered".into(),
-            version: "1.1.0".into(),
-            description: "Ridgeford CSI300 Air-Enhanced v1 纯股票5日分桶滚动策略（ABI v6，支持沪深300行业配平/成分股核心锚定与双槽位净额轧差，零期货零债券零ETF零择时）"
+            version: "1.2.0".into(),
+            description: "Ridgeford 绝对收益/空气指增纯股票5日分桶滚动策略（ABI v6，支持因果反波动率加权、组合级目标波动率仓位管理与双槽位净额轧差，零期货零债券零ETF零择时）"
                 .into(),
         }
     }
@@ -723,9 +771,23 @@ impl Strategy for Csi300AirStaggered {
         }
         pool_filter.validate()?;
 
-        let allocator = match params.weight_mode.as_str() {
-            "INV_VOL" => WeightAllocator::inv_vol(21),
-            _ => WeightAllocator::equal(),
+        let allocator = if params.inv_vol_lookback_days > 0 {
+            if params.inv_vol_lookback_days < 2 {
+                return Err("inv_vol_lookback_days must be 0 or >= 2".to_owned());
+            }
+            let min_obs = (params.inv_vol_lookback_days / 2).clamp(2, 20);
+            WeightAllocator::InvVol(InvVolConfig {
+                lookback: params.inv_vol_lookback_days,
+                min_obs,
+                clip_min: 0.5,
+                clip_max: 2.0,
+                floor_sigma: 0.005,
+            })
+        } else {
+            match params.weight_mode.as_str() {
+                "INV_VOL" => WeightAllocator::inv_vol(21),
+                _ => WeightAllocator::equal(),
+            }
         };
 
         let executor = ThreePassExecutor::new()
@@ -750,9 +812,18 @@ impl Strategy for Csi300AirStaggered {
         self.match_bench_sectors = params.match_bench_sectors;
         self.sector_dev_bps = params.sector_dev_bps;
         self.bench_core_pct = params.bench_core_pct;
+        self.target_vol_pct = params.target_vol_pct;
+        self.vol_lookback_days = params.vol_lookback_days;
+        self.min_exposure_pct = params.min_exposure_pct;
+        self.exposure_band_pct = params.exposure_band_pct;
+        self.current_exposure = 1.0;
+        self.invested_ret_hist.clear();
+        self.sum_exposure = 0.0;
+        self.exposure_days = 0;
+        self.min_obs_exposure = 1.0;
 
         ctx.info(&format!(
-            "csi300_air_staggered v1.1.0 init: top_k={}, buffer_k={}, buckets={}, max_sec={}%, max_single={}bps, max_total={}bps, min_amt={}w, min_cap={}y, mode={}, alpha_b_pct={}%, match_bench_sec={}, sec_dev={}bps, bench_core_pct={}%",
+            "csi300_air_staggered v1.2.0 init: top_k={}, buffer_k={}, buckets={}, max_sec={}%, max_single={}bps, max_total={}bps, min_amt={}w, min_cap={}y, mode={}, inv_vol_lb={}d, target_vol={}%, vol_lb={}d, min_exp={}%, exp_band={}%, alpha_b_pct={}%, match_bench_sec={}, sec_dev={}bps, bench_core_pct={}%",
             params.top_k,
             params.hold_buffer_k,
             params.rebalance_days,
@@ -762,6 +833,11 @@ impl Strategy for Csi300AirStaggered {
             params.min_avg_amount_wan,
             params.min_circ_cap_yi,
             params.weight_mode,
+            params.inv_vol_lookback_days,
+            params.target_vol_pct,
+            params.vol_lookback_days,
+            params.min_exposure_pct,
+            params.exposure_band_pct,
             params.alpha_b_weight_pct,
             params.match_bench_sectors,
             params.sector_dev_bps,
@@ -839,41 +915,131 @@ impl Strategy for Csi300AirStaggered {
             }
         }
 
-        let avail_bps = self
-            .max_total_weight_bps
+        // 组合级极简目标波动率仓位管理（严格仅使用 <= T-1 已记录的满仓股票组合日收益率序列）
+        let eff_max_total_bps = if self.target_vol_pct > 0 {
+            if self.invested_ret_hist.len() >= self.vol_lookback_days {
+                let rets: Vec<f64> = self.invested_ret_hist.iter().copied().collect();
+                if let Some(realized_vol) = stats::realized_vol_annualized(&rets)
+                    && realized_vol > 1e-6
+                {
+                    let target_vol = (self.target_vol_pct as f64) / 100.0;
+                    let min_exp = (self.min_exposure_pct as f64) / 100.0;
+                    let band = (self.exposure_band_pct as f64) / 100.0;
+                    let raw_exp = (target_vol / realized_vol).clamp(min_exp, 1.0);
+                    let hit_bound = (raw_exp <= min_exp + 1e-9
+                        && self.current_exposure > min_exp + 1e-9)
+                        || (raw_exp >= 1.0 - 1e-9 && self.current_exposure < 1.0 - 1e-9);
+                    if (raw_exp - self.current_exposure).abs() >= band || hit_bound {
+                        self.current_exposure = raw_exp;
+                    }
+                }
+            }
+            self.sum_exposure += self.current_exposure;
+            self.exposure_days += 1;
+            if self.current_exposure < self.min_obs_exposure {
+                self.min_obs_exposure = self.current_exposure;
+            }
+            ((f64::from(self.max_total_weight_bps) * self.current_exposure).round() as i32)
+                .clamp(0, self.max_total_weight_bps)
+        } else {
+            self.max_total_weight_bps
+        };
+
+        let avail_bps = eff_max_total_bps
             .saturating_sub(locked.locked_bps.max(0))
             .max(0);
-        if avail_bps == 0 {
+        if avail_bps == 0 && self.target_vol_pct == 0 {
             return Ok(());
         }
 
-        let blended = if use_b && !self.book_b.is_empty() {
-            let w_a = self.book_a.target_weights_bps();
-            let w_b = self.book_b.target_weights_bps();
-            let b_bps = (self.alpha_b_weight_pct as i32) * 100;
-            let a_bps = 10_000 - b_bps;
-            let mut netted = merge_weight_books_bps(&[(&w_a, a_bps), (&w_b, b_bps)], None)?;
-            netted.retain(|sym, w| *w > 0 && !locked.locked.contains(sym));
-            let sum: i64 = netted.values().map(|&w| i64::from(w)).sum();
-            if sum > i64::from(avail_bps) {
-                rescale_weights_to_bps(&mut netted, avail_bps);
-            }
-            netted
+        let final_targets = if avail_bps == 0 {
+            BTreeMap::new()
         } else {
-            if self.book_a.is_empty() {
-                return Ok(());
-            }
-            self.book_a.target_weights_bps_with_locked(
-                &locked.locked,
-                locked.locked_bps,
-                self.max_total_weight_bps,
-            )
+            let blended = if use_b && !self.book_b.is_empty() {
+                let w_a = self.book_a.target_weights_bps();
+                let w_b = self.book_b.target_weights_bps();
+                let b_bps = (self.alpha_b_weight_pct as i32) * 100;
+                let a_bps = 10_000 - b_bps;
+                let mut netted = merge_weight_books_bps(&[(&w_a, a_bps), (&w_b, b_bps)], None)?;
+                netted.retain(|sym, w| *w > 0 && !locked.locked.contains(sym));
+                let sum: i64 = netted.values().map(|&w| i64::from(w)).sum();
+                if sum > i64::from(avail_bps) {
+                    rescale_weights_to_bps(&mut netted, avail_bps);
+                }
+                netted
+            } else {
+                if self.book_a.is_empty() {
+                    return Ok(());
+                }
+                self.book_a.target_weights_bps_with_locked(
+                    &locked.locked,
+                    locked.locked_bps,
+                    eff_max_total_bps,
+                )
+            };
+            apply_single_weight_cap(&blended, self.max_single_weight_bps, avail_bps)
         };
 
-        let final_targets =
-            apply_single_weight_cap(&blended, self.max_single_weight_bps, avail_bps);
-
         self.executor.execute(ctx, &final_targets)?;
+        Ok(())
+    }
+
+    fn on_after_trading(&mut self, ctx: &mut AfterTradingContext<'_>) -> StrategyResult<()> {
+        if self.target_vol_pct == 0 {
+            return Ok(());
+        }
+        // 严格盘后记录当日满仓（100% 股票篮子）收益率，供次日 on_bar_open 因果计算滚动波动率，
+        // 避免低仓位期间现金稀释账户波动率引发的仓位震荡反馈环。
+        let mut weighted_ret = 0.0_f64;
+        let mut weight_sum = 0.0_f64;
+        for pos in ctx.positions() {
+            if !pos.total_qty.is_positive() {
+                continue;
+            }
+            let Some(bar) = ctx.bar(pos.symbol) else {
+                continue;
+            };
+            if bar.trade_status != TradeStatus::Trading {
+                continue;
+            }
+            let (Some(close), Some(pre_close)) = (bar.close_opt(), bar.pre_close_opt()) else {
+                continue;
+            };
+            let (c, pc) = (close.raw(), pre_close.raw());
+            if c <= 0 || pc <= 0 {
+                continue;
+            }
+            let mv = pos.market_value.to_f64();
+            if mv <= 0.0 || !mv.is_finite() {
+                continue;
+            }
+            let r = (c - pc) as f64 / pc as f64;
+            weighted_ret += mv * r;
+            weight_sum += mv;
+        }
+        if weight_sum > 0.0 {
+            let port_ret = weighted_ret / weight_sum;
+            if port_ret.is_finite() {
+                self.invested_ret_hist.push_back(port_ret);
+                while self.invested_ret_hist.len() > self.vol_lookback_days {
+                    self.invested_ret_hist.pop_front();
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn on_finish(&mut self, ctx: &mut FinishContext<'_>) -> StrategyResult<()> {
+        if self.target_vol_pct > 0 && self.exposure_days > 0 {
+            let mean_exp = self.sum_exposure / (self.exposure_days as f64);
+            ctx.info(&format!(
+                "vol_target summary: target_vol={}%, days={}, mean_exposure={:.2}%, min_exposure={:.2}%",
+                self.target_vol_pct,
+                self.exposure_days,
+                mean_exp * 100.0,
+                self.min_obs_exposure * 100.0
+            ));
+        }
         Ok(())
     }
 }
