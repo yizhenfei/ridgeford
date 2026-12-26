@@ -1,7 +1,8 @@
 # Ridgeford 沪深 300 全市场空气指增（v1）推进路线与 Study 契约
 
-- **版本**：v1.0（2026-12-26 已批准，进入 M1 执行）
+- **版本**：v1.1（2026-12-26 修订：正式落盘「禁止手写因子」研究纪律，M2 对齐平台因果滚动正交因子集筛选与自动化挖掘缺口评估）
 - **绑定课题**：Study `22`（`ridgeford_csi300_air_v1`）
+- **核心纪律**：详见 [research-discipline.md](research-discipline.md)
 - **定位来源**：已拍板的 5 项产品定位 + QSuite / `ridgeford` 只读基线审计报告（见 [baseline-audit.md](baseline-audit.md)）
 
 ---
@@ -42,6 +43,12 @@
    - 服务端 SDK 为 **`ABI v6`（`sdk-v6-162ff589cdaef4d3`）**；所有新策略开发前须执行 `qsuite sdk sync` 并通过本地 `cargo check --offline`。
    - `security_ownership` 表当前为 `false`，但 DSL 仍暴露 `is_soe`、`is_central_soe`、`is_local_soe`、`is_private`、`own_change_days` 5 个空字段（覆盖率 `0.0`），本课题 **严禁引用**。
 
+6. **核心研究纪律：禁止研究员 / Agent 手写因子（防前视偏差，详见 [research-discipline.md](research-discipline.md)）**：
+   - **禁止手写红线**：拒绝研究员或 Agent 手写因子公式，防止站在 2026 视角引入隐性前视偏差。
+   - **唯一合规因子来源**：① QSuite 平台自动化 LLM / GP 挖掘（受靶场与发现水印约束）；② QSuite 平台建立因子集时的因果滚动正交筛选（强制 `exclude_sources: ["manual"]` 与 `max_discovery_end_date: "2024-12-31"` 防火墙）。
+   - **缺口处置**：现有挖掘或筛选功能无法满足特定方向需求时，沉淀量化证据并向平台提需求，严禁绕过纪律手写凑数。
+   - **M1 历史边界**：M1 的 8 个 `manual` 起步因子仅作全链路冒烟与 Baseline v0 参照，自 M2 起全部排除。
+
 ---
 
 ## 3. 首个正式 Study 契约规格（Study `22`: `ridgeford_csi300_air_v1`）
@@ -73,9 +80,9 @@
 - **交付**：初始化 `ridgeford` 脚手架、`qsuite sdk sync`（对齐 `sdk-v6`）、创建并锁定正式 Study `22`（`ridgeford_csi300_air_v1`）、建设 6–8 个正交起步因子与 `baseline_v0_core` 因子集、跑通零调参滚动线性组合、实现并编译 ABI v6 纯股票 5 日分桶滚动策略 `csi300_air_staggered`、跑通 5,000 万 & 1 亿两档 Baseline v0 真实成本回测与全量归因，并将初始提交推送至 `origin/main`。
 - **门禁**：本地 `cargo check --offline` 零报错；远端编译与回测成功；Study 22 Segment 2 确认 `LOCKED`；输出首份样本内 Baseline 归因表（含 `000300.SH` 与 `H00300.CSI` 对照附注）。
 
-### M2｜多维低相关因子体系与因果滚动因子集
-- **交付**：按三大独立假设族系建设因子并严格记谱系入库（`price_volume` 含 `id_*` 日内聚合、`fundamental` 估值质量成长、`flow_event` 资金流两融与筹码事件；**禁用 5 个 `security_ownership` 空表字段**）。经去冗余精选构建 ≥8 个因果滚动时间切片因子集（`slices >= 8`）。
-- **门禁**：主力因子日单边换手受控（`≤ 12%`）；族系间相关性可控；监控 `corr_size`、`corr_liq`、`corr_vol`。
+### M2｜平台因果滚动正交因子集筛选与自动化挖掘缺口评估
+- **交付**：正式落盘 [research-discipline.md](research-discipline.md) 固化禁手写红线；在 Study `22`（Segment 1，严锁 Seg2）下通过 **QSuite 平台因果滚动正交因子集筛选（强制 `exclude_sources: ["manual"]`、`max_discovery_end_date: "2024-12-31"`、`round_trip_cost_bps: 35.0`、换手/流动性/波动率护栏）** 构建低换手多切片因子集（零手写因子），完成零调参滚动线性组合、真实成本 5,000 万 / 1 亿对照回测与换手压降消融；同时审计筛选结果底层字段族系分布及平台按族系筛选 / 定向 LLM 挖掘能力缺口，沉淀量化提单证据。
+- **门禁**：零新增手写 `.toml` 因子；因子集与组合严守发现水印与 `sector_size` 中性化；相对 M1 Baseline v0 验证扣费后净超额、IR 与换手改善；完整记录平台筛选与自动化挖掘缺口证据。
 
 ### M3｜多模型因子合成与严格消融
 - **交付**：在同一因果滚动因子集上，以零调参滚动线性（`equal_rank` / `winsor_zscore` / `ridge`）为基准，对照滚动 LightGBM 与可选尾部排雷槽位完成系统消融实验。

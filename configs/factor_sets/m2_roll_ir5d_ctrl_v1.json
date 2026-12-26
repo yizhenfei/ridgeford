@@ -1,0 +1,28 @@
+{
+  "accepted_only": false,
+  "exclude_sources": [
+    "manual"
+  ],
+  "max_discovery_end_date": "2024-12-31",
+  "exact_orthogonal": true,
+  "round_trip_cost_bps": 35.0,
+  "min_coverage": 0.75,
+  "max_tie_ratio": 0.20,
+  "min_corr_size": -0.15,
+  "min_corr_liq": -0.30,
+  "max_abs_corr_vol": 0.40,
+  "max_abs_rank_corr": 0.55,
+  "sort_by": "top5_ir_5d",
+  "max_two_sided_turnover": 0.30,
+  "max_factors": 40,
+  "min_top5_ir_5d": 0.6,
+  "rolling": {
+    "auto_import_global": true,
+    "eval_horizon": 5,
+    "head_quantile": 0.05,
+    "window_bars": 484,
+    "step_bars": 242,
+    "max_replacements": 10,
+    "watermark_mode": "segment_end"
+  }
+}
