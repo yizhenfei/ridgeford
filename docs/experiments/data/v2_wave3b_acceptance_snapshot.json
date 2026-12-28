@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "wave": "3B",
+  "scope": "Study 24 Segment 1 only (2018-01-02..2024-12-31); Seg2 strictly LOCKED",
+  "preflight": {
+    "qsuite_binaries": [
+      "~/.local/bin/qsuite"
+    ],
+    "client_build_id": "2d710ad8fa41-macos-aarch64",
+    "client_short_sha": "2d710ad8fa41",
+    "server_build_id": "2d710ad8fa41-linux-x86_64",
+    "protocol_version": 50,
+    "study_id": 24,
+    "study_name": "ridgeford_abs_v2",
+    "fee_bps": 15.0,
+    "neutralize": "sector_size",
+    "benchmark": "H00300.CSI",
+    "universe": "all-stock",
+    "holdout_policy": "rolling_continuation",
+    "ignore_discovery_watermark": false,
+    "current_segment_seq": 1,
+    "seg2_unlocked_at": null,
+    "study_accepted_expr_count": 0,
+    "study_evaluated_expr_count": 864,
+    "study_total_factor_count": 976
+  },
+  "verdicts": {
+    "gate_a_overall": "PASS",
+    "gate_a1_fs91_parity_and_combine": "PASS",
+    "gate_a2_include_ids_dual_state": "PASS",
+    "gate_a2_parent_set_inheritance": "CONDITIONAL PASS",
+    "gate_a2_non_regression_fs95_97": "PASS",
+    "gate_b_overall": "PASS",
+    "gate_b1a_net_top5_sort": "PASS",
+    "gate_b1b_status_draft_filter": "PASS",
+    "gate_b2a_eval_backfill_preview": "PASS",
+    "gate_b2b_combine_fee_and_idempotency": "PASS"
+  },
+  "gate_a": {
+    "fs91_baseline": {
+      "id": 91,
+      "name": "v2_m2_w3_sleeve_flow_event_acc_v3b",
+      "status": "ready",
+      "unique_factor_count": 79,
+      "slice_count": 8,
+      "mean_ir": 0.004554058472833091,
+      "arena4_total": 50,
+      "arena4_accepted": 4,
+      "arena4_rejected": 46,
+      "arena4_noise_ratio": 0.92,
+      "arena2_only_total": 23,
+      "arena2_only_accepted": 1,
+      "arena12_total": 6,
+      "arena12_accepted": 6,
+      "total_accepted": 11
+    },
+    "a1_parity_fs": {
+      "id": 98,
+      "name": "w3b_pr272_accept_only_parity_v1",
+      "status": "ready",
+      "build_task_id": 3397,
+      "unique_factor_count": 34,
+      "slice_count": 8,
+      "mean_ir": 0.4917254051916205,
+      "mean_fitness": 0.2320805159359254,
+      "mean_turnover": 0.059380974479571746,
+      "round_trip_cost_bps": null,
+      "neutralize": null,
+      "accepted_only": true,
+      "auto_import_global": true,
+      "max_discovery_end_date_observed": "2024-12-31",
+      "source_dist": {
+        "llm": 34
+      },
+      "arena_dist": {
+        "(1, 2)": 12,
+        "(2,)": 5,
+        "(4,)": 17
+      },
+      "arena4_total": 17,
+      "arena4_accepted": 17,
+      "arena4_rejected": 0,
+      "arena4_noise_ratio": 0.0,
+      "arena2_only_accepted": 5,
+      "arena2_only_rejected": 0,
+      "arena12_accepted": 12,
+      "arena12_rejected": 0,
+      "total_accepted_pct": 1.0,
+      "manual_violations": 0,
+      "excluded_field_group_violations": 0,
+      "empty_ownership_violations": 0,
+      "watermark_violations": 0,
+      "causal_violations": 0,
+      "slices": [
+        {
+          "slice_seq": 0,
+          "effective_date": "2018-01-02",
+          "window_start": "2015-12-31",
+          "window_end": "2017-12-22",
+          "factor_count": 9,
+          "replaced_count": 0,
+          "jaccard_prev": null,
+          "causal_ok": true
+        },
+        {
+          "slice_seq": 1,
+          "effective_date": "2018-12-28",
+          "window_start": "2016-12-28",
+          "window_end": "2018-12-20",
+          "factor_count": 7,
+          "replaced_count": 3,
+          "jaccard_prev": 0.3333333333333333,
+          "causal_ok": true
+        },
+        {
+          "slice_seq": 2,
+          "effective_date": "2019-12-27",
+          "window_start": "2017-12-25",
+          "window_end": "2019-12-19",
+          "factor_count": 12,
+          "replaced_count": 6,
+          "jaccard_prev": 0.46153846153846156,
+          "causal_ok": true
+        },
+        {
+          "slice_seq": 3,
+          "effective_date": "2020-12-28",
+          "window_start": "2018-12-21",
+          "window_end": "2020-12-18",
+          "factor_count": 12,
+          "replaced_count": 7,
+          "jaccard_prev": 0.2631578947368421,
+          "causal_ok": true
+        },
+        {
+          "slice_seq": 4,
+          "effective_date": "2021-12-27",
+          "window_start": "2019-12-20",
+          "window_end": "2021-12-17",
+          "factor_count": 15,
+          "replaced_count": 5,
+          "jaccard_prev": 0.5882352941176471,
+          "causal_ok": true
+        },
+        {
+          "slice_seq": 5,
+          "effective_date": "2022-12-26",
+          "window_start": "2020-12-21",
+          "window_end": "2022-12-16",
+          "factor_count": 17,
+          "replaced_count": 5,
+          "jaccard_prev": 0.6,
+          "causal_ok": true
+        },
+        {
+          "slice_seq": 6,
+          "effective_date": "2023-12-25",
+          "window_start": "2021-12-20",
+          "window_end": "2023-12-15",
+          "factor_count": 16,
+          "replaced_count": 4,
+          "jaccard_prev": 0.5714285714285714,
+          "causal_ok": true
+        },
+        {
+          "slice_seq": 7,
+          "effective_date": "2024-12-25",
+          "window_start": "2022-12-19",
+          "window_end": "2024-12-17",
+          "factor_count": 10,
+          "replaced_count": 1,
+          "jaccard_prev": 0.5294117647058824,
+          "causal_ok": true
+        }
+      ],
+      "factor_ids": [
+        13856,
+        14057,
+        15964,
+        16077,
+        16127,
+        17219,
+        20324,
+        20582,
+        22300,
+        40431,
+        40587,
+        45393,
+        47571,
+        48920,
+        51991,
+        52136,
+        55412,
+        66300,
+        66343,
+        66522,
+        66831,
+        67086,
+        67341,
+        67518,
+        68373,
+        68748,
+        68801,
+        68846,
+        68884,
+        69193,
+        69854,
+        69983,
+        69984,
+        69985
+      ]
+    },
+    "a1_combine": {
+      "verdict": "PASS",
+      "combine_id": 3400,
+      "factor_set_id": 98,
+      "result_factor_id": 70805,
+      "result_factor_name": "w3b_pr272_a1_eqrank_s00",
+      "done_folds": 8,
+      "total_folds": 8,
+      "post_neutralize": null,
+      "linear_method": "equal_rank",
+      "metrics": {
+        "fee_bps": 15.0,
+        "start_date": "2018-01-02",
+        "end_date": "2024-12-31",
+        "neutralize": "sector_size",
+        "benchmark": "H00300.CSI",
+        "universe": "all-stock",
+        "ir": 1.4242806104327221,
+        "fitness": 0.9386650458799848,
+        "margin_bps": 36.47806390452708,
+        "two_sided_turnover": 0.06153877947711943,
+        "one_sided_turnover": 0.030769389738559715,
+        "ann_excess_return": 0.05429254258659527,
+        "max_drawdown": 0.04387198835695549,
+        "rank_ic_1d": 0.031341930051426034,
+        "rank_ic_5d": 0.052057951945171946,
+        "rank_ic_10d": 0.06345640006488008,
+        "rank_ic_ir_5d": 0.5782821341518883,
+        "rank_ic_ir_ann_5d": 4.023115083026623,
+        "top5_ann_excess_5d": 0.08454279253293218,
+        "top5_ir_5d": 1.4617921184242668,
+        "top5_one_sided_turnover_5d": 0.1751257188158153,
+        "top10_ann_excess_5d": 0.07797867661985795,
+        "top10_ir_5d": 1.4656261944042803,
+        "top10_one_sided_turnover_5d": 0.1476344465177712,
+        "corr_vol": -0.37656934241093926,
+        "corr_size": 0.4765191218618891,
+        "corr_liq": -0.0009211586995641302,
+        "coverage": 0.965270058696208,
+        "tie_ratio": 0.0002506642878730482,
+        "monotonicity": 1.0
+      },
+      "idempotency": {
+        "duplicate_name_rerun": {
+          "code": "conflict",
+          "message": "factor #70805 already has name w3b_pr272_a1_eqrank_s00",
+          "status": 409
+        },
+        "duplicate_spec_rerun": {
+          "code": "conflict",
+          "message": "same combination already exists as model #70805",
+          "status": 409
+        }
+      }
+    },
+    "a2_parent_set_id": {
+      "verdict": "CONDITIONAL PASS",
+      "parent_set_id": 91,
+      "child_set_id": 101,
+      "child_name": "w3b_pr272_a2_parent91_acc_true_v1",
+      "child_status": "failed",
+      "child_auto_import_global": false,
+      "child_accepted_only": true,
+      "child_factor_count": 0,
+      "child_factor_ids": [],
+      "subset_of_parent": true,
+      "leaked_rejected_count": 0,
+      "study_accepted_count": 0,
+      "error_message": "rolling factor set must produce at least one slice",
+      "note": "Fail-closed with zero leakage: parent_set_id requires auto_import_global=false, which checks Study-local study_factors.status=='accepted' (0 in Study 24) rather than global Arena acceptance."
+    },
+    "a2_inc_parent_accepted_only_true_failclosed": {
+      "verdict": "CONDITIONAL PASS",
+      "parent_set_id": 91,
+      "child_set_id": 102,
+      "child_name": "w3b_pr272_a2_inc_parent_acc_true_v1",
+      "child_status": "failed",
+      "child_auto_import_global": false,
+      "child_accepted_only": true,
+      "child_factor_count": 0,
+      "child_factor_ids": [],
+      "subset_of_parent": true,
+      "leaked_rejected_count": 0,
+      "study_accepted_count": 0,
+      "error_message": "rolling factor set must produce at least one slice",
+      "note": "Fail-closed with zero leakage: parent_set_id requires auto_import_global=false, which checks Study-local study_factors.status=='accepted' (0 in Study 24) rather than global Arena acceptance."
+    },
+    "a2_include_ids_dual_state": {
+      "verdict": "PASS",
+      "probe_accepted_id": 66300,
+      "probe_rejected_id": 66315,
+      "accepted_only_true": {
+        "set_id": 104,
+        "name": "w3b_pr272_a2_inc_global_acc_true_v1",
+        "status": "ready",
+        "auto_import_global": true,
+        "parent_set_id": null,
+        "factor_ids": [
+          66300
+        ],
+        "accepted_included": true,
+        "rejected_excluded": true
+      },
+      "accepted_only_false": {
+        "set_id": 103,
+        "name": "w3b_pr272_a2_inc_parent_acc_false_v1",
+        "status": "ready",
+        "auto_import_global": false,
+        "parent_set_id": 91,
+        "factor_ids": [
+          66300,
+          66315
+        ],
+        "accepted_included": true,
+        "rejected_included": true
+      }
+    },
+    "a2_non_regression": {
+      "factor_sets": [
+        {
+          "id": 95,
+          "name": "v2_m2_w4_sleeve_fund_lgcap_irsort_v23",
+          "status": "ready",
+          "accepted_only": false,
+          "factor_count": 75,
+          "slice_count": 8,
+          "mean_ir": 1.196210853770716
+        },
+        {
+          "id": 96,
+          "name": "v2_m2_w4_sleeve_intraday_longhead_v30",
+          "status": "ready",
+          "accepted_only": false,
+          "factor_count": 74,
+          "slice_count": 8,
+          "mean_ir": 0.24399348864650974
+        },
+        {
+          "id": 97,
+          "name": "v2_m2_w4_sleeve_flow_event_irsort_v5",
+          "status": "ready",
+          "accepted_only": false,
+          "factor_count": 70,
+          "slice_count": 8,
+          "mean_ir": 0.2859029566637601
+        }
+      ],
+      "combines": [
+        {
+          "id": 3382,
+          "factor_set_id": 95,
+          "status": "completed",
+          "result_factor_id": 70797,
+          "result_factor_name": "v2_m2_w4_fs95_eqrank_s00"
+        },
+        {
+          "id": 3383,
+          "factor_set_id": 95,
+          "status": "completed",
+          "result_factor_id": 70796,
+          "result_factor_name": "v2_m2_w4_fs95_eqrank_pn_ss_lb60_s20"
+        },
+        {
+          "id": 3384,
+          "factor_set_id": 95,
+          "status": "completed",
+          "result_factor_id": 70798,
+          "result_factor_name": "v2_m2_w4_fs95_eqrank_pn_ss_lb60_s15"
+        },
+        {
+          "id": 3385,
+          "factor_set_id": 96,
+          "status": "completed",
+          "result_factor_id": 70799,
+          "result_factor_name": "v2_m2_w4_fs96_eqrank_pn_ss_lb60_s25"
+        },
+        {
+          "id": 3386,
+          "factor_set_id": 96,
+          "status": "completed",
+          "result_factor_id": 70801,
+          "result_factor_name": "v2_m2_w4_fs96_eqrank_s00"
+        },
+        {
+          "id": 3387,
+          "factor_set_id": 96,
+          "status": "completed",
+          "result_factor_id": 70800,
+          "result_factor_name": "v2_m2_w4_fs96_eqrank_pn_ss_lb60_s35"
+        },
+        {
+          "id": 3388,
+          "factor_set_id": 97,
+          "status": "completed",
+          "result_factor_id": 70803,
+          "result_factor_name": "v2_m2_w4_fs97_eqrank_pn_ss_lb60_s15"
+        },
+        {
+          "id": 3389,
+          "factor_set_id": 97,
+          "status": "completed",
+          "result_factor_id": 70802,
+          "result_factor_name": "v2_m2_w4_fs97_eqrank_pn_ss_lb60_s20"
+        },
+        {
+          "id": 3390,
+          "factor_set_id": 97,
+          "status": "completed",
+          "result_factor_id": 70804,
+          "result_factor_name": "v2_m2_w4_fs97_eqrank_s00"
+        }
+      ]
+    },
+    "preview_observations": {
+      "rolling_a1_spec": {
+        "code": "invalid_request",
+        "message": "rolling factor set preview is not supported; use factor-set create with --wait",
+        "status": 400
+      },
+      "non_rolling_parent91_accepted_only_true": {
+        "source_count": 0,
+        "selected_count": 0
+      },
+      "non_rolling_parent91_accepted_only_false": {
+        "source_count": 79,
+        "selected_count": 79
+      },
+      "non_rolling_parent91_inc_accepted_only_true": {
+        "source_count": 0,
+        "selected_count": 0
+      },
+      "non_rolling_parent91_inc_accepted_only_false": {
+        "source_count": 79,
+        "selected_count": 2,
+        "selected_ids": [
+          66300,
+          66315
+        ]
+      }
+    },
+    "validation_constraints": {
+      "exact_orthogonal_false_error": "spec.exact_orthogonal must be true",
+      "parent_with_auto_import_true_error": "rolling factor set with parent_set_id requires auto_import_global=false"
+    }
+  },
+  "gate_b": {
+    "b1a_net_top5_sort": {
+      "verdict": "PASS",
+      "study_total": 977,
+      "top50": {
+        "row_count": 50,
+        "non_null_count": 50,
+        "null_count": 0,
+        "monotonic_desc": true,
+        "nulls_at_tail": true,
+        "top_value": 0.12888796583511805,
+        "bottom_non_null_value": 0.10031341297658276,
+        "fee_bps_counts": {
+          "15.0": 24,
+          "0.0": 26
+        },
+        "formula": "if fee_bps > 0: top5_ann_excess_5d; else: top5_ann_excess_5d - 0.0035 * (242 / 5) * top5_one_sided_turnover_5d"
+      },
+      "tail_page": {
+        "offset": 927,
+        "row_count": 50,
+        "non_null_count": 0,
+        "null_count": 50,
+        "monotonic_desc": true,
+        "nulls_at_tail": true,
+        "top_value": null,
+        "bottom_non_null_value": null,
+        "fee_bps_counts": {},
+        "formula": "if fee_bps > 0: top5_ann_excess_5d; else: top5_ann_excess_5d - 0.0035 * (242 / 5) * top5_one_sided_turnover_5d"
+      }
+    },
+    "b1b_status_draft": {
+      "verdict": "PASS",
+      "global": {
+        "scope": "global_no_qsuite_toml",
+        "status_counts": {
+          "total": 70811,
+          "draft": 70811,
+          "evaluated": 0,
+          "accepted": 0,
+          "rejected": 0
+        },
+        "draft_total": 70811,
+        "draft_returned": 20,
+        "draft_pct_exact": 1.0,
+        "mutually_exclusive_sum_matches": true,
+        "sample_draft_ids": [
+          70811,
+          70810,
+          70809,
+          70808,
+          70807
+        ]
+      },
+      "study_24": {
+        "scope": "study_24",
+        "status_counts": {
+          "total": 977,
+          "draft": 0,
+          "evaluated": 977,
+          "accepted": 0,
+          "rejected": 0
+        },
+        "draft_total": 0,
+        "draft_returned": 0,
+        "draft_pct_exact": 1.0,
+        "mutually_exclusive_sum_matches": true,
+        "sample_draft_ids": []
+      },
+      "arena_4": {
+        "scope": "arena_4",
+        "status_counts": {
+          "total": 4452,
+          "draft": 0,
+          "evaluated": 0,
+          "accepted": 164,
+          "rejected": 4288
+        },
+        "draft_total": 0,
+        "draft_returned": 0,
+        "draft_pct_exact": 1.0,
+        "mutually_exclusive_sum_matches": true,
+        "sample_draft_ids": []
+      }
+    },
+    "b2a_eval_backfill_preview": {
+      "verdict": "PASS",
+      "applied": false,
+      "missing_before": 30,
+      "page_limit_10_count": 10,
+      "next_after": 66256,
+      "sample_items": [
+        {
+          "eval_id": 1216213,
+          "factor_id": 66247
+        },
+        {
+          "eval_id": 1216214,
+          "factor_id": 66248
+        },
+        {
+          "eval_id": 1216215,
+          "factor_id": 66249
+        },
+        {
+          "eval_id": 1216216,
+          "factor_id": 66250
+        },
+        {
+          "eval_id": 1216807,
+          "factor_id": 66251
+        },
+        {
+          "eval_id": 1216808,
+          "factor_id": 66252
+        },
+        {
+          "eval_id": 1216809,
+          "factor_id": 66253
+        },
+        {
+          "eval_id": 1216810,
+          "factor_id": 66254
+        },
+        {
+          "eval_id": 1216811,
+          "factor_id": 66255
+        },
+        {
+          "eval_id": 1216812,
+          "factor_id": 66256
+        }
+      ],
+      "sampled_fee_bps": {
+        "66247": 0.0,
+        "66248": 0.0,
+        "66249": 0.0,
+        "66250": 0.0,
+        "66251": 0.0
+      },
+      "total_backfill_ids": 30,
+      "all_backfill_id_min": 66247,
+      "all_backfill_id_max": 66276,
+      "known_fresh_linear_ids_checked": [
+        70802,
+        70803,
+        70804,
+        70805
+      ],
+      "fresh_ids_skipped": true,
+      "fresh_linear_fee_bps_verified": {
+        "70802": 15.0,
+        "70803": 15.0,
+        "70804": 15.0,
+        "70805": 15.0
+      }
+    }
+  },
+  "postflight": {
+    "study_id": 24,
+    "current_segment_seq": 1,
+    "seg2_unlocked_at": null,
+    "seg2_locked": true
+  }
+}

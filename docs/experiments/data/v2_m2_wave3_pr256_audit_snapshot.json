@@ -1,0 +1,671 @@
+{
+  "captured_at_utc": "2026-12-27T09:09:09Z",
+  "purpose": "v2-M2 Wave 3 (all 8 routes: proposals 26..33 / jobs 3191..3197 & 3205) post-run PR #256 quaternary (4th) watermark zero-leakage audit snapshot (strictly metadata-only, ZERO eval keys anywhere)",
+  "baseline_snapshot_path": "docs/experiments/data/wave2b_pr256_prerun_snapshot.json",
+  "stage2_snapshot_path": "docs/experiments/data/wave2b_pr256_postrun_snapshot.json",
+  "wave1_snapshot_path": "docs/experiments/data/v2_m2_wave1_pr256_audit_snapshot.json",
+  "wave2_snapshot_path": "docs/experiments/data/v2_m2_wave2_pr256_audit_snapshot.json",
+  "environment": {
+    "server_build_id": "28244b345277-linux-x86_64",
+    "server_version": "0.1.0",
+    "protocol_version": 50,
+    "auth_role": "research",
+    "auth_username": "agent-research-mac"
+  },
+  "wave3_proposals_summary": [
+    {
+      "proposal_id": 26,
+      "job_id": 3197,
+      "title": "v2m2_w3_01_posvol_asym_bench_clean",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "ohlcv",
+        "benchmark"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.25,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 2,
+      "started_at": "2026-12-27T08:13:22.865118881Z",
+      "finished_at": "2026-12-27T08:39:21.507049195Z",
+      "duration_seconds": 1558.64
+    },
+    {
+      "proposal_id": 27,
+      "job_id": 3196,
+      "title": "v2m2_w3_02_id_vov_cancel_f63398",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "intraday",
+        "ohlcv"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.25,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 3,
+      "started_at": "2026-12-27T08:13:20.161121499Z",
+      "finished_at": "2026-12-27T08:55:18.673863993Z",
+      "duration_seconds": 2518.51
+    },
+    {
+      "proposal_id": 28,
+      "job_id": 3195,
+      "title": "v2m2_w3_03_elg_flow_native_positive",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "flow_margin",
+        "ohlcv"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.25,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 0,
+      "started_at": "2026-12-27T08:13:17.280898200Z",
+      "finished_at": "2026-12-27T08:43:47.822410812Z",
+      "duration_seconds": 1830.54
+    },
+    {
+      "proposal_id": 29,
+      "job_id": 3194,
+      "title": "v2m2_w3_04_margin_short_float_struct",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "flow_margin",
+        "cap_valuation"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.22,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 0,
+      "started_at": "2026-12-27T08:13:14.851327562Z",
+      "finished_at": "2026-12-27T08:38:34.367377672Z",
+      "duration_seconds": 1519.52
+    },
+    {
+      "proposal_id": 30,
+      "job_id": 3193,
+      "title": "v2m2_w3_05_pead_event_15_40d_confirm",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "event",
+        "ohlcv",
+        "cap_valuation"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.2,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 1,
+      "started_at": "2026-12-27T08:13:08.675172585Z",
+      "finished_at": "2026-12-27T08:45:54.899421876Z",
+      "duration_seconds": 1966.22
+    },
+    {
+      "proposal_id": 31,
+      "job_id": 3205,
+      "title": "v2m2_w3_06_pead_fund_rerating_unlock",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "fundamental",
+        "event",
+        "cap_valuation",
+        "ohlcv"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.18,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 2,
+      "started_at": "2026-12-27T08:17:39.244704942Z",
+      "finished_at": "2026-12-27T08:48:00.823720693Z",
+      "duration_seconds": 1821.58
+    },
+    {
+      "proposal_id": 32,
+      "job_id": 3192,
+      "title": "v2m2_w3_07_val_flow_native_rerating",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "cap_valuation",
+        "flow_margin",
+        "ohlcv"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.2,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 1,
+      "started_at": "2026-12-27T08:13:00.500454189Z",
+      "finished_at": "2026-12-27T08:43:48.550000318Z",
+      "duration_seconds": 1848.05
+    },
+    {
+      "proposal_id": 33,
+      "job_id": 3191,
+      "title": "v2m2_w3_08_slow_bench_quality_volclean",
+      "approved_model_id": 20,
+      "preferred_field_groups": [
+        "fundamental",
+        "cap_valuation",
+        "ohlcv",
+        "benchmark"
+      ],
+      "max_candidates": 200,
+      "max_rounds": 25,
+      "max_two_sided_turnover": 0.18,
+      "max_total_cost": "80",
+      "job_status": "completed",
+      "stop_reason": "max_candidates_reached",
+      "rounds_completed": 25,
+      "generated_candidates": 200,
+      "accepted_count": 0,
+      "started_at": "2026-12-27T08:12:58.028241509Z",
+      "finished_at": "2026-12-27T08:41:01.170100778Z",
+      "duration_seconds": 1683.14
+    }
+  ],
+  "watermark_counts": {
+    "cn_a_le_2024_12_31_exclude_manual_all": 22715,
+    "cn_a_le_2024_12_31_exclude_manual_expr": 22715,
+    "cn_a_exclude_manual_all": 68374,
+    "cn_a_exclude_manual_expr": 68197,
+    "cn_a_all_sources_all": 68490,
+    "cn_a_all_sources_expr": 68313
+  },
+  "arenas": [
+    {
+      "arena_id": 1,
+      "name": "legacy_baseline_range",
+      "status": "active",
+      "start_date": "2020-01-02",
+      "end_date": "2026-12-04",
+      "fee_bps": 0.0,
+      "neutralize": "sector",
+      "benchmark": "000300.SH",
+      "max_two_sided_turnover": null,
+      "min_rank_autocorr_1d": null,
+      "job_count": 118,
+      "active_task_count": 0,
+      "is_locked": null,
+      "accepted_factor_count": 3378,
+      "rejected_factor_count": 42548,
+      "factor_list_total": 45926,
+      "factor_list_expr_total": 45926
+    },
+    {
+      "arena_id": 2,
+      "name": "A股多因子策略_range",
+      "status": "active",
+      "start_date": "2020-12-15",
+      "end_date": "2024-12-14",
+      "fee_bps": 0.0,
+      "neutralize": "sector",
+      "benchmark": "000300.SH",
+      "max_two_sided_turnover": null,
+      "min_rank_autocorr_1d": null,
+      "job_count": 33,
+      "active_task_count": 0,
+      "is_locked": null,
+      "accepted_factor_count": 2076,
+      "rejected_factor_count": 18469,
+      "factor_list_total": 20545,
+      "factor_list_expr_total": 20545
+    },
+    {
+      "arena_id": 3,
+      "name": "A股_2025_01_2025_06",
+      "status": "active",
+      "start_date": "2025-01-01",
+      "end_date": "2025-06-30",
+      "fee_bps": 0.0,
+      "neutralize": "sector",
+      "benchmark": "000300.SH",
+      "max_two_sided_turnover": null,
+      "min_rank_autocorr_1d": null,
+      "job_count": 4,
+      "active_task_count": 0,
+      "is_locked": null,
+      "accepted_factor_count": 0,
+      "rejected_factor_count": 186,
+      "factor_list_total": 186,
+      "factor_list_expr_total": 186
+    },
+    {
+      "arena_id": 4,
+      "name": "cn_a_sector_size_2018_2024",
+      "status": "active",
+      "start_date": "2018-01-02",
+      "end_date": "2024-12-31",
+      "fee_bps": 15.0,
+      "neutralize": "sector_size",
+      "benchmark": "H00300.CSI",
+      "max_two_sided_turnover": 0.35,
+      "min_rank_autocorr_1d": 0.75,
+      "job_count": 30,
+      "active_task_count": 0,
+      "is_locked": true,
+      "accepted_factor_count": 92,
+      "rejected_factor_count": 2076,
+      "factor_list_total": 2168,
+      "factor_list_expr_total": 2168
+    }
+  ],
+  "id_high_water": {
+    "baseline_max_factor_id_expr": 66236,
+    "stage2_pilot_max_factor_id_expr": 66305,
+    "wave1_max_factor_id_expr": 66873,
+    "wave2_max_factor_id_expr": 67745,
+    "wave3_max_factor_id_expr": 68484,
+    "snapshot_cutoff_factor_id_expr": 68484,
+    "post_wave3_max_factor_id_all": 68490,
+    "post_wave3_max_factor_id_expr": 68484,
+    "latest_5_factors_expr": [
+      {
+        "id": 68484,
+        "name": "directional_volume_absorption",
+        "kind": "expr",
+        "source": "llm",
+        "source_model": "gpt-6.3-astra",
+        "status": "draft",
+        "discovery_end_date": "2024-12-31",
+        "arena_ids": [
+          4
+        ],
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "cap_valuation",
+          "intraday"
+        ],
+        "created_at": "2026-12-27T08:55:18Z",
+        "updated_at": "2026-12-27T08:55:18Z"
+      },
+      {
+        "id": 68483,
+        "name": "smart_discount_inventory_release",
+        "kind": "expr",
+        "source": "llm",
+        "source_model": "gpt-6.3-astra",
+        "status": "draft",
+        "discovery_end_date": "2024-12-31",
+        "arena_ids": [
+          4
+        ],
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "cap_valuation",
+          "intraday"
+        ],
+        "created_at": "2026-12-27T08:55:18Z",
+        "updated_at": "2026-12-27T08:55:18Z"
+      },
+      {
+        "id": 68482,
+        "name": "clock_disruption_peer_residual",
+        "kind": "expr",
+        "source": "llm",
+        "source_model": "gpt-6.3-astra",
+        "status": "draft",
+        "discovery_end_date": "2024-12-31",
+        "arena_ids": [
+          4
+        ],
+        "field_groups": [
+          "industry",
+          "cap_valuation",
+          "intraday"
+        ],
+        "created_at": "2026-12-27T08:55:18Z",
+        "updated_at": "2026-12-27T08:55:18Z"
+      },
+      {
+        "id": 68480,
+        "name": "smart_settlement_disagreement_resolution",
+        "kind": "expr",
+        "source": "llm",
+        "source_model": "gpt-6.3-astra",
+        "status": "draft",
+        "discovery_end_date": "2024-12-31",
+        "arena_ids": [
+          4
+        ],
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "cap_valuation",
+          "intraday"
+        ],
+        "created_at": "2026-12-27T08:49:40Z",
+        "updated_at": "2026-12-27T08:49:40Z"
+      },
+      {
+        "id": 68479,
+        "name": "volume_clock_market_decoupling",
+        "kind": "expr",
+        "source": "llm",
+        "source_model": "gpt-6.3-astra",
+        "status": "draft",
+        "discovery_end_date": "2024-12-31",
+        "arena_ids": [
+          4
+        ],
+        "field_groups": [
+          "benchmark",
+          "industry",
+          "cap_valuation",
+          "intraday"
+        ],
+        "created_at": "2026-12-27T08:49:40Z",
+        "updated_at": "2026-12-27T08:49:40Z"
+      }
+    ],
+    "new_expr_gt_66236_at_cutoff_total": 2168,
+    "new_expr_pilot_count": 7,
+    "new_expr_wave1_count": 563,
+    "new_expr_wave2_count": 864,
+    "new_expr_wave3_count": 734,
+    "new_expr_inflight_wave4_plus_count": 0,
+    "new_expr_wave3_id_range": [
+      67746,
+      68484
+    ],
+    "new_expr_inflight_wave4_id_range": []
+  },
+  "rehit_historical_factors_le_66236": [],
+  "arena1_only_watermark_sentinels_postrun": [
+    {
+      "id": 45808,
+      "name": "raw_extreme_event_quality",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T15:59:18Z",
+      "baseline_status": "accepted",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45793,
+      "name": "close_open_wma_direction",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T15:56:07Z",
+      "baseline_status": "accepted",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45756,
+      "name": "float_turnover_quality_2",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "industry",
+        "cap_valuation",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T15:48:42Z",
+      "baseline_status": "accepted",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45713,
+      "name": "close_vwap_reversion_quality",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T15:40:14Z",
+      "baseline_status": "accepted",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45706,
+      "name": "amount_price_elasticity_4",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "industry"
+      ],
+      "updated_at": "2026-12-13T15:39:34Z",
+      "baseline_status": "accepted",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45926,
+      "name": "range_cashflow_profit_change",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T16:30:22Z",
+      "baseline_status": "rejected",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45925,
+      "name": "gross_margin_equity_change",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T16:30:21Z",
+      "baseline_status": "rejected",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45924,
+      "name": "relative_gap_cashflow_rank_spread",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "benchmark",
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T16:29:46Z",
+      "baseline_status": "rejected",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45923,
+      "name": "range_profitability_change_rank",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T16:29:46Z",
+      "baseline_status": "rejected",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    },
+    {
+      "id": 45922,
+      "name": "benchmark_gap_profit_change",
+      "kind": "expr",
+      "source": "llm",
+      "discovery_end_date": "2026-12-04",
+      "field_groups": [
+        "ohlcv",
+        "benchmark",
+        "industry",
+        "fundamental"
+      ],
+      "updated_at": "2026-12-13T16:29:17Z",
+      "baseline_status": "rejected",
+      "baseline_discovery_end_date": "2026-12-04",
+      "baseline_arena_ids": [
+        1
+      ],
+      "intact": true
+    }
+  ],
+  "arena4_rejections_summary": {
+    "total_all": 1715,
+    "pilot_count": 9,
+    "wave1_count": 378,
+    "wave2_count": 614,
+    "wave3_count": 714,
+    "inflight_wave4_plus_count": 0,
+    "all_reasons": {
+      "quality_failed": 1714,
+      "too_correlated": 1
+    },
+    "wave3_reasons": {
+      "quality_failed": 713,
+      "too_correlated": 1
+    },
+    "wave3_failure_tags": {
+      "weak_rank_ic": 713,
+      "low_portfolio_ir": 713,
+      "low_fitness": 713,
+      "unstable_periods": 706,
+      "low_turnover_margin": 699,
+      "single_period_concentration": 563,
+      "poor_monotonicity": 478,
+      "low_rank_ic_ir": 463,
+      "low_rank_ic_t_stat": 391,
+      "low_rank_autocorr": 3,
+      "low_coverage": 1,
+      "insufficient_periods": 1,
+      "high_turnover": 1
+    },
+    "anomaly_errors": []
+  },
+  "watermark_reconciliation": {
+    "baseline_prerun_compliant_expr": 20547,
+    "stage2_postpilot_compliant_expr": 20554,
+    "wave1_postrun_compliant_expr": 21117,
+    "wave2_isolated_compliant_expr": 21981,
+    "wave3_isolated_compliant_expr": 22715,
+    "post_snapshot_compliant_expr": 22715,
+    "delta_compliant_vs_prerun": 2168,
+    "delta_compliant_vs_wave2": 734,
+    "baseline_prerun_non_manual_expr": 66029,
+    "post_snapshot_non_manual_expr": 68197,
+    "delta_non_manual_vs_prerun": 2168,
+    "new_arena4_at_cutoff_total_expr": 2168,
+    "new_arena4_pilot_expr": 7,
+    "new_arena4_wave1_expr": 563,
+    "new_arena4_wave2_expr": 864,
+    "new_arena4_wave3_expr": 734,
+    "new_arena4_inflight_wave4_plus_expr": 0,
+    "rehit_historical_count": 0,
+    "rehit_historical_accepted_count": 0,
+    "rehit_historical_rejected_count": 0,
+    "rehit_over_watermark_accepted_tightened": 0,
+    "rehit_over_watermark_rejected_tightened": 0,
+    "expected_delta_compliant_vs_prerun": 2168,
+    "closure_exact": true
+  },
+  "p1_checks": {
+    "all_new_arena4_compliant_and_llm": true,
+    "new_expr_ids_exact_match_arena4": true,
+    "zero_rehit_rejected_tightened": true,
+    "watermark_delta_100pct_closed_5_stages": true,
+    "sentinels_10_of_10_intact": true,
+    "arenas_1_2_3_unchanged": true,
+    "postrun_snapshot_zero_eval_keys": true
+  },
+  "p2_checks": {
+    "zero_toocomplex_or_equivalent_expr_or_crash_errors": true,
+    "all_arena_rejections_valid_business_reasons": true
+  }
+}

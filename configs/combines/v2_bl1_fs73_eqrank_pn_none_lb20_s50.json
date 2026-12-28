@@ -1,0 +1,10 @@
+{
+  "label_horizon": 5,
+  "preprocess": "cs_zscore",
+  "post_neutralize": {
+    "style": "vol",
+    "controls": "none",
+    "lookback_days": 20,
+    "strength": 0.5
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent_set_id": 115,
+  "accepted_only": false,
+  "exact_orthogonal": true,
+  "exclude_sources": [
+    "manual"
+  ],
+  "exclude_field_groups": [
+    "ownership",
+    "etf"
+  ],
+  "max_discovery_end_date": "2024-12-31",
+  "include_ids": [],
+  "sort_by": "net_top5_excess5d",
+  "min_coverage": 0.75,
+  "max_tie_ratio": 0.2,
+  "max_abs_rank_corr": 0.55,
+  "min_net_top5_excess_5d": 0.001,
+  "min_top5_ir_5d": 0.4,
+  "min_corr_vol": -0.25,
+  "max_corr_vol": 0.25,
+  "max_abs_corr_vol": 0.25,
+  "max_two_sided_turnover": 0.2,
+  "max_factors": 20,
+  "rolling": {
+    "auto_import_global": false,
+    "window_bars": 484,
+    "step_bars": 242,
+    "eval_horizon": 5,
+    "head_quantile": 0.05,
+    "max_replacements": 8,
+    "watermark_mode": "segment_end"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "v2m2_gp_w1_smoke_30x3",
+  "seed": {
+    "mode": "hybrid",
+    "source": "explicit",
+    "seed_factor_ids": [69070, 68742, 68511, 67210, 67655, 67016],
+    "seed_ratio": 0.4,
+    "building_block_prob": 0.45
+  },
+  "space": {
+    "field_groups": ["financial_report", "daily_basic", "price_volume"],
+    "window_grid": [10, 15, 20, 40, 60, 90],
+    "constants": [-1.0, 0.0, 0.5, 1.0, 2.0],
+    "max_ast_depth": 6,
+    "max_ast_nodes": 28,
+    "min_ast_nodes": 3
+  },
+  "evolution": {
+    "population_size": 30,
+    "generations": 3,
+    "rng_seed": 2026122701,
+    "elitism_count": 3,
+    "tournament_size": 4,
+    "parsimony_prob": 0.7,
+    "crossover_prob": 0.65,
+    "subtree_mut_prob": 0.12,
+    "point_mut_prob": 0.13,
+    "hoist_mut_prob": 0.10,
+    "max_per_skeleton": 2,
+    "max_accepted": 10
+  },
+  "split": {
+    "evo_train_ratio": 0.7,
+    "min_val_icir_ratio": 0.4,
+    "min_val_icir": 0.5
+  },
+  "fitness": {
+    "min_coverage_ratio": 0.7,
+    "max_tie_ratio": 0.3,
+    "min_ic_periods": 120,
+    "min_rank_autocorr": 0.82,
+    "turnover_target": 0.085,
+    "turnover_penalty": 0.5,
+    "corr_threshold": 0.5,
+    "corr_penalty": 0.85,
+    "size_free_nodes": 12,
+    "size_penalty": 0.03
+  },
+  "window_probe": {
+    "enabled": true,
+    "grid": [10, 20, 60, 90],
+    "require_neighbor_support": true
+  },
+  "quality_gate": {
+    "auto_flip_sign": false,
+    "min_coverage_ratio": 0.7,
+    "min_ic_periods": 200,
+    "max_limit_up_blocked_ratio": 0.05,
+    "min_rank_ic_mean": 0.015,
+    "min_rank_ic_ann_ir": 1.0,
+    "min_rank_ic_t_stat": 2.0,
+    "min_monotonicity_corr": 0.7,
+    "min_ir": 0.8,
+    "min_fitness": 0.25,
+    "min_margin_bps": 15.0,
+    "max_two_sided_turnover": 0.085,
+    "min_positive_year_ratio": 0.6,
+    "max_single_year_pnl_share": 0.6
+  },
+  "dedup_gate": {
+    "max_abs_rank_corr": 0.6,
+    "coarse_margin": 0.1,
+    "sample_days": 60,
+    "low_coverage_fallback": 0.5,
+    "allow_replace": false,
+    "replace_min_fitness_gain": 0.2,
+    "replace_max_turnover_ratio": 1.1
+  }
+}

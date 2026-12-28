@@ -1,0 +1,39 @@
+{
+  "accepted_only": false,
+  "exclude_sources": [
+    "manual"
+  ],
+  "include_field_groups": [
+    "fundamental"
+  ],
+  "exclude_field_groups": [
+    "ownership",
+    "etf",
+    "intraday",
+    "flow_margin"
+  ],
+  "max_discovery_end_date": "2024-12-31",
+  "exact_orthogonal": true,
+  "min_coverage": 0.75,
+  "max_tie_ratio": 0.20,
+  "min_corr_size": -0.15,
+  "min_corr_liq": -0.25,
+  "min_corr_vol": -0.32,
+  "max_corr_vol": 0.32,
+  "max_abs_corr_vol": 0.32,
+  "max_abs_rank_corr": 0.55,
+  "sort_by": "top5_ann_excess_20d",
+  "max_two_sided_turnover": 0.15,
+  "min_top5_ann_excess_20d": 0.001,
+  "min_top5_ir_20d": 0.50,
+  "max_factors": 24,
+  "rolling": {
+    "auto_import_global": true,
+    "eval_horizon": 20,
+    "head_quantile": 0.05,
+    "window_bars": 484,
+    "step_bars": 242,
+    "max_replacements": 8,
+    "watermark_mode": "segment_end"
+  }
+}

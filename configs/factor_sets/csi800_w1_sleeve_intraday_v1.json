@@ -1,0 +1,27 @@
+{
+  "accepted_only": true,
+  "exact_orthogonal": true,
+  "exclude_sources": [
+    "manual"
+  ],
+  "exclude_field_groups": [
+    "ownership",
+    "etf"
+  ],
+  "max_discovery_end_date": "2024-12-31",
+  "min_ir": 999.0,
+  "include_ids": [
+    70931
+  ],
+  "max_factors": 20,
+  "sort_by": "net_top5_excess_5d",
+  "rolling": {
+    "auto_import_global": true,
+    "eval_horizon": 5,
+    "head_quantile": 0.05,
+    "window_bars": 484,
+    "step_bars": 242,
+    "max_replacements": 8,
+    "watermark_mode": "segment_end"
+  }
+}

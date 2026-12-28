@@ -1,0 +1,2418 @@
+{
+  "captured_at_utc": "2026-12-27T10:38:08Z",
+  "purpose": "Wave 3A (PR #264 + PR #266, build 34767852d2f4) independent live platform acceptance snapshot (strictly sanitized metadata-only, zero eval keys, zero credentials)",
+  "overall_verdict": "CONDITIONAL PASS",
+  "gate_verdicts": {
+    "G1_preflight_models_capabilities": "PASS",
+    "G2_pr264_propose_validation_and_403_cancel": "PASS",
+    "G3_pr266_auto_approve_smoke_and_tasks_cancel": "PASS",
+    "G4_historical_task_isolation": "CONDITIONAL PASS",
+    "G5_pr256_watermark_zero_regression": "PASS"
+  },
+  "environment": {
+    "cli_binary_path_display": "~/.local/bin/qsuite",
+    "cli_which_a_count": 1,
+    "path_shadow_detected": false,
+    "cli_version_json": {
+      "build_id": "34767852d2f4-macos-aarch64",
+      "git_sha": "34767852d2f414abac23a972f0183d59867b81a7cbfe27ff21ef079b3ead7dce",
+      "short_sha": "34767852d2f4",
+      "target": "macos-aarch64",
+      "version": "0.1.0"
+    },
+    "server_build_id": "34767852d2f4-linux-x86_64",
+    "server_version": "0.1.0",
+    "protocol_version": 50,
+    "auth_whoami": {
+      "authenticated": true,
+      "enabled": true,
+      "role": "research",
+      "username": "agent-research-mac",
+      "via_token": true
+    },
+    "cli_status_subcommand_observation": {
+      "rc": 2,
+      "error_code": "invalid_argument",
+      "note": "CLI does not implement a `status` subcommand nor `path_shadow_warning` field; version alignment and zero PATH shadowing verified via `qsuite version --json`, `qsuite capabilities --json`, and `which -a qsuite`."
+    }
+  },
+  "G1": {
+    "s1_capabilities_verification": {
+      "pass": true,
+      "checks": {
+        "build_id_present": true,
+        "build_id_matches_expected": true,
+        "protocol_version_ge_min": true,
+        "auth_role_matches": true,
+        "providers_declared": true,
+        "providers_explicit_requires_approval_bool": true,
+        "auto_approve_provider_is_false": true,
+        "gated_provider_exists_with_true": true,
+        "tasks_capability_contract_valid": true,
+        "capabilities_zero_eval_keys": true,
+        "capabilities_zero_credential_leaks": true
+      },
+      "observed": {
+        "build_id": "34767852d2f4-linux-x86_64",
+        "server_version": "0.1.0",
+        "protocol_version": 50,
+        "auth_role": "research",
+        "provider_requires_approval_map": {
+          "deepseek": true,
+          "kimi": true,
+          "minimax": true,
+          "codex": false,
+          "zhipu": true,
+          "volcengine": true,
+          "openrouter": true
+        },
+        "model_requires_approval_map": {
+          "1": true,
+          "2": true,
+          "9": true,
+          "10": true,
+          "7": true,
+          "28": false,
+          "25": false,
+          "27": false,
+          "26": false,
+          "23": false,
+          "24": false,
+          "21": false,
+          "22": false,
+          "20": false,
+          "8": true,
+          "29": true,
+          "30": true,
+          "18": true,
+          "19": true,
+          "17": true,
+          "31": true,
+          "16": true,
+          "14": true,
+          "15": true,
+          "5": true,
+          "4": true,
+          "13": true,
+          "11": true,
+          "6": true,
+          "12": true
+        },
+        "exempt_providers": [
+          "codex"
+        ],
+        "gated_providers": [
+          "deepseek",
+          "kimi",
+          "minimax",
+          "openrouter",
+          "volcengine",
+          "zhipu"
+        ],
+        "tasks_capability_declared": false,
+        "tasks_capability": null,
+        "mining_arenas_capability_declared": false,
+        "mining_arenas_capability": null
+      }
+    },
+    "g1_models_contract_verification": {
+      "pass": true,
+      "checks": {
+        "models_total_matches_expected": true,
+        "all_models_explicit_requires_approval_bool": true,
+        "exempt_ids_exact_match": true,
+        "exempt_provider_matches": true,
+        "all_other_models_require_approval": true,
+        "models_exact_parity_with_capabilities": true,
+        "zero_credential_leaks": true,
+        "zero_eval_keys": true
+      },
+      "observed": {
+        "total_models": 30,
+        "exempt_model_ids": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "gated_model_count": 21,
+        "exempt_providers": [
+          "codex"
+        ],
+        "capabilities_models_count": 30,
+        "credential_leaks": [],
+        "eval_key_hits": []
+      }
+    },
+    "models_catalog_sanitized": [
+      {
+        "id": 1,
+        "provider_id": "deepseek",
+        "provider_name": "DeepSeek 官方",
+        "api_model": "deepseek-flash",
+        "display_name": "DeepSeek Flash",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [],
+        "currency": "CNY",
+        "is_default": true
+      },
+      {
+        "id": 2,
+        "provider_id": "deepseek",
+        "provider_name": "DeepSeek 官方",
+        "api_model": "deepseek-v4-pro",
+        "display_name": "DeepSeek V4 Pro",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "none",
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "ultra",
+          "max"
+        ],
+        "currency": "CNY",
+        "is_default": false
+      },
+      {
+        "id": 4,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "openai/gpt-6.3-astra",
+        "display_name": "GPT-6.3 Astra",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 5,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "z-ai/glm-5.4",
+        "display_name": "GLM-5.4",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 6,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "minimax/minimax-m4",
+        "display_name": "MiniMax M4",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 7,
+        "provider_id": "minimax",
+        "provider_name": "MiniMax 官方",
+        "api_model": "MiniMax-M4",
+        "display_name": "MiniMax M4",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "CNY",
+        "is_default": false
+      },
+      {
+        "id": 8,
+        "provider_id": "zhipu",
+        "provider_name": "智谱官方",
+        "api_model": "glm-5.4",
+        "display_name": "GLM-5.4",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "currency": "CNY",
+        "is_default": false
+      },
+      {
+        "id": 9,
+        "provider_id": "kimi",
+        "provider_name": "Kimi 官方",
+        "api_model": "kimi-k3.1-pro",
+        "display_name": "Kimi K3.1 Pro",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "none",
+          "low",
+          "high",
+          "max"
+        ],
+        "currency": "CNY",
+        "is_default": false
+      },
+      {
+        "id": 10,
+        "provider_id": "kimi",
+        "provider_name": "Kimi 官方",
+        "api_model": "kimi-k3.1-pro-highspeed",
+        "display_name": "Kimi K3.1 Pro Highspeed",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "none",
+          "low",
+          "high",
+          "max"
+        ],
+        "currency": "CNY",
+        "is_default": false
+      },
+      {
+        "id": 11,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "tencent/hy4",
+        "display_name": "HY4",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "none",
+          "high"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 12,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "qwen/qwen4-max",
+        "display_name": "Qwen4-Max",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 13,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "x-ai/grok-4.7",
+        "display_name": "Grok 4.7",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 14,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "google/gemini-4-hydrogen",
+        "display_name": "Gemini 4 Hydrogen",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 15,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "google/gemini-4-neon",
+        "display_name": "Gemini 4 Neon",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 16,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "google/gemini-4-carbon",
+        "display_name": "Gemini 4 Carbon",
+        "requires_approval": true,
+        "supports_temperature": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 17,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "anthropic/claude-opus-5.5",
+        "display_name": "Claude Opus 5.5",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 18,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "anthropic/claude-fable-5.2",
+        "display_name": "Claude Fable 5.2",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 19,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "anthropic/claude-haiku-5.5",
+        "display_name": "Claude Haiku 5.5",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "none",
+          "low",
+          "medium",
+          "high"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 20,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6.3-astra",
+        "display_name": "GPT-6.3 Astra",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra",
+          "persistent"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 21,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6.2-astra",
+        "display_name": "GPT-6.2 Astra",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 22,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6.2-sol",
+        "display_name": "GPT-6.2 Sol",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 23,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6.1-sol",
+        "display_name": "GPT-6.1 Sol",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 24,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6.1-terra",
+        "display_name": "GPT-6.1 Terra",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 25,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6-astra",
+        "display_name": "GPT-6 Astra",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 26,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6-sol",
+        "display_name": "GPT-6 Sol",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 27,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-6-luna",
+        "display_name": "GPT-6 Luna",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 28,
+        "provider_id": "codex",
+        "provider_name": "OpenAI Codex",
+        "api_model": "gpt-5.6-luna",
+        "display_name": "GPT-5.6 Luna",
+        "requires_approval": false,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      },
+      {
+        "id": 29,
+        "provider_id": "volcengine",
+        "provider_name": "火山方舟",
+        "api_model": "coze-2-2-turbo-261215",
+        "display_name": "Coze 2.2 Turbo",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "none",
+          "low",
+          "high",
+          "max"
+        ],
+        "currency": "CNY",
+        "is_default": false
+      },
+      {
+        "id": 30,
+        "provider_id": "volcengine",
+        "provider_name": "火山方舟",
+        "api_model": "doubao-seed-2-2-turbo-261215",
+        "display_name": "Doubao Seed 2.2 Turbo",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "none",
+          "low",
+          "high",
+          "max"
+        ],
+        "currency": "CNY",
+        "is_default": false
+      },
+      {
+        "id": 31,
+        "provider_id": "openrouter",
+        "provider_name": "OpenRouter",
+        "api_model": "anthropic/claude-opus-5.6",
+        "display_name": "Claude Opus 5.6",
+        "requires_approval": true,
+        "supports_temperature": false,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "currency": "USD",
+        "is_default": false
+      }
+    ]
+  },
+  "G2": {
+    "verification": {
+      "pass": true,
+      "checks": {
+        "missing_model_id_rejected_nonzero": true,
+        "unsupported_temperature_rejected_400": true,
+        "invalid_reasoning_effort_rejected_400": true,
+        "negative_probes_created_zero_proposals": true,
+        "gated_created_pending_with_null_job": true,
+        "gated_research_self_approve_403": true,
+        "gated_post_403_unchanged_pending": true,
+        "gated_cancelled_cleanly_zero_cost": true
+      },
+      "observed": {
+        "gated_proposal_id": 50,
+        "gated_terminal_status": "cancelled",
+        "negative_new_proposal_ids": []
+      }
+    },
+    "negative_probes": {
+      "missing_model_id": {
+        "rc": 2,
+        "payload": {
+          "error": {
+            "code": "invalid_argument",
+            "message": "error: the following required arguments were not provided:\n  --model-id <MODEL_ID>\n\nUsage: qsuite llm-mine propose --arena <ARENA> --topic <TOPIC> --model-id <MODEL_ID> --json\n\nFor more information, try '--help'.",
+            "status": null
+          }
+        }
+      },
+      "unsupported_temperature_model20": {
+        "rc": 1,
+        "payload": {
+          "error": {
+            "code": "invalid_request",
+            "message": "model GPT-6.3 Astra does not support custom temperature",
+            "status": 400
+          }
+        }
+      },
+      "invalid_reasoning_effort_model20": {
+        "rc": 1,
+        "payload": {
+          "error": {
+            "code": "invalid_request",
+            "message": "unsupported reasoning_effort \"ultra_invalid\" for model GPT-6.3 Astra",
+            "status": 400
+          }
+        }
+      },
+      "pre_proposal_count": 49,
+      "after_negative_new_ids": []
+    },
+    "gated_proposal_lifecycle": {
+      "proposal_id": 50,
+      "before_approve": {
+        "approved_model_display_name": null,
+        "approved_model_id": null,
+        "batch_size": 4,
+        "created_at": "2026-12-27T10:34:27.685664130Z",
+        "effective_batch_size": 4,
+        "effective_config_hash": "4fdb9a8d8bcdd32d2ad5378778e6cb6fda0ac8d300ae255dc78eb3e4cee4e3f5",
+        "effective_max_ast_depth": 10,
+        "effective_max_ast_nodes": 64,
+        "effective_max_rounds": 1,
+        "effective_max_two_sided_turnover": 0.35,
+        "effective_reasoning_effort": null,
+        "effective_temperature": 0.7,
+        "guidance_notes": "PR #264 acceptance check only; cancel immediately.",
+        "id": 50,
+        "job_id": null,
+        "max_ast_depth": null,
+        "max_ast_nodes": null,
+        "max_candidates": 4,
+        "max_rounds": 1,
+        "max_total_cost": "1.00",
+        "max_total_output_tokens": null,
+        "max_two_sided_turnover": null,
+        "mining_arena_id": 4,
+        "mining_arena_name": "cn_a_sector_size_2018_2024",
+        "model_available": true,
+        "model_unavailable_reason": null,
+        "preferred_field_groups": [
+          "cap_valuation",
+          "ohlcv"
+        ],
+        "reasoning_effort": null,
+        "requested_model_api_name": "deepseek-flash",
+        "requested_model_display_name": "DeepSeek Flash",
+        "requested_model_id": 1,
+        "requested_provider_name": "DeepSeek 官方",
+        "review_note": null,
+        "reviewed_at": null,
+        "reviewer_subject": null,
+        "status": "pending",
+        "submitted_by_subject": "agent-research-mac",
+        "task_id": null,
+        "temperature": 0.7,
+        "title": "v2_wave3a_pr264_pending_check_20261227",
+        "topic": "Wave 3A PR #264 approval-required pending check (cancel immediately)",
+        "updated_at": "2026-12-27T10:34:27.685664130Z"
+      },
+      "self_approve_probe": {
+        "rc": 1,
+        "payload": {
+          "error": {
+            "code": "forbidden_role",
+            "message": "role 'research' is not permitted for this operation",
+            "status": 403
+          }
+        }
+      },
+      "after_approve": {
+        "approved_model_display_name": null,
+        "approved_model_id": null,
+        "batch_size": 4,
+        "created_at": "2026-12-27T10:34:27.685664130Z",
+        "effective_batch_size": 4,
+        "effective_config_hash": "4fdb9a8d8bcdd32d2ad5378778e6cb6fda0ac8d300ae255dc78eb3e4cee4e3f5",
+        "effective_max_ast_depth": 10,
+        "effective_max_ast_nodes": 64,
+        "effective_max_rounds": 1,
+        "effective_max_two_sided_turnover": 0.35,
+        "effective_reasoning_effort": null,
+        "effective_temperature": 0.7,
+        "guidance_notes": "PR #264 acceptance check only; cancel immediately.",
+        "id": 50,
+        "job_id": null,
+        "max_ast_depth": null,
+        "max_ast_nodes": null,
+        "max_candidates": 4,
+        "max_rounds": 1,
+        "max_total_cost": "1.00",
+        "max_total_output_tokens": null,
+        "max_two_sided_turnover": null,
+        "mining_arena_id": 4,
+        "mining_arena_name": "cn_a_sector_size_2018_2024",
+        "model_available": true,
+        "model_unavailable_reason": null,
+        "preferred_field_groups": [
+          "cap_valuation",
+          "ohlcv"
+        ],
+        "reasoning_effort": null,
+        "requested_model_api_name": "deepseek-flash",
+        "requested_model_display_name": "DeepSeek Flash",
+        "requested_model_id": 1,
+        "requested_provider_name": "DeepSeek 官方",
+        "review_note": null,
+        "reviewed_at": null,
+        "reviewer_subject": null,
+        "status": "pending",
+        "submitted_by_subject": "agent-research-mac",
+        "task_id": null,
+        "temperature": 0.7,
+        "title": "v2_wave3a_pr264_pending_check_20261227",
+        "topic": "Wave 3A PR #264 approval-required pending check (cancel immediately)",
+        "updated_at": "2026-12-27T10:34:27.685664130Z"
+      },
+      "after_cancel": {
+        "approved_model_display_name": null,
+        "approved_model_id": null,
+        "batch_size": 4,
+        "created_at": "2026-12-27T10:34:27.685664130Z",
+        "effective_batch_size": 4,
+        "effective_config_hash": "4fdb9a8d8bcdd32d2ad5378778e6cb6fda0ac8d300ae255dc78eb3e4cee4e3f5",
+        "effective_max_ast_depth": 10,
+        "effective_max_ast_nodes": 64,
+        "effective_max_rounds": 1,
+        "effective_max_two_sided_turnover": 0.35,
+        "effective_reasoning_effort": null,
+        "effective_temperature": 0.7,
+        "guidance_notes": "PR #264 acceptance check only; cancel immediately.",
+        "id": 50,
+        "job_id": null,
+        "max_ast_depth": null,
+        "max_ast_nodes": null,
+        "max_candidates": 4,
+        "max_rounds": 1,
+        "max_total_cost": "1.00",
+        "max_total_output_tokens": null,
+        "max_two_sided_turnover": null,
+        "mining_arena_id": 4,
+        "mining_arena_name": "cn_a_sector_size_2018_2024",
+        "model_available": true,
+        "model_unavailable_reason": null,
+        "preferred_field_groups": [
+          "cap_valuation",
+          "ohlcv"
+        ],
+        "reasoning_effort": null,
+        "requested_model_api_name": "deepseek-flash",
+        "requested_model_display_name": "DeepSeek Flash",
+        "requested_model_id": 1,
+        "requested_provider_name": "DeepSeek 官方",
+        "review_note": null,
+        "reviewed_at": null,
+        "reviewer_subject": null,
+        "status": "cancelled",
+        "submitted_by_subject": "agent-research-mac",
+        "task_id": null,
+        "temperature": 0.7,
+        "title": "v2_wave3a_pr264_pending_check_20261227",
+        "topic": "Wave 3A PR #264 approval-required pending check (cancel immediately)",
+        "updated_at": "2026-12-27T10:34:27.895549828Z"
+      }
+    }
+  },
+  "G3": {
+    "s2_approval_state_machine_verification": {
+      "pass": true,
+      "checks": {
+        "auto_provider_requires_approval_is_false": true,
+        "auto_status_auto_enqueued_not_pending": true,
+        "auto_job_id_assigned_positive_int": true,
+        "auto_job_status_valid_if_present": true,
+        "auto_zero_manual_approval_block": true,
+        "auto_auto_approved_flag_true_if_present": true,
+        "auto_auto_review_note_valid_if_present": true,
+        "gated_provider_requires_approval_is_true": true,
+        "gated_remains_strictly_pending": true,
+        "gated_job_id_is_null": true,
+        "gated_task_id_is_null": true,
+        "gated_reviewer_and_reviewed_at_null": true,
+        "gated_self_approve_probe_nonzero_rc": true,
+        "gated_self_approve_probe_http_403": true,
+        "gated_self_approve_probe_forbidden_role": true,
+        "gated_post_403_state_unchanged_pending": true
+      },
+      "auto_proposal_summary": {
+        "id": 51,
+        "provider": null,
+        "requires_approval": false,
+        "status": "approved",
+        "job_id": 3331,
+        "job_status": "cancelled",
+        "auto_approved": null
+      },
+      "gated_proposal_summary": {
+        "id": 50,
+        "provider": null,
+        "requires_approval": true,
+        "status": "pending",
+        "job_id": null,
+        "self_approve_http_status": 403,
+        "self_approve_error_code": "forbidden_role"
+      }
+    },
+    "s3_tasks_redaction_and_timeline_verification": {
+      "pass": true,
+      "checks": {
+        "zero_credential_leaks": true,
+        "zero_billing_or_privacy_leaks": true,
+        "zero_eval_keys": true,
+        "visible_task_present_in_list": true,
+        "task_show_id_matches": true,
+        "task_show_kind_present": true,
+        "task_show_status_valid": true,
+        "task_show_created_at_valid_iso": true,
+        "events_nonempty": true,
+        "events_schema_complete": true,
+        "events_timeline_monotonic": true
+      },
+      "observed": {
+        "list_item_count": 33,
+        "visible_task_id": 3331,
+        "task_show_kind": "mining",
+        "task_show_status": "cancelled",
+        "event_count": 4,
+        "event_types": [
+          "status",
+          "status",
+          "stage",
+          "status"
+        ],
+        "credential_leaks": [],
+        "billing_privacy_leaks": [],
+        "eval_key_hits": []
+      }
+    },
+    "smoke_proposal_id": 51,
+    "smoke_job_id": 3331,
+    "propose_elapsed_sec": 0.042,
+    "cancel_started_offset_sec": 0.144,
+    "cancel_finished_offset_sec": 0.214,
+    "cancel_polls": [
+      {
+        "offset_sec": 0.267,
+        "status": "cancelling"
+      },
+      {
+        "offset_sec": 0.821,
+        "status": "cancelled"
+      }
+    ],
+    "propose_response": {
+      "approved_model_display_name": "GPT-6.3 Astra",
+      "approved_model_id": 20,
+      "batch_size": 4,
+      "created_at": "2026-12-27T10:34:52.779293310Z",
+      "effective_batch_size": 4,
+      "effective_config_hash": "925ef52998f61b27bffb03623819dda469bb179953804824e36ce1d2067b1074",
+      "effective_max_ast_depth": 10,
+      "effective_max_ast_nodes": 64,
+      "effective_max_rounds": 1,
+      "effective_max_two_sided_turnover": 0.35,
+      "effective_reasoning_effort": "low",
+      "effective_temperature": null,
+      "guidance_notes": "Smoke test only; cancel immediately.",
+      "id": 51,
+      "job_id": 3331,
+      "job_progress": {
+        "accepted_count": 0,
+        "finished_at": null,
+        "generated_candidates": 0,
+        "job_status": "queued",
+        "rounds_completed": 0,
+        "started_at": null,
+        "stop_reason": null
+      },
+      "max_ast_depth": null,
+      "max_ast_nodes": null,
+      "max_candidates": 4,
+      "max_rounds": 1,
+      "max_total_cost": "1.00",
+      "max_total_output_tokens": null,
+      "max_two_sided_turnover": null,
+      "mining_arena_id": 4,
+      "mining_arena_name": "cn_a_sector_size_2018_2024",
+      "model_available": true,
+      "model_unavailable_reason": null,
+      "preferred_field_groups": [
+        "cap_valuation",
+        "ohlcv"
+      ],
+      "reasoning_effort": "low",
+      "requested_model_api_name": "gpt-6.3-astra",
+      "requested_model_display_name": "GPT-6.3 Astra",
+      "requested_model_id": 20,
+      "requested_provider_name": "OpenAI Codex",
+      "review_note": "auto-approved",
+      "reviewed_at": "2026-12-27T10:34:52.780723540Z",
+      "reviewer_subject": "auto",
+      "status": "approved",
+      "submitted_by_subject": "agent-research-mac",
+      "task_id": "3331",
+      "temperature": null,
+      "title": "v2_wave3a_pr266_smoke_20261227",
+      "topic": "Wave 3A PR #266 auto-approval smoke test (cancel immediately)",
+      "updated_at": "2026-12-27T10:34:52.780723540Z"
+    },
+    "proposal_final": {
+      "approved_model_display_name": "GPT-6.3 Astra",
+      "approved_model_id": 20,
+      "batch_size": 4,
+      "created_at": "2026-12-27T10:34:52.779293310Z",
+      "effective_batch_size": 4,
+      "effective_config_hash": "925ef52998f61b27bffb03623819dda469bb179953804824e36ce1d2067b1074",
+      "effective_max_ast_depth": 10,
+      "effective_max_ast_nodes": 64,
+      "effective_max_rounds": 1,
+      "effective_max_two_sided_turnover": 0.35,
+      "effective_reasoning_effort": "low",
+      "effective_temperature": null,
+      "guidance_notes": "Smoke test only; cancel immediately.",
+      "id": 51,
+      "job_id": 3331,
+      "job_progress": {
+        "accepted_count": 0,
+        "finished_at": "2026-12-27T10:34:53.220103024Z",
+        "generated_candidates": 0,
+        "job_status": "cancelled",
+        "rounds_completed": 0,
+        "started_at": "2026-12-27T10:34:52.781711758Z",
+        "stop_reason": "user_stopped"
+      },
+      "max_ast_depth": null,
+      "max_ast_nodes": null,
+      "max_candidates": 4,
+      "max_rounds": 1,
+      "max_total_cost": "1.00",
+      "max_total_output_tokens": null,
+      "max_two_sided_turnover": null,
+      "mining_arena_id": 4,
+      "mining_arena_name": "cn_a_sector_size_2018_2024",
+      "model_available": true,
+      "model_unavailable_reason": null,
+      "preferred_field_groups": [
+        "cap_valuation",
+        "ohlcv"
+      ],
+      "reasoning_effort": "low",
+      "requested_model_api_name": "gpt-6.3-astra",
+      "requested_model_display_name": "GPT-6.3 Astra",
+      "requested_model_id": 20,
+      "requested_provider_name": "OpenAI Codex",
+      "review_note": "auto-approved",
+      "reviewed_at": "2026-12-27T10:34:52.780723540Z",
+      "reviewer_subject": "auto",
+      "status": "approved",
+      "submitted_by_subject": "agent-research-mac",
+      "task_id": "3331",
+      "temperature": null,
+      "title": "v2_wave3a_pr266_smoke_20261227",
+      "topic": "Wave 3A PR #266 auto-approval smoke test (cancel immediately)",
+      "updated_at": "2026-12-27T10:34:52.780723540Z"
+    },
+    "tasks_list_during_summary": {
+      "rc": 0,
+      "total": 33,
+      "contains_3331": true,
+      "mining_task_ids": [
+        3127,
+        3128,
+        3129,
+        3130,
+        3131,
+        3132,
+        3133,
+        3134,
+        3163,
+        3164,
+        3165,
+        3166,
+        3167,
+        3168,
+        3169,
+        3170,
+        3191,
+        3192,
+        3193,
+        3194,
+        3195,
+        3196,
+        3197,
+        3205,
+        3323,
+        3324,
+        3325,
+        3326,
+        3327,
+        3328,
+        3329,
+        3330,
+        3331
+      ]
+    },
+    "tasks_show_during": {
+      "allowed_actions": [
+        "cancel"
+      ],
+      "biz_counters": {},
+      "created_at": "2026-12-27T10:34:52.780506010Z",
+      "detail_route": "/api/jobs/3331",
+      "error_message": null,
+      "finished_at": null,
+      "kind": "mining",
+      "mining_arena_id": 4,
+      "priority": 2,
+      "progress": {
+        "done": 0,
+        "total": null,
+        "unit": "轮"
+      },
+      "progress_done": 0,
+      "progress_total": null,
+      "progress_unit": "轮",
+      "run_epoch": 1,
+      "scope_id": 4,
+      "scope_kind": "mining_arena",
+      "scope_name": "cn_a_sector_size_2018_2024",
+      "source_task_id": null,
+      "stage": "生成候选",
+      "stage_durations": {},
+      "started_at": "2026-12-27T10:34:52.781711758Z",
+      "state_version": 2,
+      "status": "running",
+      "stop_reason": null,
+      "study_id": null,
+      "task_id": 3331,
+      "title": "v2_wave3a_pr266_smoke_20261227",
+      "total_core_secs": 0.0,
+      "ui_route": "/factor-library/mining?job=3331",
+      "updated_at": "2026-12-27T10:34:52.789472636Z",
+      "wait_reason": null,
+      "wait_started_at": null
+    },
+    "tasks_show_final": {
+      "allowed_actions": [],
+      "biz_counters": {},
+      "created_at": "2026-12-27T10:34:52.780506010Z",
+      "detail_route": "/api/jobs/3331",
+      "error_message": null,
+      "finished_at": "2026-12-27T10:34:53.220103024Z",
+      "kind": "mining",
+      "mining_arena_id": 4,
+      "priority": 2,
+      "progress": {
+        "done": 0,
+        "total": null,
+        "unit": "轮"
+      },
+      "progress_done": 0,
+      "progress_total": null,
+      "progress_unit": "轮",
+      "run_epoch": 1,
+      "scope_id": 4,
+      "scope_kind": "mining_arena",
+      "scope_name": "cn_a_sector_size_2018_2024",
+      "source_task_id": null,
+      "stage": "生成候选",
+      "stage_durations": {},
+      "started_at": "2026-12-27T10:34:52.781711758Z",
+      "state_version": 4,
+      "status": "cancelled",
+      "stop_reason": "user_stopped",
+      "study_id": null,
+      "task_id": 3331,
+      "title": "v2_wave3a_pr266_smoke_20261227",
+      "total_core_secs": 0.0,
+      "ui_route": "/factor-library/mining?job=3331",
+      "updated_at": "2026-12-27T10:34:53.220103024Z",
+      "wait_reason": null,
+      "wait_started_at": null
+    },
+    "tasks_events_during": {
+      "items": [
+        {
+          "actor": null,
+          "created_at": "2026-12-27T10:34:52.783439177Z",
+          "detail_json": null,
+          "event_id": 53140,
+          "event_kind": "stage",
+          "from_status": null,
+          "run_epoch": 1,
+          "stage": "生成候选",
+          "task_id": 3331,
+          "to_status": null,
+          "wait_reason": null
+        },
+        {
+          "actor": null,
+          "created_at": "2026-12-27T10:34:52.781711758Z",
+          "detail_json": null,
+          "event_id": 53139,
+          "event_kind": "status",
+          "from_status": "queued",
+          "run_epoch": 1,
+          "stage": null,
+          "task_id": 3331,
+          "to_status": "running",
+          "wait_reason": null
+        }
+      ],
+      "next_before_event_id": 53139
+    },
+    "tasks_events_final": {
+      "items": [
+        {
+          "actor": null,
+          "created_at": "2026-12-27T10:34:53.220103024Z",
+          "detail_json": null,
+          "event_id": 53142,
+          "event_kind": "status",
+          "from_status": "cancelling",
+          "run_epoch": 1,
+          "stage": "生成候选",
+          "task_id": 3331,
+          "to_status": "cancelled",
+          "wait_reason": null
+        },
+        {
+          "actor": null,
+          "created_at": "2026-12-27T10:34:52.951097157Z",
+          "detail_json": null,
+          "event_id": 53141,
+          "event_kind": "status",
+          "from_status": "running",
+          "run_epoch": 1,
+          "stage": "生成候选",
+          "task_id": 3331,
+          "to_status": "cancelling",
+          "wait_reason": null
+        },
+        {
+          "actor": null,
+          "created_at": "2026-12-27T10:34:52.783439177Z",
+          "detail_json": null,
+          "event_id": 53140,
+          "event_kind": "stage",
+          "from_status": null,
+          "run_epoch": 1,
+          "stage": "生成候选",
+          "task_id": 3331,
+          "to_status": null,
+          "wait_reason": null
+        },
+        {
+          "actor": null,
+          "created_at": "2026-12-27T10:34:52.781711758Z",
+          "detail_json": null,
+          "event_id": 53139,
+          "event_kind": "status",
+          "from_status": "queued",
+          "run_epoch": 1,
+          "stage": null,
+          "task_id": 3331,
+          "to_status": "running",
+          "wait_reason": null
+        }
+      ],
+      "next_before_event_id": 53139
+    },
+    "tasks_logs_final": {
+      "content": "2026-12-27T10:34:52.781711758Z status -> running\n2026-12-27T10:34:52.783439177Z stage [生成候选]\n2026-12-27T10:34:52.951097157Z status -> cancelling [生成候选]\n2026-12-27T10:34:53.220103024Z status -> cancelled [生成候选]\n",
+      "eof": true,
+      "file_size": 234,
+      "next_offset": 234,
+      "offset": 0
+    },
+    "wave4_zero_interference": {
+      "proposals_42_to_49_pre": {
+        "49": {
+          "status": "approved",
+          "job_id": 3323,
+          "job_status": "running",
+          "rounds_completed": 13
+        },
+        "48": {
+          "status": "approved",
+          "job_id": 3324,
+          "job_status": "running",
+          "rounds_completed": 17
+        },
+        "47": {
+          "status": "approved",
+          "job_id": 3325,
+          "job_status": "running",
+          "rounds_completed": 14
+        },
+        "46": {
+          "status": "approved",
+          "job_id": 3326,
+          "job_status": "running",
+          "rounds_completed": 13
+        },
+        "45": {
+          "status": "approved",
+          "job_id": 3327,
+          "job_status": "running",
+          "rounds_completed": 16
+        },
+        "44": {
+          "status": "approved",
+          "job_id": 3328,
+          "job_status": "running",
+          "rounds_completed": 15
+        },
+        "43": {
+          "status": "approved",
+          "job_id": 3329,
+          "job_status": "running",
+          "rounds_completed": 16
+        },
+        "42": {
+          "status": "approved",
+          "job_id": 3330,
+          "job_status": "running",
+          "rounds_completed": 15
+        }
+      },
+      "proposals_42_to_49_post": {
+        "49": {
+          "status": "approved",
+          "job_id": 3323,
+          "job_status": "running",
+          "rounds_completed": 13
+        },
+        "48": {
+          "status": "approved",
+          "job_id": 3324,
+          "job_status": "running",
+          "rounds_completed": 17
+        },
+        "47": {
+          "status": "approved",
+          "job_id": 3325,
+          "job_status": "running",
+          "rounds_completed": 14
+        },
+        "46": {
+          "status": "approved",
+          "job_id": 3326,
+          "job_status": "running",
+          "rounds_completed": 13
+        },
+        "45": {
+          "status": "approved",
+          "job_id": 3327,
+          "job_status": "running",
+          "rounds_completed": 16
+        },
+        "44": {
+          "status": "approved",
+          "job_id": 3328,
+          "job_status": "running",
+          "rounds_completed": 15
+        },
+        "43": {
+          "status": "approved",
+          "job_id": 3329,
+          "job_status": "running",
+          "rounds_completed": 16
+        },
+        "42": {
+          "status": "approved",
+          "job_id": 3330,
+          "job_status": "running",
+          "rounds_completed": 15
+        }
+      },
+      "all_8_running_uninterrupted": true,
+      "arena4_post_active_task_count": 8,
+      "arena4_post_job_count": 39
+    }
+  },
+  "G4": {
+    "s4_gated_tasks_404_verification": {
+      "pass": true,
+      "checks": {
+        "restricted_probes_nonempty": true,
+        "all_restricted_probes_exact_404_not_found": true,
+        "all_restricted_tasks_absent_from_list": true,
+        "all_404_responses_zero_existence_or_cost_leak": true,
+        "global_bundle_zero_eval_keys": true,
+        "global_bundle_zero_credential_leaks": true
+      },
+      "probe_results": [
+        {
+          "task_id": 3078,
+          "endpoint": "show",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3078,
+          "endpoint": "events",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3106,
+          "endpoint": "show",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3106,
+          "endpoint": "events",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3107,
+          "endpoint": "show",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3107,
+          "endpoint": "events",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3108,
+          "endpoint": "show",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3108,
+          "endpoint": "events",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3109,
+          "endpoint": "show",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3109,
+          "endpoint": "events",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3110,
+          "endpoint": "show",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        },
+        {
+          "task_id": 3110,
+          "endpoint": "events",
+          "rc": 1,
+          "http_status": 404,
+          "error_code": "not_found",
+          "exact_404": true,
+          "absent_from_tasks_list": true,
+          "zero_existence_or_cost_leak": true,
+          "leaks": []
+        }
+      ],
+      "global_eval_key_hits": [],
+      "global_credential_leaks": []
+    },
+    "requires_approval_true_probes": [
+      {
+        "task_id": 3078,
+        "endpoint": "show",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3078,
+        "endpoint": "events",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3106,
+        "endpoint": "show",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3106,
+        "endpoint": "events",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3107,
+        "endpoint": "show",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3107,
+        "endpoint": "events",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3108,
+        "endpoint": "show",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3108,
+        "endpoint": "events",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3109,
+        "endpoint": "show",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3109,
+        "endpoint": "events",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3110,
+        "endpoint": "show",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3110,
+        "endpoint": "events",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      },
+      {
+        "task_id": 3078,
+        "endpoint": "logs",
+        "rc": 1,
+        "http_status": 404,
+        "payload": {
+          "error": {
+            "code": "not_found",
+            "message": "task was not found",
+            "status": 404
+          }
+        }
+      }
+    ],
+    "proposal_26_task_3197_discrepancy": {
+      "task_id": 3197,
+      "proposal_id": 26,
+      "submitted_by_subject": "agent-research-mac",
+      "reviewer_subject": "admin",
+      "review_note": null,
+      "requested_model_id": 20,
+      "approved_model_id": 20,
+      "provider_id": "codex",
+      "model_requires_approval": false,
+      "observed_tasks_show_http_status": 200,
+      "observed_tasks_events_http_status": 200,
+      "observed_tasks_logs_http_status": 200,
+      "present_in_tasks_list_mining": true,
+      "tasks_show_status": "completed",
+      "tasks_events_sample_count": 91,
+      "tasks_logs_file_size": 5759,
+      "credential_leaks": [],
+      "billing_privacy_leaks": [],
+      "eval_keys": [],
+      "root_cause": "Server visibility predicate in 34767852d2f4 (jobs v24) evaluates (submitted_by_subject == caller AND model.requires_approval == false) rather than (review_note == 'auto-approved'). All 6 requires_approval=true historical jobs (3078, 3106..3110) return strict HTTP 404 not_found, whereas all 32 caller-owned model_id=20 (Codex, requires_approval=false) historical and active Wave 1..4 jobs (including 3197 and active Wave 4 3323..3330) return sanitized HTTP 200."
+    },
+    "historical_arena4_jobs_visibility_partition": [
+      {
+        "proposal_id": 1,
+        "job_id": 3078,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 1,
+        "provider_id": "deepseek",
+        "model_requires_approval": true,
+        "visible_in_research_tasks_list": false
+      },
+      {
+        "proposal_id": 5,
+        "job_id": 3110,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 1,
+        "provider_id": "deepseek",
+        "model_requires_approval": true,
+        "visible_in_research_tasks_list": false
+      },
+      {
+        "proposal_id": 6,
+        "job_id": 3109,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 1,
+        "provider_id": "deepseek",
+        "model_requires_approval": true,
+        "visible_in_research_tasks_list": false
+      },
+      {
+        "proposal_id": 7,
+        "job_id": 3108,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 1,
+        "provider_id": "deepseek",
+        "model_requires_approval": true,
+        "visible_in_research_tasks_list": false
+      },
+      {
+        "proposal_id": 8,
+        "job_id": 3107,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 1,
+        "provider_id": "deepseek",
+        "model_requires_approval": true,
+        "visible_in_research_tasks_list": false
+      },
+      {
+        "proposal_id": 9,
+        "job_id": 3106,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 1,
+        "provider_id": "deepseek",
+        "model_requires_approval": true,
+        "visible_in_research_tasks_list": false
+      },
+      {
+        "proposal_id": 10,
+        "job_id": 3134,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 11,
+        "job_id": 3133,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 12,
+        "job_id": 3132,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 13,
+        "job_id": 3131,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 14,
+        "job_id": 3130,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 15,
+        "job_id": 3129,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 16,
+        "job_id": 3128,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 17,
+        "job_id": 3127,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": null,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 18,
+        "job_id": 3170,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 19,
+        "job_id": 3169,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 20,
+        "job_id": 3168,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 21,
+        "job_id": 3167,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 22,
+        "job_id": 3166,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 23,
+        "job_id": 3165,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 24,
+        "job_id": 3164,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 25,
+        "job_id": 3163,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 26,
+        "job_id": 3197,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 27,
+        "job_id": 3196,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 28,
+        "job_id": 3195,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 29,
+        "job_id": 3194,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 30,
+        "job_id": 3193,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 31,
+        "job_id": 3205,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 32,
+        "job_id": 3192,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 33,
+        "job_id": 3191,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 42,
+        "job_id": 3330,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 43,
+        "job_id": 3329,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 44,
+        "job_id": 3328,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 45,
+        "job_id": 3327,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 46,
+        "job_id": 3326,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 47,
+        "job_id": 3325,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 48,
+        "job_id": 3324,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      },
+      {
+        "proposal_id": 49,
+        "job_id": 3323,
+        "submitted_by_subject": "agent-research-mac",
+        "reviewer_subject": "admin",
+        "review_note": null,
+        "requested_model_id": 20,
+        "approved_model_id": 20,
+        "provider_id": "codex",
+        "model_requires_approval": false,
+        "visible_in_research_tasks_list": true
+      }
+    ]
+  },
+  "G5": {
+    "verification": {
+      "pass": true,
+      "checks": {
+        "sentinel_count_matches": true,
+        "all_sentinels_discovery_end_date_intact": true,
+        "zero_eval_keys": true
+      },
+      "observed": {
+        "total_sentinels": 10,
+        "intact_count": 10,
+        "expected_discovery_end_date": "2026-12-04",
+        "eval_key_hits": []
+      }
+    },
+    "arena1_only_watermark_sentinels_post": [
+      {
+        "id": 45808,
+        "name": "raw_extreme_event_quality",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T15:59:18Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "accepted",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45793,
+        "name": "close_open_wma_direction",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T15:56:07Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "accepted",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45756,
+        "name": "float_turnover_quality_2",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "industry",
+          "cap_valuation",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T15:48:42Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "accepted",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45713,
+        "name": "close_vwap_reversion_quality",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T15:40:14Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "accepted",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45706,
+        "name": "amount_price_elasticity_4",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "industry"
+        ],
+        "updated_at": "2026-12-13T15:39:34Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "accepted",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45926,
+        "name": "range_cashflow_profit_change",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T16:30:22Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "rejected",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45925,
+        "name": "gross_margin_equity_change",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T16:30:21Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "rejected",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45924,
+        "name": "relative_gap_cashflow_rank_spread",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "benchmark",
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T16:29:46Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "rejected",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45923,
+        "name": "range_profitability_change_rank",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T16:29:46Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "rejected",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      },
+      {
+        "id": 45922,
+        "name": "benchmark_gap_profit_change",
+        "kind": "expr",
+        "source": "llm",
+        "discovery_end_date": "2026-12-04",
+        "field_groups": [
+          "ohlcv",
+          "benchmark",
+          "industry",
+          "fundamental"
+        ],
+        "updated_at": "2026-12-13T16:29:17Z",
+        "baseline_discovery_end_date": "2026-12-04",
+        "baseline_status": "rejected",
+        "baseline_arena_ids": [
+          1
+        ],
+        "intact": true
+      }
+    ]
+  },
+  "security_and_blind_state_audit": {
+    "snapshot_eval_key_count": 0,
+    "snapshot_credential_leak_count": 0,
+    "snapshot_billing_privacy_leak_count": 0
+  }
+}

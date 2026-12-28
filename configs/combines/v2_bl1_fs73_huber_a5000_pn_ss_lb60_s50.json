@@ -1,0 +1,14 @@
+{
+  "embargo_days": 6,
+  "label_horizon": 5,
+  "preprocess": "cs_zscore",
+  "linear": {
+    "alpha": 5000.0
+  },
+  "post_neutralize": {
+    "style": "vol",
+    "controls": "sector_size",
+    "lookback_days": 60,
+    "strength": 0.5
+  }
+}

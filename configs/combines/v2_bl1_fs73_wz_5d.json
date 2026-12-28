@@ -1,0 +1,4 @@
+{
+  "label_horizon": 5,
+  "preprocess": "cs_zscore"
+}

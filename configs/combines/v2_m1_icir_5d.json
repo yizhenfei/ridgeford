@@ -1,0 +1,5 @@
+{
+  "embargo_days": 6,
+  "label_horizon": 5,
+  "preprocess": "cs_zscore"
+}
