@@ -8,6 +8,7 @@ strategies/**/Cargo.lock
 reports/raw/
 reports/*.csv
 reports/*.parquet
+scratch/
 
 # Python / OS / Editor
 .venv/

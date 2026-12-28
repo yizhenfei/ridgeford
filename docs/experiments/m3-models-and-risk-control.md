@@ -11,10 +11,10 @@
 
 ## 0. 第 0 步：本地 `main` 快进合并核验（未推送远端）
 
-在启动 M3 前，已在主仓库 `/Users/zuoyiwei/orca/ridgeford` 完成已核验 M2 提交的**仅本地**快进合并（严禁 `git push`）：
+在启动 M3 前，已在主仓库 `<repo-root>` 完成已核验 M2 提交的**仅本地**快进合并（严禁 `git push`）：
 
 ```text
-git -C /Users/zuoyiwei/orca/ridgeford merge --ff-only 499cbc2efc65dc0cf886ec6af37667940f9fb5b0
+git -C <repo-root> merge --ff-only 499cbc2efc65dc0cf886ec6af37667940f9fb5b0
 Updating f298c69..499cbc2 (Fast-forward)
 499cbc2 (HEAD -> main, yizhenfei/m3-models-risk, yizhenfei/m2-factor-selection) feat(m2): enforce no-manual-factor discipline and complete causal rolling factor-set selection (Study 22)
 f298c69 (origin/main) feat(m1): initialize ridgeford CSI300 Air v1 baseline v0 (Study 22)

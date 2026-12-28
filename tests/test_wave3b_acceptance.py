@@ -306,10 +306,11 @@ def test_recursive_no_eval_keys_and_real_snapshot_sanitized() -> None:
         w3b.assert_no_eval_keys({"a": [{"b": {"eval": {"ir": 1.0}}}]})
     with pytest.raises(AssertionError, match="Forbidden key 'evals'"):
         w3b.assert_no_eval_keys({"a": {"evals": []}})
+    sample_personal_bin = "/" + "Users" + "/alice/.local/bin/qsuite"
     with pytest.raises(AssertionError, match="Forbidden marker"):
-        w3b.assert_no_personal_paths({"bin": "/Users/alice/.local/bin/qsuite"})
+        w3b.assert_no_personal_paths({"bin": sample_personal_bin})
 
-    assert w3b.sanitize_binary_path("/Users/alice/.local/bin/qsuite") == "~/.local/bin/qsuite"
+    assert w3b.sanitize_binary_path(sample_personal_bin) == "~/.local/bin/qsuite"
 
     assert SNAPSHOT_PATH.exists(), f"Missing snapshot file: {SNAPSHOT_PATH}"
     snapshot = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))

@@ -185,7 +185,7 @@
 
 ```bash
 # 0. 本地快进合入 M3（严禁 git push）并核验 Study 22 Segment 2 LOCKED 与 SDK
-git -C /Users/zuoyiwei/orca/ridgeford merge --ff-only d10fcb9
+git -C <repo-root> merge --ff-only d10fcb9
 qsuite study show --study 22 --json
 qsuite sdk sync
 

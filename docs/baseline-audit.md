@@ -1,7 +1,7 @@
 # Ridgeford 仓库与 QSuite A 股多因子存量资产只读基线审计报告
 
 - **审计时间**：2026-12-26（只读盘点，未对本地仓库或 QSuite 远端做任何写操作）
-- **审计范围**：本地 `/Users/zuoyiwei/orca/ridgeford` 仓库现状 + QSuite prod 全部 21 个 Study、核心因子集/组合/回测基线、20 个已编译策略、`capabilities` 数据与 SDK/ABI 边界
+- **审计范围**：本地 `<repo-root>` 仓库现状 + QSuite prod 全部 21 个 Study、核心因子集/组合/回测基线、20 个已编译策略、`capabilities` 数据与 SDK/ABI 边界
 - **远端环境快照**：`qsuite CLI 0.1.0` ｜ `server 0.1.0` (`build_id: f14bb59d4c0e-linux-x86_64`, `protocol_version: 47`) ｜ 鉴权账号 `agent-research-mac`（`role: research`）｜ 数据水位 `1990-12-19 ~ 2026-12-18`（`generated_at: 2026-12-24T10:14:12Z`）
 
 ---
@@ -10,12 +10,12 @@
 
 | 检查项 | 现状 |
 |---|---|
-| 目录路径 | `/Users/zuoyiwei/orca/ridgeford` |
+| 目录路径 | `<repo-root>` |
 | 工作区内容 | **完全空仓**（仅包含 `.git/` 目录，无任何业务文件、配置、`.qsuite.toml` 或 `.qsuite/sdk`） |
 | Git 状态 | `## No commits yet on main...origin/main [gone]`（0 commits，无暂存、无未跟踪文件） |
 | 远程仓库 | `origin = https://github.com/yizhenfei/ridgeford.git`（fetch/push） |
-| Worktree | 仅主工作区 `/Users/zuoyiwei/orca/ridgeford [main]` |
-| 本机 CLI 连通性 | `/Users/zuoyiwei/.local/bin/qsuite` 就绪，`auth whoami` 返回 `authenticated: true, role: research` |
+| Worktree | 仅主工作区 `<repo-root> [main]` |
+| 本机 CLI 连通性 | `~/.local/bin/qsuite` 就绪，`auth whoami` 返回 `authenticated: true, role: research` |
 
 **结论**：`ridgeford` 处于零历史包袱的纯空仓初始化状态，可直接从零建立规范的目录结构、`.qsuite.toml`、`.gitignore` 与 SDK 同步工作流（注意勿将任何凭证写入仓库）。
 
