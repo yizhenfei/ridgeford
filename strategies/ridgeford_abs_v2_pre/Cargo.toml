@@ -1,0 +1,14 @@
+[package]
+name = "ridgeford-abs-v2-pre"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "ridgeford_abs_v2_pre"
+crate-type = ["rlib", "cdylib"]
+path = "src/lib.rs"
+
+[dependencies.qsuite-strategy-sdk]
+path = "../../.qsuite/sdk/qsuite-strategy-sdk"
+
+[workspace]

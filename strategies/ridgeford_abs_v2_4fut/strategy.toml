@@ -1,0 +1,20 @@
+name = "ridgeford_abs_v2_4fut"
+version = "2.3.0-4fut"
+description = "Ridgeford v2 四品种股指期货精确成分对冲研究策略（ABI v6：IH+IF+IC+IM 动态乘数 + PIT五桶 + 5桶日终权重与4品种无偏基差遥测）"
+market = "cn_a"
+source = "strategy.rs"
+
+[[factor_slots]]
+description = "主选股 Alpha 因子槽位（支持上游冻结信号热插拔）"
+required = true
+slot = "alpha"
+
+[[factor_slots]]
+description = "可选第二 Alpha 因子槽位（用于双/三槽位加权融合）"
+required = false
+slot = "alpha_b"
+
+[[factor_slots]]
+description = "可选第三 Alpha 因子槽位（用于三槽位多族系加权融合）"
+required = false
+slot = "alpha_c"

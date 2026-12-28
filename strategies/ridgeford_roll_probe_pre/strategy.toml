@@ -1,0 +1,4 @@
+name = "ridgeford_roll_probe_pre"
+description = "Ridgeford v2 Prestudy Probe 0(b): zero-stock-factor non-dominant CFFEX IF/IC contract data, execution, and R0-R3 roll diagnostics (ABI v6)"
+market = "cn_a"
+source = "strategy.rs"
