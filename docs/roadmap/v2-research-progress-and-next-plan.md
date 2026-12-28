@@ -6,7 +6,7 @@
 - **核心设计依据与关联文档**：
   - 组合架构与蓝图：[v2-absolute-return-blueprint.md](../v2-absolute-return-blueprint.md)、[ridgeford-v2-portfolio-architecture.md](../design/ridgeford-v2-portfolio-architecture.md)
   - 自动化挖掘手册与信号登记表：[ridgeford-v2-llm-mining-playbook.md](../design/ridgeford-v2-llm-mining-playbook.md)、[v2-alpha-signal-registry.md](../experiments/v2-alpha-signal-registry.md)
-  - 近期主线实测报告：[H31b](../experiments/v2-h31b-csi800-3leg-and-im-report.md)、[H32](../experiments/v2-h32-4fut-im-ih-hedging-report.md)、[H33a](../experiments/v2-h33a-native-csi800-study-and-lgbm.md)、[H34](../experiments/v2-h34-turnover-cure-lgbm-csi1800-report.md)、[H35a](../experiments/v2-h35a-csi1000-native-and-dualpool-cm3-report.md)
+  - 近期主线实测报告：[H31b](../experiments/v2-h31b-csi800-3leg-and-im-report.md)、[H32](../experiments/v2-h32-4fut-im-ih-hedging-report.md)、[H33a](../experiments/v2-h33a-native-csi800-study-and-lgbm.md)、[H34](../experiments/v2-h34-turnover-cure-lgbm-csi1800-report.md)、[H35a](../experiments/v2-h35a-csi1000-native-and-dualpool-cm3-report.md)、[H35b](../experiments/v2-h35b-dualpool-bucket-routing-cm3-report.md)
   - 研究纪律与发布闸门：[research-discipline.md](../research-discipline.md)、[v2_release_gate.py](../../scripts/v2_release_gate.py)
 
 ---
@@ -126,7 +126,26 @@ Ridgeford V2 定位为 A 股纯权益域内绝对收益核心产品：以低换�
    - `Study 27` `BT#2568`（`h=70%, 85/15`）在 `2024-09-30` 触发 `924` EOD 保证金警示（**`138.17% / 1.09x / 自由现金 -442.3w`**）；
    - [H32](../experiments/v2-h32-4fut-im-ih-hedging-report.md) 显示 `85/15 h=80%` 在 `924` 的 EOD 占用率达 **`85.37%–94.06%`（`1.59x–1.76x < 2.00x`）**，切换 **`80/20`** 后降至 **`51.09%–62.66%`（`2.39x–2.94x`）** 安全区。
 
-### 3.4 已证伪并封存的方向对照表
+### 3.4 分池对口打分路由突破（`H35b`：`ridgeford_abs_v2_dualpool`, `id=26 build=60`）
+
+为彻底消除 `H35a` 单分全局混排导致的跨池蚕食，`H35b`（[报告](../experiments/v2-h35b-dualpool-bucket-routing-cm3-report.md)）交付了独立 5 槽位分池路由策略 **`ridgeford_abs_v2_dualpool`**（`strategy_id = 26`, `build_id = 60`, `v2.4.0-dualpool`, `31/31` Rust 单测通过）：`alpha / alpha_b / alpha_c` 仅服务 `Pool_800`（上证 50 + 沪深 300 + 中证 500），`alpha_d / alpha_e` 仅服务 `Pool_1000`（中证 1000），支持 `routing_mode = 0 / 1 / 2`。
+
+- **`G0` 零误差对齐门禁**：`BT#2587`（`routing_mode = 0`）对比 `H34` `BT#2509`，在全期 `1,456` 个交易日实现 **`CAGR` 偏差 `0.000000 bps`、`MaxDD` 偏差 `0.000000 bps`、终值与逐日权益/现金偏差 `0.000000 元`、`total_fills = 19,624` 逐笔一致**。
+- **彻底根除跨池混排污染**：`mode=1` 全部 `14` 组精准命中目标配额且 **`s1000_fallbacks = 0`**。对比 `H35a` 全局混排 `BT#2574`（`B_300_ex50 IM +3.28%`, `B_500 IM +5.86%`），分池路由 **`BT#2590`** 将 `IM` 时代 **`B_300_ex50` 拉回至 `+15.17%`（`+11.89%`）**、**`B_500` 拉回至 `+14.96%`（`+9.10%`）**，同期 `B_1000` 为 `+4.72%`、`B_other` 为 `+8.60%`；`PR #254` **`40/40 PASS`**（最大单品种误差 `0.000313 元`），五桶闭合误差均在 `[-0.0050w, +0.0049w]`。
+
+| 定位 | `BT#` | 配置 (`锚 / 1000 腿 / 路由 / 档位`) | `CAGR` | `MaxDD` | `Sharpe` | `Calmar` | 正年 (`2022`) | 股换手 | `300M R3a` | `924 EOD` (`min_cov`) | 红队总评 |
+|---|---:|---|---:|---:|---:|---:|:---:|---:|---:|---:|:---:|
+| **全期夏普/低换手总冠** | **`2590`** | `P3_to08` + `C1000_ens` / `m1 Q(48,20,12) b180` / `CM3 h70 85/15` | **`14.52%`** | **`8.90%`** | **`1.217`** | **`1.631`** | **`6/6`** (`+3.17%`) | **`4.86x`** | `14.37%` (`-0.15%`, 0 拒单) | `63.4% (2.36x)` | **`8/8 PASS`** |
+| **全期绝对收益冠军** | **`2591`** | 同上 / `CM3 h60 85/15` | **`15.18%`** | `9.91%` | `1.193` | `1.532` | **`6/6`** (`+2.44%`) | **`4.86x`** | — | **`38.6% (3.88x)`** | 触发门槛 |
+| **纯 `CSI 1800` 历史冠军** | **`2600`** | `P3_to08` + `C1000_ens` / `m1 Q(60,20,0) b180` / `CM3 h60 85/15` | **`12.82%`** | **`7.84%`** | **`1.135`** | **`1.636`** | **`6/6`** (`+2.73%`) | **`5.21x`** | `12.62%` (`-0.20%`, 0 拒单) | `49.6% (3.03x)` | **`8/8 PASS`** |
+
+> **`H35b` 关键压力与边界记录**：
+> 1. **`BT#2590` 与 `BT#2600` 双双斩获 `RT 8/8 PASS`**：系项目首个在 `IF + IC + IM` 三指数真实成分匹配对冲下通过全部 `8` 项压力测试的配置。`BT#2590` 达成 `RT-G2 = -0.300%/5bps`、`RT-G3 = -0.0420%`、`RT-G4 50M-200M` 极差 `0.08%`、`RT-G6 worst = 13.72%`（衰减仅 **`0.80%`**）；`BT#2600` 较 `H34` `BT#2508` 提升 **`+2.96%` CAGR 与 `+0.159` Sharpe**，`4/4` 组 `mode=1` 纯 `CSI 1800` 全部 `>= 11.11%` 且 `6/6`。
+> 2. **`2024` 中证 1000 子池衰减归因**：`F#72118`（`Study 24` 零重叠 `FS#145` 浅层平滑 `LightGBM`, `C#7183`, `IR = 1.865`, `2022 +10.02%`）在 `2024` 单独回落 `-2.08%`，压低了 `mode=1` 下 `25%` 仓位 `B_1000` 桶的 `IM` 时代收益（`+4.28% ~ +5.74%`），是 `BT#2590` 距离同时站上 `15%+ / Sharpe 1.20+ / 8/8` 的主攻突破口。
+> 3. **动态跨池竞争 `routing_mode=2` 边界**：`BT#2601`（`U35 h70 85/15`）在 `IM` 时代录得 **`11.63% / MaxDD 4.47% / Sharpe 1.221`**、`B_500 IM +19.60%`、`B_1000 IM +10.51%`，但因 `Pool_1000`（`1,000` 股）与 `Pool_800`（`800` 股）同尺百分位竞争吸纳了 **`51.6%`** 仓位，致换手升至 **`7.04x`**、`924 EOD` 逼近警戒（**`95.8% / 1.57x`**），需加装 `Pool_1000` 权重上限与 `80/20` 现金带后再评估。
+> 4. **平台过滤已知边界**：`combine_config.sample_filter.max_circ_cap_yi` 当前返回 `HTTP 422 unknown field`（仅支持 `min_circ_cap_yi`）。
+
+### 3.5 已证伪并封存的方向对照表
 
 | 证伪方向 | 来源报告 | 实证依据与封存理由 |
 |---|---|---|
@@ -140,35 +159,28 @@ Ridgeford V2 定位为 A 股纯权益域内绝对收益核心产品：以低换�
 
 ---
 
-## 四、下一步投研推进计划（四步有序路线图）
+## 四、下一步投研推进计划（三步有序路线图）
 
 ```mermaid
 flowchart LR
-    S1["第一步（在途实测）\n分池对口打分路由 + CM3\n隔离分支 H35b"] --> S2["第二步（脚本已预置）\nArena 6 + Arena 7 双 5d\n定向低换手挖掘 (4+4)"]
-    S2 --> S3["第三步（零模型额度）\n5d 正向种子受控 GP\n三路交叉剪枝进化"]
-    S3 --> S4["第四步（终验与报批）\n8/8 压力测试满贯锁定\n一次性 Seg2 盲验审批"]
+    S1["第一步（脚本已预置）\nArena 6 + Arena 7 双 5d\n定向低换手挖掘 (4+4)"] --> S2["第二步（零模型额度）\n5d 正向种子受控 GP\n三路交叉剪枝进化"]
+    S2 --> S3["第三步（终审与报批）\nPool_1000 上限验证与\n15%+/1.20+/8/8 锁定盲验"]
 ```
 
-### 第一步（当前在途实测）：策略层「中证 800 + 中证 1000」分池对口打分路由与三指数对冲冲刺 `15%+`
+### 第一步（挖掘脚手架已预置，待平台 Wave 3D 锁等待与计量发版放行后即刻启动）：双 `5 日` 靶场分批定向自动化挖掘
 
-- **执行位置**：独立活跃工作树分支 `yizhenfei/v2-h35b-dualpool-bucket-routing-cm3`（本主干同步任务全程零触碰）。
-- **核心架构改造**：按每日时点（PIT）成分归属在策略层隔离路由——沪深 300 与中证 500 桶仅由中证 800 三腿信号排序，中证 1000 桶仅由原生中证 1000「等权线性 + 浅层树模型 `50/50` 融合」信号排序，各桶独立维护同分位滞后缓冲带与最小调仓死区，从机制上消除 `H35a` 的 `-11%` 跨池蚕食。
-- **验收目标**：验证三指数真实成分匹配对冲（`IF + IC + IM`、`80/20` 现金缓冲保护高对冲 `IM`）在消除混排污染后的样本内净年化、回撤、夏普与 `RT-G1..RT-G8` 全套压力测试表现。
-
-### 第二步（挖掘脚手架已预置，待平台锁等待与计量发版放行后即刻启动）：双 `5 日` 靶场分批定向自动化挖掘
-
-- **执行脚本**：[propose_dual_5d_arenas_wave.py](../../scripts/propose_dual_5d_arenas_wave.py)（默认 `--dry-run`，内置同名/ID 防重提幂等守卫与 `--verify-batch 1` 只读结算核验）。
-- **统一硬护栏参数**：默认选用免审批高性价比模型 **`GPT-5.6 Luna`**（`--model-id 28`），`--reasoning-effort low`、`--max-rounds 25`、`--batch-size 8`、显式 **`--max-candidates 200`**、单路预算封顶 **`--max-total-cost 10.00`**、`--no-auto-flip`、`--min-corr-vol -0.25`，硬排除 `ownership,etf,crypto_orderflow,crypto_perp,crypto_sentiment` 并按路隔离 `intraday` / `fundamental`。
+- **核心目标**：重点补强 `25%` 仓位中证 1000 子池在 `2024` 年风格轮动期的原生低换手因子储备（同步扩充中证 800 正交因子），推动 `ridgeford_abs_v2_dualpool` 单一冻结三指数对冲配置同时稳定站上 **`>= 15.0%` 净年化、`>= 1.20` 夏普与 `8/8` 压力测试**。
+- **执行脚本与统一护栏**：[propose_dual_5d_arenas_wave.py](../../scripts/propose_dual_5d_arenas_wave.py)（默认 `--dry-run`，内置同名/ID 防重提幂等守卫与 `--verify-batch 1` 只读结算核验）；默认优先免审批高性价比模型 **`GPT-5.6 Luna`**（`--model-id 28`），`--reasoning-effort low`、`--max-rounds 25`、`--batch-size 8`、显式 **`--max-candidates 200`**、单路总预算硬顶 **`--max-total-cost 10.00`**、`--no-auto-flip`、`--min-corr-vol -0.25`，硬排除 `ownership,etf,crypto_orderflow,crypto_perp,crypto_sentiment` 并按路隔离 `intraday` / `fundamental`。
 - **分批节奏**：
   - **Batch 1（`2+2`）**：`Arena 6`（基本面质量估值 + 机构锁仓/相对强度，`--max-turnover 0.048, --min-corr-size 0.0`）+ `Arena 7`（成长现金流质量 + 资金吸筹，`--max-turnover 0.060, --min-corr-size -0.10`）；完成后立即执行 `--verify-batch 1` 核验模型回执、实际通过率（若 `Arena 7` 原始流 `< 2%` 再由 `admin` 微调 `min_rank_ic`）与费用结算。
   - **Batch 2（`2+2`）**：`Arena 6`（事件分红治理修复 + 量价波动非对称）+ `Arena 7`（减持回购事件 + 中盘流动性路径）。
 
-### 第三步（零模型额度消耗，待平台遗传规划正向选拔与去重预热修复上线后执行）：受控遗传规划交叉剪枝进化
+### 第二步（零模型额度消耗，待平台遗传规划正向选拔与去重预热修复上线后执行）：受控遗传规划交叉剪枝进化
 
 - **前置依赖**：平台完成 `ExactDedup` 预热崩溃修复及正向 `train_icir` 选拔修复（参见 [v2-m2-gp-wave1-report.md](../experiments/v2-m2-gp-wave1-report.md) 故障取证），以及 GP `field_groups` 枚举与 `capabilities` 新规范名对齐。
 - **执行方案**：从 `Arena 6` 与 `Arena 7` 新产出的高信息比、低换手正向种子中提取父本，运行三路（基本面、资金流/事件、日内量价）受控深度代数遗传规划交叉剪枝进化，在零 LLM token 消耗下持续扩充低相关候选池。
 
-### 第四步：样本内 `8/8` 压力测试全满贯收口、单一冻结参数锁定与一次性样本外解锁报批
+### 第三步：动态路由权重上限验证、单一冻结配置终审与一次性样本外解锁报批
 
-- **冻结前置门禁**：在 `IF + IC + IM` 三指数真实成分匹配对冲主线上达成样本内 `CAGR >= 15.0%`、`MaxDD <= 12.0%`、`Sharpe >= 1.20`、`Calmar >= 1.30`、`6/6` 日历年全正、`RT-G1..RT-G8` 全满贯、`PR #254` 逐笔会计闭合以及邻域参数高原稳健性验证；同步确认 `IM` 小样本 `D-0` 门禁口径裁决。
-- **一键报批与一次性盲验**：运行 [v2_release_gate.py](../../scripts/v2_release_gate.py) 生成 `13` 项硬门禁 `GO / NO-GO` 审批包，锁定唯一冻结参数与策略产物；获批后对 `2025–2026` 封存 `Segment 2` 执行一次性、零调参样本外盲验，验证后该课题永久封存。
+- **动态竞争模式收口**：按需验证 `routing_mode=2` 动态跨池竞争模式下的 `Pool_1000` 权重上限约束（配合 `80/20` 现金带与缓冲带参数），检验能否兼顾 `BT#2601` 展示的高 `IM` 收益（`Sharpe 1.221`、`B_1000 IM +10.51%`）与低换手、`924` 保证金安全边界。
+- **冻结门禁与一次性盲验**：在 `IF + IC + IM` 三指数真实成分匹配主线上完成单一冻结配置与 `CAGR >= 15.0%`、`MaxDD <= 12.0%`、`Sharpe >= 1.20`、`Calmar >= 1.30`、`6/6`、`RT-G1..RT-G8` `8/8` 全满贯、`PR #254` 逐笔闭合及邻域高原稳健性核验后，运行 [v2_release_gate.py](../../scripts/v2_release_gate.py) 生成 `13` 项硬门禁 `GO / NO-GO` 审批包呈报审批，获批后对 `2025–2026` 封存 `Segment 2` 执行一次性零调参盲验（验证后该课题永久封存）。

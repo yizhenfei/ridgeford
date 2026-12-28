@@ -2,7 +2,7 @@
 
 本仓库承载岭渡基金（Ridgeford）A 股多因子绝对收益产品的因果筛选配置、Rust 策略源码、回测归因脚本、自动化挖掘手册、验收报告与研究路线图，通过远程 `qsuite` CLI 对接生产环境 `qsuited` 开展样本内研发。
 
-> **核心总览与下一步计划**：**[docs/roadmap/v2-research-progress-and-next-plan.md](docs/roadmap/v2-research-progress-and-next-plan.md)** — 完整汇总 V2 样本内（`2018–2024`）自动化挖掘规律、滞后缓冲带降换手、三指数真实成分匹配对冲（`IF+IC+IM`）与双指数最小方差对照（`IF+IC`）基准成绩单、跨池全局混排污染定律及四步下一步推进路线图。
+> **核心总览与下一步计划**：**[docs/roadmap/v2-research-progress-and-next-plan.md](docs/roadmap/v2-research-progress-and-next-plan.md)** — 完整汇总 V2 样本内（`2018–2024`）自动化挖掘规律、滞后缓冲带降换手、三指数真实成分匹配对冲（`IF+IC+IM`）与 **`H35b` 分池对口打分路由突破**（`ridgeford_abs_v2_dualpool` `id=26 build=60`：`BT#2590` `14.52% / Sharpe 1.217 / RT 8/8 PASS`、`BT#2591` `15.18%`、纯 `CSI 1800` `BT#2600` `12.82% / RT 8/8 PASS`）以及三步下一步推进路线图。
 
 ## 1. 课题状态与核心治理红线
 
@@ -45,6 +45,7 @@ ridgeford/
 │   └── baseline-audit.md             # 存量资产只读审计（已脱敏）
 ├── factors/                          # 仅保留 M1 Baseline v0 历史归档因子（严禁新增或修改）
 ├── strategies/
+│   ├── ridgeford_abs_v2_dualpool/    # V2 5 槽位分池对口打分路由策略（IF+IC+IM，id=26, build_id=60）
 │   ├── ridgeford_abs_v2_pre/         # V2 主策略（IF+IC / CM3，远端已部署 id=24, build_id=58）
 │   ├── ridgeford_abs_v2_4fut/        # V2 四品种扩展策略（IH+IF+IC+IM，id=25, build_id=59）
 │   ├── ridgeford_roll_probe_pre/     # 展期执行探针策略
@@ -66,8 +67,10 @@ pytest
 # 2. 策略单文件打包逐字节确定性校验
 python3 strategies/ridgeford_abs_v2_pre/bundle.py --check
 python3 strategies/ridgeford_abs_v2_4fut/bundle.py --check
+python3 strategies/ridgeford_abs_v2_dualpool/bundle.py --check
 
 # 3. Rust 策略离线单元测试（需先执行 qsuite sdk sync 准备 .qsuite/sdk/）
+cargo test --offline --manifest-path strategies/ridgeford_abs_v2_dualpool/Cargo.toml
 cargo test --offline --manifest-path strategies/ridgeford_abs_v2_pre/Cargo.toml
 cargo test --offline --manifest-path strategies/ridgeford_abs_v2_4fut/Cargo.toml
 cargo test --offline --manifest-path strategies/ridgeford_roll_probe_pre/Cargo.toml
