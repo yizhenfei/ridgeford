@@ -4,6 +4,8 @@
 
 > **核心总览与下一步计划**：**[docs/roadmap/v2-research-progress-and-next-plan.md](docs/roadmap/v2-research-progress-and-next-plan.md)** — 完整汇总 V2 样本内（`2018–2024`）自动化挖掘规律、滞后缓冲带降换手、三指数真实成分匹配对冲（`IF+IC+IM`）与 **`H35b` 分池对口打分路由突破**（`ridgeford_abs_v2_dualpool` `id=26 build=60`：`BT#2590` `14.52% / Sharpe 1.217 / RT 8/8 PASS`、`BT#2591` `15.18%`、纯 `CSI 1800` `BT#2600` `12.82% / RT 8/8 PASS`）以及三步下一步推进路线图。
 
+[GP 因子池扩展方法研究](docs/design/gp-factor-pool-expansion.md) 独立研究如何提高靶场新增准入因子数。H36b 的组合应用见 [P0 扩池归因](docs/experiments/gp-pool-p0.md)。
+
 ## 1. 课题状态与核心治理红线
 
 | 课题 ID | 名称 | 标的池 / 基准 | 分段状态 | 定位 |
