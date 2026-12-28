@@ -1,0 +1,30 @@
+name = "ridgeford_abs_v2_dualpool"
+version = "2.4.0-dualpool"
+description = "Ridgeford v2 分池对口打分路由四品种对冲研究策略（ABI v6：5槽位 CSI800/CSI1000 隔离打分 + routing_mode=0/1/2 + IH+IF+IC+IM 动态乘数与PIT五桶遥测）"
+market = "cn_a"
+source = "strategy.rs"
+
+[[factor_slots]]
+description = "CSI 800 主选股 Alpha 因子槽位（支持上游冻结信号热插拔）"
+required = true
+slot = "alpha"
+
+[[factor_slots]]
+description = "CSI 800 可选第二 Alpha 因子槽位（用于双/三槽位加权融合）"
+required = false
+slot = "alpha_b"
+
+[[factor_slots]]
+description = "CSI 800 可选第三 Alpha 因子槽位（用于三槽位多族系加权融合）"
+required = false
+slot = "alpha_c"
+
+[[factor_slots]]
+description = "CSI 1000 专属主 Alpha 因子槽位（routing_mode=1/2 使用；mode=0 完全忽略）"
+required = false
+slot = "alpha_d"
+
+[[factor_slots]]
+description = "CSI 1000 专属可选第二 Alpha 因子槽位（如浅层平滑 LightGBM，与 alpha_d 按 csi1000_slot_e_weight_pct 融合）"
+required = false
+slot = "alpha_e"
