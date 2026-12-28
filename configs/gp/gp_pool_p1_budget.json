@@ -1,0 +1,233 @@
+{
+  "reference_arena_id": 7,
+  "reference_gp_run": 7330,
+  "build_id": "b383c3b3edbb-linux-x86_64",
+  "import_options": {
+    "exclude_field_groups": ["ownership", "etf"],
+    "exclude_sources": ["manual"],
+    "kinds": ["expr"],
+    "max_abs_rank_corr": 0.55,
+    "max_discovery_end_date": "2024-12-31",
+    "recheck_rejected": false,
+    "record_rejections": true,
+    "source_arena_ids": null,
+    "source_study_id": null
+  },
+  "arena": {
+    "bar_interval": "1d",
+    "benchmark": "H00852.CSI",
+    "end_date": "2024-12-31",
+    "exec_price": "open",
+    "fee_bps": 15.0,
+    "ic_horizon": 5,
+    "market": "cn_a",
+    "max_two_sided_turnover": 0.06,
+    "min_list_days": 60,
+    "min_margin_bps": 15.0,
+    "min_rank_autocorr_1d": 0.8,
+    "min_rank_ic": 0.022,
+    "min_rank_ic_ann_ir": 1.531,
+    "neutralize": "sector_size",
+    "start_date": "2018-01-02",
+    "universe": "000852.SH"
+  },
+  "source_ids": [
+    72143,
+    72165,
+    72191,
+    72245,
+    72368,
+    72400,
+    72404,
+    72443,
+    72538,
+    72540,
+    72541,
+    72555,
+    72557,
+    72607,
+    72619,
+    72638,
+    72673,
+    72690,
+    72711,
+    72741,
+    72751,
+    72766,
+    72767,
+    72768,
+    72811,
+    72968,
+    73062,
+    73244,
+    73378,
+    73545,
+    73658,
+    73659,
+    73660,
+    73661,
+    73662,
+    73704,
+    73740,
+    73898,
+    73924,
+    73993,
+    74202,
+    74268,
+    74369,
+    74659
+  ],
+  "budget_per_arm": 30000,
+  "rng_seeds": [
+    70802001,
+    70802002,
+    70802003,
+    70802004,
+    70802005
+  ],
+  "arms": [
+    {
+      "arena_id": 8,
+      "import_task_id": 7396,
+      "task_ids": [7406, 7485, 7491, 7494, 7502],
+      "population_size": 200,
+      "generations": 30,
+      "runs": 5
+    },
+    {
+      "arena_id": 9,
+      "import_task_id": 7398,
+      "task_ids": [7407, 7486, 7492],
+      "population_size": 400,
+      "generations": 25,
+      "runs": 3
+    },
+    {
+      "arena_id": 10,
+      "import_task_id": 7397,
+      "task_ids": [7408, 7487, 7493],
+      "population_size": 200,
+      "generations": 50,
+      "runs": 3
+    }
+  ],
+  "common_config": {
+    "seed": {
+      "mode": "hybrid",
+      "source": "explicit",
+      "seed_factor_ids": [
+        72540,
+        72741,
+        73378,
+        72555,
+        72541,
+        72766,
+        73545,
+        72400,
+        73062,
+        72404,
+        72811,
+        72768,
+        72767,
+        72638,
+        72165
+      ],
+      "seed_ratio": 0.4,
+      "building_block_prob": 0.45
+    },
+    "space": {
+      "field_groups": [
+        "events",
+        "money_flow",
+        "margin_trading",
+        "financial_report",
+        "daily_basic",
+        "price_volume"
+      ],
+      "window_grid": [
+        15,
+        20,
+        30,
+        40,
+        60,
+        90,
+        120
+      ],
+      "constants": [
+        -1.0,
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "max_ast_depth": 6,
+      "max_ast_nodes": 28,
+      "min_ast_nodes": 3
+    },
+    "evolution": {
+      "elitism_count": 5,
+      "tournament_size": 4,
+      "parsimony_prob": 0.7,
+      "crossover_prob": 0.65,
+      "subtree_mut_prob": 0.12,
+      "point_mut_prob": 0.13,
+      "hoist_mut_prob": 0.1,
+      "max_per_skeleton": 2,
+      "max_accepted": 15
+    },
+    "split": {
+      "evo_train_ratio": 0.7,
+      "min_val_icir_ratio": 0.4,
+      "min_val_icir": 0.5
+    },
+    "fitness": {
+      "min_coverage_ratio": 0.7,
+      "max_tie_ratio": 0.3,
+      "min_ic_periods": 120,
+      "min_rank_autocorr": 0.9,
+      "turnover_target": 0.035,
+      "turnover_penalty": 0.9,
+      "corr_threshold": 0.5,
+      "corr_penalty": 0.85,
+      "size_free_nodes": 12,
+      "size_penalty": 0.03
+    },
+    "window_probe": {
+      "enabled": true,
+      "grid": [
+        15,
+        20,
+        40,
+        60,
+        90
+      ],
+      "require_neighbor_support": true
+    },
+    "quality_gate": {
+      "auto_flip_sign": false,
+      "min_coverage_ratio": 0.7,
+      "min_ic_periods": 200,
+      "max_limit_up_blocked_ratio": 0.05,
+      "min_rank_ic_mean": 0.022,
+      "min_rank_ic_ann_ir": 1.531,
+      "min_rank_ic_t_stat": 2.0,
+      "min_monotonicity_corr": 0.7,
+      "min_ir": 0.8,
+      "min_fitness": 0.3,
+      "min_margin_bps": 15.0,
+      "max_two_sided_turnover": 0.06,
+      "min_rank_autocorr_1d": 0.8,
+      "min_positive_year_ratio": 0.6,
+      "max_single_year_pnl_share": 0.6
+    },
+    "dedup_gate": {
+      "max_abs_rank_corr": 0.55,
+      "coarse_margin": 0.1,
+      "sample_days": 60,
+      "low_coverage_fallback": 0.5,
+      "allow_replace": false,
+      "replace_min_fitness_gain": 0.2,
+      "replace_max_turnover_ratio": 1.1
+    }
+  }
+}

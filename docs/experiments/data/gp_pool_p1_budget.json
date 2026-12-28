@@ -1,0 +1,987 @@
+{
+  "arms": {
+    "200x30": {
+      "arena_id": 8,
+      "core_hours": 4.629212,
+      "elite_outcomes": {
+        "accepted": 2,
+        "gate1_failed": 148,
+        "gate2_dup": 63,
+        "window_probe_failed": 87
+      },
+      "new_count": 2,
+      "new_ids": [
+        74735,
+        74737
+      ],
+      "new_ids_by_round": [
+        [],
+        [],
+        [],
+        [
+          74735
+        ],
+        [
+          74737
+        ]
+      ],
+      "per_1000": 0.066667,
+      "per_core_hour": 0.432039,
+      "runs": [
+        {
+          "accepted_fields": {},
+          "accepted_generations": {},
+          "accepted_ids": [],
+          "accepted_metrics": {},
+          "cap_reached": false,
+          "core_secs": 3030.487,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "gate1_failed": 59,
+            "window_probe_failed": 1
+          },
+          "failed_turnover_count": 60,
+          "failed_turnover_median": 0.270793,
+          "field_hits": {
+            "amount": 60,
+            "evt_repurchase_amount_90d": 8,
+            "fin_revenue_sq": 60,
+            "fin_revenue_ttm": 60,
+            "mf_buy_elg_amount": 3,
+            "mf_buy_lg_amount": 2,
+            "mf_main_net_amount": 19,
+            "mf_sell_elg_amount": 5,
+            "mf_sell_lg_amount": 3
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 60,
+            "low_fitness": 60,
+            "low_portfolio_ir": 60,
+            "low_turnover_margin": 60,
+            "single_period_concentration": 60,
+            "unstable_periods": 60
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 0,
+            "historical_factor_hits": {},
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 5.983234,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 36,
+            "72741": 24
+          },
+          "run_id": 7406,
+          "seed": 70802001,
+          "total_accepted": 0,
+          "total_evaluated": 6000,
+          "total_skipped": 4899,
+          "viable": 3541
+        },
+        {
+          "accepted_fields": {},
+          "accepted_generations": {},
+          "accepted_ids": [],
+          "accepted_metrics": {},
+          "cap_reached": false,
+          "core_secs": 3498.669,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "gate1_failed": 2,
+            "gate2_dup": 3,
+            "window_probe_failed": 55
+          },
+          "failed_turnover_count": 57,
+          "failed_turnover_median": 0.341687,
+          "field_hits": {
+            "evt_holder_num_chg": 1,
+            "fin_net_profit_yoy": 1,
+            "fin_revenue_yoy": 1,
+            "fin_roa": 1,
+            "mf_net_vol": 2,
+            "ps": 1,
+            "ps_ttm": 1,
+            "turnover_rate": 19,
+            "turnover_rate_f": 58,
+            "volume": 2
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 57,
+            "low_fitness": 57,
+            "low_portfolio_ir": 57,
+            "low_turnover_margin": 57,
+            "poor_monotonicity": 56,
+            "single_period_concentration": 57,
+            "unstable_periods": 57
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 3,
+            "historical_factor_hits": {
+              "73659": 3
+            },
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 7.112974,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 58,
+            "72540": 60,
+            "72541": 2,
+            "72638": 58,
+            "72741": 2
+          },
+          "run_id": 7485,
+          "seed": 70802002,
+          "total_accepted": 0,
+          "total_evaluated": 6000,
+          "total_skipped": 4483,
+          "viable": 3361
+        },
+        {
+          "accepted_fields": {},
+          "accepted_generations": {},
+          "accepted_ids": [],
+          "accepted_metrics": {},
+          "cap_reached": false,
+          "core_secs": 2805.519,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "gate1_failed": 57,
+            "gate2_dup": 1,
+            "window_probe_failed": 2
+          },
+          "failed_turnover_count": 59,
+          "failed_turnover_median": 0.207344,
+          "field_hits": {
+            "dv_ratio": 57,
+            "evt_float_ratio_90d": 1,
+            "evt_holder_num": 2,
+            "fin_gross_margin": 7,
+            "fin_net_profit_yoy": 11,
+            "fin_revenue_yoy": 11,
+            "fin_roa": 26,
+            "fin_roe": 20,
+            "fin_roe_dt": 4,
+            "low": 1,
+            "pb": 9,
+            "pe_ttm": 1,
+            "turnover_rate": 41,
+            "turnover_rate_f": 2
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 59,
+            "low_fitness": 57,
+            "low_portfolio_ir": 57,
+            "low_turnover_margin": 59,
+            "poor_monotonicity": 3,
+            "single_period_concentration": 30,
+            "unstable_periods": 56
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 1,
+            "historical_factor_hits": {
+              "73660": 1
+            },
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 5.492746,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 48,
+            "72541": 60,
+            "72555": 12
+          },
+          "run_id": 7491,
+          "seed": 70802003,
+          "total_accepted": 0,
+          "total_evaluated": 6000,
+          "total_skipped": 2217,
+          "viable": 3829
+        },
+        {
+          "accepted_fields": {
+            "74735": [
+              "turnover_rate",
+              "turnover_rate_f"
+            ]
+          },
+          "accepted_generations": {
+            "74735": 29
+          },
+          "accepted_ids": [
+            74735
+          ],
+          "accepted_metrics": {
+            "74735": {
+              "margin_bps": 39.78011823,
+              "rank_autocorr_1d": 0.98838518,
+              "rank_ic_ann_ir": 4.17924368,
+              "rank_ic_mean": 0.03646199,
+              "two_sided_turnover": 0.03546229
+            }
+          },
+          "cap_reached": false,
+          "core_secs": 3732.048,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "accepted": 1,
+            "gate1_failed": 7,
+            "gate2_dup": 30,
+            "window_probe_failed": 22
+          },
+          "failed_turnover_count": 29,
+          "failed_turnover_median": 0.162229,
+          "field_hits": {
+            "fin_net_profit_yoy": 1,
+            "fin_roa": 12,
+            "mf_main_net_vol": 1,
+            "ps": 3,
+            "turnover_rate": 55,
+            "turnover_rate_f": 57
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 29,
+            "low_fitness": 28,
+            "low_portfolio_ir": 29,
+            "low_turnover_margin": 29,
+            "poor_monotonicity": 14,
+            "single_period_concentration": 26,
+            "unstable_periods": 28
+          },
+          "gate2_dup": {
+            "both": 8,
+            "historical": 27,
+            "historical_factor_hits": {
+              "73659": 22,
+              "73660": 5
+            },
+            "intra_batch": 11,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 6.63547,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 41,
+            "72555": 19
+          },
+          "run_id": 7494,
+          "seed": 70802004,
+          "total_accepted": 1,
+          "total_evaluated": 6000,
+          "total_skipped": 4058,
+          "viable": 3528
+        },
+        {
+          "accepted_fields": {
+            "74737": [
+              "fin_revenue_yoy",
+              "fin_roa",
+              "turnover_rate",
+              "turnover_rate_f"
+            ]
+          },
+          "accepted_generations": {
+            "74737": 25
+          },
+          "accepted_ids": [
+            74737
+          ],
+          "accepted_metrics": {
+            "74737": {
+              "margin_bps": 28.63477436,
+              "rank_autocorr_1d": 0.99254588,
+              "rank_ic_ann_ir": 4.91548166,
+              "rank_ic_mean": 0.0409556,
+              "two_sided_turnover": 0.05648745
+            }
+          },
+          "cap_reached": false,
+          "core_secs": 3598.439,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "accepted": 1,
+            "gate1_failed": 23,
+            "gate2_dup": 29,
+            "window_probe_failed": 7
+          },
+          "failed_turnover_count": 30,
+          "failed_turnover_median": 0.128086,
+          "field_hits": {
+            "cap": 1,
+            "circ_cap": 1,
+            "close": 32,
+            "dv_ratio": 1,
+            "evt_float_ratio_30d": 11,
+            "evt_float_ratio_90d": 2,
+            "evt_holder_net_ratio_60d": 2,
+            "evt_pledge_ratio": 2,
+            "evt_repurchase_amount_90d": 1,
+            "fin_revenue_yoy": 32,
+            "fin_roa": 33,
+            "fin_roe": 2,
+            "fin_roe_dt": 11,
+            "low": 30,
+            "mf_buy_lg_amount": 1,
+            "open": 3,
+            "pb": 1,
+            "turnover_rate": 19,
+            "turnover_rate_f": 55,
+            "vwap": 2
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 30,
+            "low_fitness": 16,
+            "low_portfolio_ir": 16,
+            "low_turnover_margin": 23,
+            "single_period_concentration": 1,
+            "unstable_periods": 15
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 10,
+            "historical_factor_hits": {
+              "73659": 1,
+              "73660": 9
+            },
+            "intra_batch": 19,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 5.824137,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 60
+          },
+          "run_id": 7502,
+          "seed": 70802005,
+          "total_accepted": 1,
+          "total_evaluated": 6000,
+          "total_skipped": 2444,
+          "viable": 4267
+        }
+      ],
+      "total_evaluated": 30000
+    },
+    "200x50": {
+      "arena_id": 10,
+      "core_hours": 4.305391,
+      "elite_outcomes": {
+        "accepted": 1,
+        "gate1_failed": 99,
+        "gate2_dup": 13,
+        "window_probe_failed": 67
+      },
+      "new_count": 1,
+      "new_ids": [
+        74734
+      ],
+      "new_ids_by_round": [
+        [],
+        [],
+        [
+          74734
+        ]
+      ],
+      "per_1000": 0.033333,
+      "per_core_hour": 0.232267,
+      "runs": [
+        {
+          "accepted_fields": {},
+          "accepted_generations": {},
+          "accepted_ids": [],
+          "accepted_metrics": {},
+          "cap_reached": false,
+          "core_secs": 4772.113,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "gate1_failed": 60
+          },
+          "failed_turnover_count": 60,
+          "failed_turnover_median": 0.286673,
+          "field_hits": {
+            "amount": 60,
+            "evt_repurchase_amount_90d": 7,
+            "fin_revenue_sq": 60,
+            "fin_revenue_ttm": 60,
+            "mf_buy_elg_amount": 32,
+            "mf_buy_lg_amount": 3,
+            "mf_main_net_amount": 46,
+            "mf_net_amount": 1,
+            "mf_sell_elg_amount": 4
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 60,
+            "low_fitness": 60,
+            "low_portfolio_ir": 60,
+            "low_turnover_margin": 60,
+            "single_period_concentration": 60,
+            "unstable_periods": 60
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 0,
+            "historical_factor_hits": {},
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 6.050507,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 59,
+            "72741": 1
+          },
+          "run_id": 7408,
+          "seed": 70802001,
+          "total_accepted": 0,
+          "total_evaluated": 10000,
+          "total_skipped": 8192,
+          "viable": 5966
+        },
+        {
+          "accepted_fields": {},
+          "accepted_generations": {},
+          "accepted_ids": [],
+          "accepted_metrics": {},
+          "cap_reached": false,
+          "core_secs": 5549.548,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "window_probe_failed": 60
+          },
+          "failed_turnover_count": 60,
+          "failed_turnover_median": 0.359008,
+          "field_hits": {
+            "turnover_rate": 1,
+            "turnover_rate_f": 60
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 60,
+            "low_fitness": 60,
+            "low_portfolio_ir": 60,
+            "low_turnover_margin": 60,
+            "poor_monotonicity": 59,
+            "single_period_concentration": 60,
+            "unstable_periods": 60
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 0,
+            "historical_factor_hits": {},
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 7.179105,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 30,
+            "72555": 4,
+            "72638": 26
+          },
+          "run_id": 7487,
+          "seed": 70802002,
+          "total_accepted": 0,
+          "total_evaluated": 10000,
+          "total_skipped": 6997,
+          "viable": 5639
+        },
+        {
+          "accepted_fields": {
+            "74734": [
+              "fin_roa",
+              "turnover_rate",
+              "turnover_rate_f"
+            ]
+          },
+          "accepted_generations": {
+            "74734": 48
+          },
+          "accepted_ids": [
+            74734
+          ],
+          "accepted_metrics": {
+            "74734": {
+              "margin_bps": 33.45967809,
+              "rank_autocorr_1d": 0.9936981,
+              "rank_ic_ann_ir": 4.34402938,
+              "rank_ic_mean": 0.0416072,
+              "two_sided_turnover": 0.04756327
+            }
+          },
+          "cap_reached": false,
+          "core_secs": 5177.747,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "accepted": 1,
+            "gate1_failed": 39,
+            "gate2_dup": 13,
+            "window_probe_failed": 7
+          },
+          "failed_turnover_count": 46,
+          "failed_turnover_median": 0.107479,
+          "field_hits": {
+            "fin_gross_margin": 2,
+            "fin_roa": 54,
+            "fin_roe": 3,
+            "pb": 2,
+            "ps": 2,
+            "turnover_rate": 59,
+            "turnover_rate_f": 18
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 46,
+            "low_fitness": 9,
+            "low_portfolio_ir": 13,
+            "low_turnover_margin": 43,
+            "single_period_concentration": 2,
+            "unstable_periods": 10
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 10,
+            "historical_factor_hits": {
+              "73659": 2,
+              "73660": 8
+            },
+            "intra_batch": 3,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 6.73659,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 60
+          },
+          "run_id": 7493,
+          "seed": 70802003,
+          "total_accepted": 1,
+          "total_evaluated": 10000,
+          "total_skipped": 4065,
+          "viable": 6379
+        }
+      ],
+      "total_evaluated": 30000
+    },
+    "400x25": {
+      "arena_id": 9,
+      "core_hours": 4.503545,
+      "elite_outcomes": {
+        "accepted": 2,
+        "gate1_failed": 85,
+        "gate2_dup": 27,
+        "window_probe_failed": 66
+      },
+      "new_count": 2,
+      "new_ids": [
+        74726,
+        74731
+      ],
+      "new_ids_by_round": [
+        [
+          74726
+        ],
+        [],
+        [
+          74731
+        ]
+      ],
+      "per_1000": 0.066667,
+      "per_core_hour": 0.444095,
+      "runs": [
+        {
+          "accepted_fields": {
+            "74726": [
+              "cap",
+              "mf_buy_lg_amount",
+              "turnover_rate_f"
+            ]
+          },
+          "accepted_generations": {
+            "74726": 24
+          },
+          "accepted_ids": [
+            74726
+          ],
+          "accepted_metrics": {
+            "74726": {
+              "margin_bps": 31.55837761,
+              "rank_autocorr_1d": 0.99091601,
+              "rank_ic_ann_ir": 4.32791842,
+              "rank_ic_mean": 0.03733216,
+              "two_sided_turnover": 0.04003771
+            }
+          },
+          "cap_reached": false,
+          "core_secs": 5411.78,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "accepted": 1,
+            "gate1_failed": 20,
+            "gate2_dup": 3,
+            "window_probe_failed": 36
+          },
+          "failed_turnover_count": 56,
+          "failed_turnover_median": 0.33649,
+          "field_hits": {
+            "amount": 1,
+            "cap": 44,
+            "fin_total_assets": 2,
+            "mf_buy_lg_amount": 43,
+            "ps_ttm": 2,
+            "turnover_rate": 25,
+            "turnover_rate_f": 54
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 56,
+            "low_fitness": 56,
+            "low_portfolio_ir": 56,
+            "low_turnover_margin": 56,
+            "poor_monotonicity": 48,
+            "single_period_concentration": 54,
+            "unstable_periods": 56
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 3,
+            "historical_factor_hits": {
+              "73659": 1,
+              "73660": 2
+            },
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 6.993414,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 60
+          },
+          "run_id": 7407,
+          "seed": 70802001,
+          "total_accepted": 1,
+          "total_evaluated": 10000,
+          "total_skipped": 5883,
+          "viable": 5811
+        },
+        {
+          "accepted_fields": {},
+          "accepted_generations": {},
+          "accepted_ids": [],
+          "accepted_metrics": {},
+          "cap_reached": false,
+          "core_secs": 5571.064,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "gate1_failed": 26,
+            "gate2_dup": 24,
+            "window_probe_failed": 10
+          },
+          "failed_turnover_count": 36,
+          "failed_turnover_median": 0.132317,
+          "field_hits": {
+            "evt_float_ratio_30d": 1,
+            "fin_roa": 2,
+            "fin_roe": 1,
+            "pb": 2,
+            "ps_ttm": 1,
+            "turnover_rate": 46,
+            "turnover_rate_f": 51
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 36,
+            "low_fitness": 31,
+            "low_portfolio_ir": 32,
+            "low_turnover_margin": 36,
+            "poor_monotonicity": 6,
+            "single_period_concentration": 24,
+            "unstable_periods": 32
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 24,
+            "historical_factor_hits": {
+              "73659": 23,
+              "74726": 1
+            },
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 6.63547,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 60,
+            "72541": 60
+          },
+          "run_id": 7486,
+          "seed": 70802002,
+          "total_accepted": 0,
+          "total_evaluated": 10000,
+          "total_skipped": 5718,
+          "viable": 6016
+        },
+        {
+          "accepted_fields": {
+            "74731": [
+              "fin_gross_margin",
+              "mf_main_net_vol",
+              "turnover_rate"
+            ]
+          },
+          "accepted_generations": {
+            "74731": 20
+          },
+          "accepted_ids": [
+            74731
+          ],
+          "accepted_metrics": {
+            "74731": {
+              "margin_bps": 19.31534684,
+              "rank_autocorr_1d": 0.97785681,
+              "rank_ic_ann_ir": 4.41444185,
+              "rank_ic_mean": 0.04172207,
+              "two_sided_turnover": 0.05966458
+            }
+          },
+          "cap_reached": false,
+          "core_secs": 5229.918,
+          "elite_count": 60,
+          "elite_outcomes": {
+            "accepted": 1,
+            "gate1_failed": 39,
+            "window_probe_failed": 20
+          },
+          "failed_turnover_count": 59,
+          "failed_turnover_median": 0.102735,
+          "field_hits": {
+            "dv_ratio": 23,
+            "evt_float_ratio_30d": 17,
+            "evt_forecast_pchg": 1,
+            "evt_holder_net_ratio_60d": 1,
+            "evt_holder_num_chg": 1,
+            "fin_gross_margin": 13,
+            "fin_money_cap": 1,
+            "fin_net_profit_yoy": 5,
+            "fin_revenue_ttm": 1,
+            "fin_revenue_yoy": 47,
+            "fin_total_assets": 1,
+            "mf_main_net_vol": 35,
+            "mf_net_vol": 12,
+            "mf_sell_lg_amount": 2,
+            "pb": 5,
+            "pe_ttm": 1,
+            "ps_ttm": 1,
+            "turnover_rate": 4,
+            "turnover_rate_f": 7,
+            "volume": 35
+          },
+          "gate1_failure_hits": {
+            "high_turnover": 59,
+            "low_fitness": 33,
+            "low_portfolio_ir": 33,
+            "low_turnover_margin": 58,
+            "single_period_concentration": 22,
+            "unstable_periods": 31
+          },
+          "gate2_dup": {
+            "both": 0,
+            "historical": 0,
+            "historical_factor_hits": {},
+            "intra_batch": 0,
+            "neither": 0
+          },
+          "last_generation_best_fitness": 5.367669,
+          "parent_hits": {
+            "72400": 60,
+            "72404": 60,
+            "72540": 43,
+            "72541": 44,
+            "72555": 6,
+            "72741": 10,
+            "72766": 2,
+            "72768": 2,
+            "72811": 2,
+            "73062": 6,
+            "73545": 1
+          },
+          "run_id": 7492,
+          "seed": 70802003,
+          "total_accepted": 1,
+          "total_evaluated": 10000,
+          "total_skipped": 5013,
+          "viable": 7000
+        }
+      ],
+      "total_evaluated": 30000
+    }
+  },
+  "depth_pairs": [
+    {
+      "matching_prefix_generations": 30,
+      "seed": 70802001,
+      "shared_elite_expressions": 11
+    },
+    {
+      "matching_prefix_generations": 30,
+      "seed": 70802002,
+      "shared_elite_expressions": 1
+    },
+    {
+      "matching_prefix_generations": 30,
+      "seed": 70802003,
+      "shared_elite_expressions": 0
+    }
+  ],
+  "import_conflicts": [
+    {
+      "abs_corr": 0.55929786,
+      "conflict_id": 72404,
+      "factor_id": 72368
+    },
+    {
+      "abs_corr": 0.57439425,
+      "conflict_id": 72191,
+      "factor_id": 72400
+    },
+    {
+      "abs_corr": 0.58886224,
+      "conflict_id": 72538,
+      "factor_id": 72540
+    },
+    {
+      "abs_corr": 0.55942372,
+      "conflict_id": 72538,
+      "factor_id": 72541
+    },
+    {
+      "abs_corr": 0.56765748,
+      "conflict_id": 72619,
+      "factor_id": 72673
+    },
+    {
+      "abs_corr": 0.56398184,
+      "conflict_id": 72443,
+      "factor_id": 72811
+    },
+    {
+      "abs_corr": 0.5781739,
+      "conflict_id": 73244,
+      "factor_id": 72968
+    },
+    {
+      "abs_corr": 0.55740719,
+      "conflict_id": 73244,
+      "factor_id": 73378
+    },
+    {
+      "abs_corr": 0.57012907,
+      "conflict_id": 74268,
+      "factor_id": 73740
+    },
+    {
+      "abs_corr": 0.55818043,
+      "conflict_id": 72404,
+      "factor_id": 73898
+    },
+    {
+      "abs_corr": 0.57762175,
+      "conflict_id": 73993,
+      "factor_id": 73924
+    },
+    {
+      "abs_corr": 0.58731977,
+      "conflict_id": 73993,
+      "factor_id": 74202
+    },
+    {
+      "abs_corr": 0.58812876,
+      "conflict_id": 72165,
+      "factor_id": 74659
+    }
+  ],
+  "imported_ids": [
+    72143,
+    72165,
+    72191,
+    72245,
+    72404,
+    72443,
+    72538,
+    72555,
+    72557,
+    72607,
+    72619,
+    72638,
+    72690,
+    72711,
+    72741,
+    72751,
+    72766,
+    72767,
+    72768,
+    73062,
+    73244,
+    73545,
+    73658,
+    73659,
+    73660,
+    73661,
+    73662,
+    73704,
+    73993,
+    74268,
+    74369
+  ],
+  "studies": [
+    {
+      "current_segment_seq": 1,
+      "fee_bps": 15.0,
+      "name": "ridgeford_abs_v2",
+      "seg2_status": "LOCKED",
+      "seg2_unlocked_at": null,
+      "study_id": 24
+    },
+    {
+      "current_segment_seq": 1,
+      "fee_bps": 15.0,
+      "name": "ridgeford_abs_v2_csi800",
+      "seg2_status": "LOCKED",
+      "seg2_unlocked_at": null,
+      "study_id": 26
+    },
+    {
+      "current_segment_seq": 1,
+      "fee_bps": 15.0,
+      "name": "ridgeford_abs_v2_csi1000",
+      "seg2_status": "LOCKED",
+      "seg2_unlocked_at": null,
+      "study_id": 27
+    }
+  ],
+  "union_count": 5,
+  "union_ids": [
+    74726,
+    74731,
+    74734,
+    74735,
+    74737
+  ]
+}
