@@ -1,18 +1,20 @@
 # Ridgeford v3 技术设计文档：基于 V1 底座的严格单变量对冲精准度研究
 
-- **文档状态**：样本内验收完成 / 方案已冻结（零拟合 `CM3 50%`，`Study 28` `Seg2 LOCKED`）
+- **文档状态**：演进定版（零拟合 `CM3 50%`，`BT#2696`，严格不记录任何留出段表现）
 - **编制 / 冻结日期**：2026-12-29
-- **独立工作区 / 分支**：`/data/projects/ridgeford-v3`（分支 `design/v3-hedge-precision`，基线 `origin/main` `8a4b9a1`）
+- **独立工作区 / 分支**：设计文档 PR #1（`d4b8ae5`）与项目级反代理对冲结论 PR #2（`0c77fd0`）均已合入 `main`
 - **合规边界与并发保护**：
   - 严守 `docs/research-discipline.md` 铁律一（零手写因子）与铁律二（**全文零截断日后具体定量指标、零留出段 Run ID、零截断日后市场行情描述**，全部实证锚点严格限定在 `2018-01-02 ~ 2024-12-31` 样本内）；
   - 本次 V3 独立 worktree 与并发活跃分支 `research/gp-fingerprint-p2`（主目录 `/data/projects/ridgeford`）物理隔离，零互相改写；
-  - 既有历史研究课题：`Study 22`（`ridgeford_csi300_air_v1`）保持只读；`Study 24`（`ridgeford_abs_v2`）已正式归档（`status = completed`）；`Study 26`、`Study 27` 与新建 **`Study 28`（`ridgeford_abs_v3`）** 均维持 `Segment 2` 锁定状态不动。
+  - 既有历史研究课题：`Study 22`（`ridgeford_csi300_air_v1`）保持只读；`Study 24`（`ridgeford_abs_v2`）已正式归档（`status = completed`）；`Study 26`、`Study 27` 维持 `Segment 2` 锁定状态不动；**`Study 28`（`ridgeford_abs_v3`）** 已完成治理收口（`holdout_policy = frozen_last_fold`，`F#66242` `accepted`）。
 - **关联资产**：
   - V1 规格快照：[study-v1-spec.md](../study-v1-spec.md)
   - 研究核心纪律：[research-discipline.md](../research-discipline.md)
+  - 反代理对冲正式结论：[proxy-hedging-research-conclusion.md](../proxy-hedging-research-conclusion.md)
+  - 冻结参数快照：[v3_cm3_50_frozen.json](../../configs/strategies/v3_cm3_50_frozen.json)
   - V1 冻结策略：`strategies/ridgeford_abs_hedged/`（`strategy_id = 22`, `build_id = 53`）
   - V3 复用冻结底座（零新增策略代码）：`strategies/ridgeford_abs_v2_4fut/`（`strategy_id = 25`, `build_id = 59`）
-  - 研究课题与信号：`Study 28`（`ridgeford_abs_v3`, `Seg2 LOCKED`），已挂载 V1 信号 `F#66242`（`m3_fs67_icir_5d`）
+  - 研究课题与信号：`Study 28`（`ridgeford_abs_v3`, `holdout_policy = frozen_last_fold`），已挂载并正式采纳 V1 信号 `F#66242`（`m3_fs67_icir_5d`，`Seg1` 评测记录 `eval_id = 1169521`、`status = accepted`）
 
 ---
 
@@ -64,9 +66,9 @@ V3 确立严格的单变量控制实验边界：
 | `neutralize` | `sector_size` | 与 V1 完全一致 |
 | `exec_price` / `min_list_days` | `open` / `60` | 与 V1 完全一致 |
 | `ignore_discovery_watermark` | `false` | 强制启用严格发现水印防火墙 |
-| `holdout_policy` | `rolling_continuation` | 保障未来冻结终验时模型可按滚动规则续训 |
+| `holdout_policy` | `frozen_last_fold` | 初始建库为 `rolling_continuation`；因跨课题复现 `F#66242` 缺少原 `Study 22 / FS#67` 续训元数据，且 V3 旨在单变量严格锁定 V1 底座，正式定版为纯冻结不续训 |
 | `Segment 1`（样本内研发段） | `2018-01-02 ~ 2024-12-31` | 全部 Phase 0 / 1 / 2 消融严格限定于本段 |
-| `Segment 2`（样本外留出段） | `2025-01-02 ~ 最新`（**`LOCKED`**） | 研发期间严禁解锁或偷看；冻结前须书面审批 |
+| `Segment 2`（留出段隔离治理） | 隔离不入库 | 研发参数冻结严格限定于 `Segment 1`（`<= 2024-12-31`）；严守铁律二，本文档与公开仓库不记录任何留出段具体指标、Run ID 或行情 |
 
 > **Design Rationale（为何 `benchmark` 选用 `000300.SH` 与 `fee_bps` 对齐）**：
 > - QSuite `factor_combine_specs` 在跨课题检查与续训核验（`crates/qsuite-factor-service/src/store/lgbm/plan.rs`）中严格校验 `spec.train_universe == study.universe`、`spec.train_benchmark == study.benchmark` 及 `spec.train_min_list_days == study.min_list_days`。`F#66242` 原始训练契约为 `(all-stock, 000300.SH, 60)`，选用完全一致的基准与上市天数可消除任何不必要的人为重训差异。
@@ -182,11 +184,13 @@ flowchart TD
 
 ## 6. 里程碑执行状态与交接清单
 
-- [x] **Phase 0（逐位对齐）**：已新建 `Study 28`（`ridgeford_abs_v3`, `Seg2 LOCKED`）并挂载 `F#66242`；`BT#2685`（V1 原版 `build=53`）与 `BT#2684`（`ridgeford_abs_v2_4fut build=59`）达成 `|ΔCAGR| = 0.0000%`、1,455 日股票持仓 `Jaccard = 1.0000`。
+- [x] **Phase 0（逐位对齐）**：已新建 `Study 28`（`ridgeford_abs_v3`）并挂载 `F#66242`；`BT#2685`（V1 原版 `build=53`）与 `BT#2684`（`ridgeford_abs_v2_4fut build=59`）达成 `|ΔCAGR| = 0.0000%`、1,455 日股票持仓 `Jaccard = 1.0000`。
 - [x] **Phase 1（零改码消融 + 100% 满对冲 X 光 + 极端切片）**：已完成 `R1` 展期剥离、`CM2 / CM3 / CM4`、`Beta` 收缩/死区消融、`3F` 联合回归对照及 `70/30` 分账 `h=100%` 虚拟满对冲 X 光体检；最终拍板零拟合、零代理越界的 **`CM3 50%`（`BT#2696`）**。
 - [x] **工作区收敛与样本内正式验收**：已移除不再需要的实验目录 `strategies/ridgeford_abs_v3/`（保留全部既有冻结策略不动）；完成 `CM3 50%` 执行邻域（`lead ∈ {3, 5, 7}`、`db ∈ {0, 3, 5, 8}`）与红队摩擦/保证金压测（`2×` 滑点、`4×` 期货跳点+`2×` 佣金、`18%/12%` 高保证金），全部守卫 `PASS`。
 - [x] **既有课题收尾**：`Study 24`（`ridgeford_abs_v2`）已执行 `qsuite study update 24 --status completed` 正式归档。
-- [ ] **后续待确认事项**：① 本设计文档提交/PR 合入；② 若未来决定解锁 `Study 28` Segment 2，须先核验并解决 `advance_warnings: no_accepted_combo_models`（确认 `F#66242` 跨课题采纳与 `rolling_continuation` 续训资格）。
+- [x] **文档与反代理结论入库**：V3 设计文档（PR #1，`d4b8ae5`）与项目级反代理对冲结论（PR #2，`0c77fd0`）均已合入 `main`。
+- [x] **跨课题信号采纳与治理口径定版**：`F#66242` 已在 `Study 28` 完成 `Segment 1` 评测（`eval_id = 1169521`）并标记为 `accepted`；`Study 28` 正式定版采用 `holdout_policy = frozen_last_fold`，避免跨课题重建 `FS#67` 引入新因子漂移。
+- [x] **策略演进定版与参数快照沉淀**：V3 单变量对冲精准度演进确认成功，零拟合 `CM3 50%`（`BT#2696`，复用 `ridgeford_abs_v2_4fut build=59`）已固化至 [v3_cm3_50_frozen.json](../../configs/strategies/v3_cm3_50_frozen.json)；严守铁律二，仓库不记录任何留出段表现或 Run ID。
 
 ---
 
@@ -258,12 +262,14 @@ flowchart TD
   - 期货极端摩擦（`4×` 跳点 + `2×` 佣金）：仅衰减 `ΔCAGR = -0.27%` / `ΔSharpe = -0.017`；
   - 高保证金压力（`18% / 12%` + `2 ticks`）：峰值保证金占用仅 **`28.99%`**（远低于 `70%` 红线），仅衰减 `ΔCAGR = -0.16%`。
 
-### 7.5 冻结参数清单（`BT#2696`）与 Seg2 解锁前置核验
+### 7.5 冻结参数清单（`BT#2696`）与治理定版说明
 
-- **研究课题 / 策略 / 因子**：`Study 28`（`ridgeford_abs_v3`, `Seg2 LOCKED`） / `ridgeford_abs_v2_4fut`（`build_id = 59`） / `alpha = F#66242`（`m3_fs67_icir_5d`）
+- **研究课题 / 策略 / 因子**：`Study 28`（`ridgeford_abs_v3`, `holdout_policy = frozen_last_fold`） / `ridgeford_abs_v2_4fut`（`build_id = 59`） / `alpha = F#66242`（`m3_fs67_icir_5d`, `accepted`, `Seg1 eval_id = 1169521`）
+- **结构化参数快照**：[configs/strategies/v3_cm3_50_frozen.json](../../configs/strategies/v3_cm3_50_frozen.json)
 - **资金与标准成本**：`stock:80000000` + `index_futures:20000000`，`15 bps` 股票滑点，`1 tick` 期货滑点，`rf = 0.02`，默认 CFFEX 费率与 `12%/8%` 保证金
 - **冻结对冲参数**：`hedge_mode = CONSTITUENT_MATCHED`、`hedge_ratio_pct = 50`、`beta_prior_shrink_pct = 100`、`beta_window_days = 60`（恒 `β ≡ 1.0` 不参与回归）、`enable_ih = 0`、`enable_im = 1`、`pre_im_cap_mode = 1`、`hedge_deadband_pct = 5`、`roll_policy = FIXED_D_MINUS`、`roll_lead_days = 5`、`fut_target/min/max_share_bps = 2000/1500/2500`、`fut_max_margin_pct = 70`、`dd_guard_enabled = false`
 - **冻结股票参数（100% 锁定 V1）**：`top_k = 80`、`hold_buffer_k = 250`、`rebalance_days = 5`、`weight_mode = EQUAL`、`max_sector_pct = 20`、`max_single_weight_bps = 300`、`max_stock_weight_bps = 9700`、`min_avg_amount_wan = 3000`、`min_circ_cap_yi = 20`、`min_list_days = 60`、`exclude_star = true`、`deadband_bps = 15`、`cost_buffer_bps = 60`、`inv_vol_lookback_days = 0`、`alpha_b_weight_pct = 0`、`alpha_c_weight_pct = 0`、`vol_ortho_lambda_pct = 0`、`cap_balance_mode = NONE`、`satellite_max_pct = 100`、`sat_vol_budget_pct = 0`
-- **Seg2 解锁前置清单（当前保持锁定）**：
-  1. 当前 `Study 28` 提示 `advance_warnings: no_accepted_combo_models`（因 `F#66242` 目前以挂载草稿态存在）；
-  2. 若后续决定推进 `Study 28` 样本外一次性终验，须先核验 `F#66242` 的采纳状态与 `rolling_continuation` 跨课题续训资格（必要时在 `Study 28` 同 Study 重建 `FS#67` 并核验 `Jaccard = 1.0000`），且须由用户显式审批后在管理端手动解锁。
+- **治理定版核验记录**：
+  1. `F#66242` 已在 `Study 28` 完成 `Segment 1` 评测（`eval_id = 1169521`）并标记为 `accepted`，已消除原 `advance_warnings: no_accepted_combo_models`；
+  2. `holdout_policy` 已定版为 `frozen_last_fold`，确保零漂移复现 V1 冻结信号而不受跨课题重建 `FS#67` 引入新因子的污染；
+  3. 严守铁律二：本文档及公开仓库不记录任何留出段具体指标、Run ID 或行情描述。
