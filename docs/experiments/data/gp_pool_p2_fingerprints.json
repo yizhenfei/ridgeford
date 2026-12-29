@@ -1,0 +1,366 @@
+{
+  "arena_id": 11,
+  "build_id": "3f0e5d125bf7-linux-x86_64",
+  "core_hours": 4.527508,
+  "elite_outcomes": {
+    "accepted": 1,
+    "gate1_failed": 158,
+    "window_probe_failed": 21
+  },
+  "end_date": "2024-12-31",
+  "import_task_id": 7528,
+  "initial_count": 31,
+  "new_count": 1,
+  "new_ids": [
+    74743
+  ],
+  "new_ids_by_round": [
+    [
+      74743
+    ],
+    [],
+    []
+  ],
+  "not_in_any_p1_arm": [
+    74743
+  ],
+  "p1_arena_id": 9,
+  "per_1000": 0.033333,
+  "per_core_hour": 0.220872,
+  "runs": [
+    {
+      "accepted_fields": {
+        "74743": [
+          "fin_cur_assets",
+          "fin_net_profit_yoy",
+          "fin_revenue_ttm",
+          "turnover_rate"
+        ]
+      },
+      "accepted_generations": {
+        "74743": 18
+      },
+      "accepted_ids": [
+        74743
+      ],
+      "accepted_metrics": {
+        "74743": {
+          "margin_bps": 61.10363533,
+          "rank_autocorr_1d": 0.99439615,
+          "rank_ic_ann_ir": 4.41226753,
+          "rank_ic_mean": 0.04426517,
+          "two_sided_turnover": 0.03849528
+        }
+      },
+      "cap_reached": false,
+      "compute_core_secs": {
+        "ComputeFingerprints": 11.575,
+        "CurateScreen": 95.553,
+        "EvalCandidates": 188.673,
+        "EvalGpBatch": 5138.461,
+        "ExactDedup": 10.175
+      },
+      "core_secs": 5444.437,
+      "elite_count": 60,
+      "elite_outcomes": {
+        "accepted": 1,
+        "gate1_failed": 57,
+        "window_probe_failed": 2
+      },
+      "failed_turnover_count": 59,
+      "failed_turnover_median": 0.267817,
+      "field_hits": {
+        "amount": 59,
+        "evt_repurchase_amount_90d": 11,
+        "fin_capex_ttm": 2,
+        "fin_cur_assets": 1,
+        "fin_net_profit_sq": 11,
+        "fin_net_profit_yoy": 1,
+        "fin_ocf_sq": 2,
+        "fin_ocf_ttm": 9,
+        "fin_profit_dedt_ttm": 1,
+        "fin_revenue_sq": 59,
+        "fin_revenue_ttm": 60,
+        "fin_total_liab": 24,
+        "mf_buy_elg_amount": 3,
+        "mf_buy_lg_amount": 11,
+        "mf_sell_elg_amount": 9,
+        "mf_sell_lg_amount": 6,
+        "turnover_rate": 1
+      },
+      "gate1_failure_hits": {
+        "high_turnover": 59,
+        "low_fitness": 59,
+        "low_portfolio_ir": 59,
+        "low_turnover_margin": 59,
+        "single_period_concentration": 58,
+        "unstable_periods": 59
+      },
+      "gate2_dup": {
+        "both": 0,
+        "historical": 0,
+        "historical_factor_hits": {},
+        "intra_batch": 0,
+        "neither": 0
+      },
+      "gp_correlation": {
+        "evolution": {
+          "available": 31,
+          "backfilled": 31,
+          "cache_hits": 0,
+          "compared": 7575,
+          "dimension_mismatch": 0,
+          "failed": 0,
+          "missing": 31,
+          "penalized": 333,
+          "query_failures": 0,
+          "total": 31,
+          "unreadable": 0
+        },
+        "final_review": {
+          "exact": 1,
+          "screened": 1,
+          "total": 31
+        }
+      },
+      "last_generation_best_fitness": 5.918369,
+      "pair": {
+        "initial_best_fitness": [
+          4.000903842437704,
+          4.000903842437704
+        ],
+        "initial_metrics_differ": [],
+        "matching_prefix_generations": 1,
+        "p1_task": 7407,
+        "shared_elite_expressions": 0
+      },
+      "parent_hits": {
+        "72400": 60,
+        "72540": 60,
+        "72555": 60,
+        "72741": 60
+      },
+      "run_id": 7529,
+      "seed": 70802001,
+      "total_accepted": 1,
+      "total_evaluated": 10000,
+      "total_skipped": 5969,
+      "viable": 6311
+    },
+    {
+      "accepted_fields": {},
+      "accepted_generations": {},
+      "accepted_ids": [],
+      "accepted_metrics": {},
+      "cap_reached": false,
+      "compute_core_secs": {
+        "ComputeFingerprints": 0.321,
+        "CurateScreen": 94.989,
+        "EvalCandidates": 317.306,
+        "EvalGpBatch": 4932.589
+      },
+      "core_secs": 5345.204,
+      "elite_count": 60,
+      "elite_outcomes": {
+        "gate1_failed": 45,
+        "window_probe_failed": 15
+      },
+      "failed_turnover_count": 60,
+      "failed_turnover_median": 0.2336,
+      "field_hits": {
+        "amount": 11,
+        "cap": 1,
+        "circ_cap": 1,
+        "dv_ratio": 23,
+        "evt_express_revenue": 1,
+        "evt_express_roe": 1,
+        "evt_float_ratio_30d": 1,
+        "evt_float_ratio_90d": 8,
+        "evt_holder_net_ratio_60d": 2,
+        "evt_holder_num": 1,
+        "evt_pledge_ratio": 7,
+        "fin_capex_ttm": 1,
+        "fin_net_profit_yoy": 42,
+        "fin_ocf_sq": 17,
+        "fin_ocf_ttm": 2,
+        "fin_revenue_sq": 3,
+        "fin_revenue_ttm": 2,
+        "fin_roa": 1,
+        "fin_roe_dt": 1,
+        "fin_total_assets": 3,
+        "fin_total_liab": 3,
+        "free_cap": 15,
+        "open": 1,
+        "pb": 3,
+        "ps": 2,
+        "ps_ttm": 4,
+        "turnover_rate": 53,
+        "turnover_rate_f": 8
+      },
+      "gate1_failure_hits": {
+        "high_turnover": 60,
+        "low_fitness": 60,
+        "low_portfolio_ir": 60,
+        "low_turnover_margin": 60,
+        "poor_monotonicity": 37,
+        "single_period_concentration": 26,
+        "unstable_periods": 57
+      },
+      "gate2_dup": {
+        "both": 0,
+        "historical": 0,
+        "historical_factor_hits": {},
+        "intra_batch": 0,
+        "neither": 0
+      },
+      "gp_correlation": {
+        "evolution": {
+          "available": 32,
+          "backfilled": 1,
+          "cache_hits": 31,
+          "compared": 7982,
+          "dimension_mismatch": 0,
+          "failed": 0,
+          "missing": 1,
+          "penalized": 277,
+          "query_failures": 0,
+          "total": 32,
+          "unreadable": 0
+        },
+        "final_review": {
+          "exact": 0,
+          "screened": 0,
+          "total": 0
+        }
+      },
+      "last_generation_best_fitness": 6.035974,
+      "pair": {
+        "initial_best_fitness": [
+          2.860887366680601,
+          2.860887366680601
+        ],
+        "initial_metrics_differ": [],
+        "matching_prefix_generations": 1,
+        "p1_task": 7486,
+        "shared_elite_expressions": 0
+      },
+      "parent_hits": {
+        "72400": 60,
+        "72404": 60,
+        "72540": 60,
+        "72541": 60
+      },
+      "run_id": 7530,
+      "seed": 70802002,
+      "total_accepted": 0,
+      "total_evaluated": 10000,
+      "total_skipped": 4285,
+      "viable": 7206
+    },
+    {
+      "accepted_fields": {},
+      "accepted_generations": {},
+      "accepted_ids": [],
+      "accepted_metrics": {},
+      "cap_reached": false,
+      "compute_core_secs": {
+        "CurateScreen": 100.016,
+        "EvalCandidates": 197.486,
+        "EvalGpBatch": 5211.886
+      },
+      "core_secs": 5509.388,
+      "elite_count": 60,
+      "elite_outcomes": {
+        "gate1_failed": 56,
+        "window_probe_failed": 4
+      },
+      "failed_turnover_count": 60,
+      "failed_turnover_median": 0.222586,
+      "field_hits": {
+        "dv_ratio": 27,
+        "dv_ttm": 1,
+        "evt_float_ratio_30d": 1,
+        "evt_holder_num": 1,
+        "evt_holder_num_chg": 1,
+        "fin_cur_assets": 1,
+        "fin_gross_margin": 46,
+        "fin_net_profit_sq": 4,
+        "fin_net_profit_yoy": 12,
+        "fin_roa": 7,
+        "fin_roe": 1,
+        "mf_main_net_vol": 33,
+        "mf_net_vol": 14,
+        "ps_ttm": 26,
+        "turnover_rate_f": 13,
+        "volume": 37
+      },
+      "gate1_failure_hits": {
+        "high_turnover": 60,
+        "low_fitness": 60,
+        "low_portfolio_ir": 60,
+        "low_turnover_margin": 60,
+        "single_period_concentration": 32,
+        "unstable_periods": 58
+      },
+      "gate2_dup": {
+        "both": 0,
+        "historical": 0,
+        "historical_factor_hits": {},
+        "intra_batch": 0,
+        "neither": 0
+      },
+      "gp_correlation": {
+        "evolution": {
+          "available": 32,
+          "backfilled": 0,
+          "cache_hits": 32,
+          "compared": 8239,
+          "dimension_mismatch": 0,
+          "failed": 0,
+          "missing": 0,
+          "penalized": 292,
+          "query_failures": 0,
+          "total": 32,
+          "unreadable": 0
+        },
+        "final_review": {
+          "exact": 0,
+          "screened": 0,
+          "total": 0
+        }
+      },
+      "last_generation_best_fitness": 5.227829,
+      "pair": {
+        "initial_best_fitness": [
+          3.5850105093070517,
+          3.5850105093070517
+        ],
+        "initial_metrics_differ": [],
+        "matching_prefix_generations": 1,
+        "p1_task": 7492,
+        "shared_elite_expressions": 0
+      },
+      "parent_hits": {
+        "72400": 60,
+        "72404": 56,
+        "72540": 52,
+        "72541": 47,
+        "72555": 10,
+        "72766": 1,
+        "72811": 5,
+        "73062": 1
+      },
+      "run_id": 7531,
+      "seed": 70802003,
+      "total_accepted": 0,
+      "total_evaluated": 10000,
+      "total_skipped": 4950,
+      "viable": 7012
+    }
+  ],
+  "same_manifest": true,
+  "scope_kind": "mining_arena",
+  "shared_with_p1_reference": [],
+  "study_id": null,
+  "total_evaluated": 30000
+}
