@@ -6,6 +6,8 @@
 > - **V3 单变量对冲精准度演进（已定版，演进成功）**：**[docs/design/ridgeford-v3-hedge-precision-design.md](docs/design/ridgeford-v3-hedge-precision-design.md)** ｜ 冻结参数快照 **[configs/strategies/v3_cm3_50_frozen.json](configs/strategies/v3_cm3_50_frozen.json)** ｜ 反代理对冲正式结论 **[docs/proxy-hedging-research-conclusion.md](docs/proxy-hedging-research-conclusion.md)**（严格锁定 V1 `F#66242` 底座与选股逻辑，复用 `ridgeford_abs_v2_4fut build=59`，定版零拟合 `CM3 50%`、`B_other = 0%`、`β ≡ 1.0`；严守铁律二，仓库不记录任何留出段表现）。
 > - **V2 探索总览与历史路线图（已归档）**：**[docs/roadmap/v2-research-progress-and-next-plan.md](docs/roadmap/v2-research-progress-and-next-plan.md)** — 完整汇总 V2 样本内（`2018–2024`）自动化挖掘规律、滞后缓冲带降换手、三指数真实成分匹配对冲（`IF+IC+IM`）与 `H35b` 分池对口打分路由探索（`ridgeford_abs_v2_dualpool` `id=26 build=60`）。
 
+[GP 因子池扩展方法研究](docs/design/gp-factor-pool-expansion.md)以靶场新增准入因子数衡量搜索效率。[P1 评估预算对照](docs/experiments/gp-pool-p1.md)比较种群规模、代数和重启次数。[P2 训练期指纹对照](docs/experiments/gp-pool-p2.md)检验存量相关性惩罚恢复后的扩池效果。H36b 的组合应用见 [P0 扩池归因](docs/experiments/gp-pool-p0.md)。
+
 ## 1. 课题状态与核心治理红线
 
 | 课题 ID | 名称 | 标的池 / 基准 | 状态 / 治理口径 | 定位 |

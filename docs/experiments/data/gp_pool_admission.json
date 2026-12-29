@@ -1,0 +1,152 @@
+{
+  "runs": [
+    {
+      "accepted_ids": [
+        73658,
+        73659,
+        73660,
+        73661,
+        73662
+      ],
+      "accepted_per_1000": 6.25,
+      "arena_gates": {
+        "max_two_sided_turnover": 0.06,
+        "min_margin_bps": 15.0,
+        "min_rank_autocorr_1d": 0.8,
+        "min_rank_ic": 0.022,
+        "min_rank_ic_ann_ir": 1.531
+      },
+      "arena_id": 7,
+      "benchmark": "H00852.CSI",
+      "cap_reached": false,
+      "core_secs": 1432.631,
+      "dedup_gate": {
+        "allow_replace": false,
+        "coarse_margin": 0.1,
+        "low_coverage_fallback": 0.5,
+        "max_abs_rank_corr": 0.55,
+        "replace_max_turnover_ratio": 1.1,
+        "replace_min_fitness_gain": 0.2,
+        "sample_days": 60
+      },
+      "elite_outcomes": {
+        "accepted": 5,
+        "gate1_failed": 12,
+        "gate2_dup": 30,
+        "window_probe_failed": 13
+      },
+      "gate1_failure_hits": {
+        "high_turnover": 25,
+        "low_fitness": 19,
+        "low_portfolio_ir": 21,
+        "low_turnover_margin": 25,
+        "poor_monotonicity": 2,
+        "single_period_concentration": 9,
+        "unstable_periods": 13
+      },
+      "gate2_dup": {
+        "both": 15,
+        "historical": 15,
+        "historical_factor_hits": {
+          "72165": 4,
+          "72443": 5,
+          "72811": 6
+        },
+        "intra_batch": 30,
+        "neither": 0
+      },
+      "max_accepted": 15,
+      "quality_gate": {
+        "auto_flip_sign": false,
+        "max_limit_up_blocked_ratio": 0.05,
+        "max_single_year_pnl_share": 0.6,
+        "max_two_sided_turnover": 0.06,
+        "min_coverage_ratio": 0.7,
+        "min_fitness": 0.3,
+        "min_ic_periods": 200,
+        "min_ir": 0.8,
+        "min_margin_bps": 15.0,
+        "min_monotonicity_corr": 0.7,
+        "min_positive_year_ratio": 0.6,
+        "min_rank_autocorr_1d": 0.8,
+        "min_rank_ic_ann_ir": 1.531,
+        "min_rank_ic_mean": 0.022,
+        "min_rank_ic_t_stat": 2.0
+      },
+      "run_id": 7330,
+      "total_accepted": 5,
+      "total_evaluated": 800,
+      "universe": "000852.SH"
+    },
+    {
+      "accepted_ids": [],
+      "accepted_per_1000": 0.0,
+      "arena_gates": {
+        "max_two_sided_turnover": 0.1,
+        "min_margin_bps": 15.0,
+        "min_rank_autocorr_1d": 0.8,
+        "min_rank_ic": 0.009,
+        "min_rank_ic_ann_ir": 1.531
+      },
+      "arena_id": 6,
+      "benchmark": "H00300.CSI",
+      "cap_reached": false,
+      "core_secs": 652.933,
+      "dedup_gate": {
+        "allow_replace": false,
+        "coarse_margin": 0.1,
+        "low_coverage_fallback": 0.5,
+        "max_abs_rank_corr": 0.55,
+        "replace_max_turnover_ratio": 1.1,
+        "replace_min_fitness_gain": 0.2,
+        "sample_days": 60
+      },
+      "elite_outcomes": {
+        "gate2_dup": 60
+      },
+      "gate1_failure_hits": {},
+      "gate2_dup": {
+        "both": 0,
+        "historical": 60,
+        "historical_factor_hits": {
+          "72530": 60
+        },
+        "intra_batch": 0,
+        "neither": 0
+      },
+      "max_accepted": 15,
+      "quality_gate": {
+        "auto_flip_sign": false,
+        "max_limit_up_blocked_ratio": 0.05,
+        "max_single_year_pnl_share": 0.6,
+        "max_two_sided_turnover": 0.06,
+        "min_coverage_ratio": 0.7,
+        "min_fitness": 0.3,
+        "min_ic_periods": 200,
+        "min_ir": 0.8,
+        "min_margin_bps": 15.0,
+        "min_monotonicity_corr": 0.7,
+        "min_positive_year_ratio": 0.6,
+        "min_rank_autocorr_1d": 0.8,
+        "min_rank_ic_ann_ir": 1.531,
+        "min_rank_ic_mean": 0.009,
+        "min_rank_ic_t_stat": 2.0
+      },
+      "run_id": 7331,
+      "total_accepted": 0,
+      "total_evaluated": 800,
+      "universe": "000906.SH"
+    }
+  ],
+  "scope": {
+    "bar_interval": "1d",
+    "end_date": "2024-12-31",
+    "exec_price": "open",
+    "fee_bps": 15,
+    "ic_horizon": 5,
+    "market": "cn_a",
+    "min_list_days": 60,
+    "neutralize": "sector_size",
+    "start_date": "2018-01-02"
+  }
+}

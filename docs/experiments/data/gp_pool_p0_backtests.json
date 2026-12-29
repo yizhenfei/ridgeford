@@ -1,0 +1,1208 @@
+{
+  "comparisons": {
+    "(D-B)-(C-A)": {
+      "cagr_pp": 1.12406527,
+      "calmar": 0.38856233,
+      "fut_ann_to": -0.12,
+      "fut_net_wan": 150.59036755,
+      "mdd_pp": -1.7053022,
+      "net_wan": 1247.43522754,
+      "sharpe": 0.10242353,
+      "stock_ann_to": 0.0,
+      "stock_net_wan": 1096.84485999,
+      "total_return_pp": 12.47435228,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": -0.37831939,
+          "fut_net_wan": -37.83193818,
+          "net_wan": -63.4495123,
+          "stock_contribution_pp": -0.25617574,
+          "stock_net_wan": -25.61757412
+        },
+        "2020": {
+          "fut_contribution_pp": 0.22932685,
+          "fut_net_wan": 34.17968052,
+          "net_wan": 57.8477417,
+          "stock_contribution_pp": 0.36254336,
+          "stock_net_wan": 23.66806118
+        },
+        "2021": {
+          "fut_contribution_pp": 0.05543624,
+          "fut_net_wan": 8.24692684,
+          "net_wan": 268.82711351,
+          "stock_contribution_pp": 1.83178044,
+          "stock_net_wan": 260.58018667
+        },
+        "2022": {
+          "fut_contribution_pp": -0.14440872,
+          "fut_net_wan": -10.06288589,
+          "net_wan": 593.11940771,
+          "stock_contribution_pp": 3.5494377,
+          "stock_net_wan": 603.1822936
+        },
+        "2023": {
+          "fut_contribution_pp": 0.26524707,
+          "fut_net_wan": 67.2696978,
+          "net_wan": 686.72792819,
+          "stock_contribution_pp": 3.11962168,
+          "stock_net_wan": 619.45823039
+        },
+        "2024": {
+          "fut_contribution_pp": 1.02889128,
+          "fut_net_wan": 88.78888646,
+          "net_wan": -295.63745127,
+          "stock_contribution_pp": -3.7209838,
+          "stock_net_wan": -384.42633773
+        }
+      },
+      "yearly_pp": {
+        "2019": -0.63449512,
+        "2020": 0.5918702,
+        "2021": 1.88721669,
+        "2022": 3.40502898,
+        "2023": 3.38486876,
+        "2024": -2.69209252
+      }
+    },
+    "B-A": {
+      "cagr_pp": -1.27903566,
+      "calmar": -0.34047021,
+      "fut_ann_to": 0.05,
+      "fut_net_wan": 55.7991892,
+      "holdings": {
+        "days": 1455,
+        "mean_half_abs_weight_diff_pct": 7.534112,
+        "mean_jaccard": 0.852644,
+        "min_jaccard": 0.712963,
+        "yearly_mean_jaccard": {
+          "2019": 0.903657,
+          "2020": 0.926669,
+          "2021": 0.915911,
+          "2022": 0.806481,
+          "2023": 0.780296,
+          "2024": 0.782071
+        }
+      },
+      "mdd_pp": 1.20883471,
+      "net_wan": -1417.18306243,
+      "sharpe": -0.11061386,
+      "stock_ann_to": 0.02,
+      "stock_net_wan": -1472.98225163,
+      "total_return_pp": -14.17183062,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": 0.20698395,
+          "fut_net_wan": 20.69839445,
+          "net_wan": -5.84652246,
+          "stock_contribution_pp": -0.26544917,
+          "stock_net_wan": -26.54491691
+        },
+        "2020": {
+          "fut_contribution_pp": -0.217707,
+          "fut_net_wan": -25.70057462,
+          "net_wan": -73.52588356,
+          "stock_contribution_pp": -0.38192033,
+          "stock_net_wan": -47.82530894
+        },
+        "2021": {
+          "fut_contribution_pp": -0.05344337,
+          "fut_net_wan": -4.22586113,
+          "net_wan": -450.95132622,
+          "stock_contribution_pp": -2.97168192,
+          "stock_net_wan": -446.72546509
+        },
+        "2022": {
+          "fut_contribution_pp": 0.02869975,
+          "fut_net_wan": -24.98129303,
+          "net_wan": -225.26564842,
+          "stock_contribution_pp": -1.34537358,
+          "stock_net_wan": -200.28435539
+        },
+        "2023": {
+          "fut_contribution_pp": -0.39041667,
+          "fut_net_wan": -86.17852986,
+          "net_wan": -467.43319088,
+          "stock_contribution_pp": -1.76778316,
+          "stock_net_wan": -381.25466102
+        },
+        "2024": {
+          "fut_contribution_pp": 0.48883631,
+          "fut_net_wan": 176.18705339,
+          "net_wan": -194.16049089,
+          "stock_contribution_pp": -0.62840173,
+          "stock_net_wan": -370.34754428
+        }
+      },
+      "yearly_pp": {
+        "2019": -0.05846522,
+        "2020": -0.59962733,
+        "2021": -3.02512529,
+        "2022": -1.31667382,
+        "2023": -2.15819984,
+        "2024": -0.13956542
+      }
+    },
+    "C-A": {
+      "cagr_pp": -0.83496449,
+      "calmar": -0.42313587,
+      "fut_ann_to": 0.09,
+      "fut_net_wan": -210.13529151,
+      "holdings": {
+        "days": 1455,
+        "mean_half_abs_weight_diff_pct": 8.453992,
+        "mean_jaccard": 0.834025,
+        "min_jaccard": 0.675214,
+        "yearly_mean_jaccard": {
+          "2019": 0.90176,
+          "2020": 0.845222,
+          "2021": 0.848814,
+          "2022": 0.783886,
+          "2023": 0.806289,
+          "2024": 0.817795
+        }
+      },
+      "mdd_pp": 2.16781861,
+      "net_wan": -933.69334374,
+      "sharpe": -0.07289641,
+      "stock_ann_to": 0.01,
+      "stock_net_wan": -723.55805223,
+      "total_return_pp": -9.33693344,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": 0.17657933,
+          "fut_net_wan": 17.65793245,
+          "net_wan": 47.6556102,
+          "stock_contribution_pp": 0.29997678,
+          "stock_net_wan": 29.99767775
+        },
+        "2020": {
+          "fut_contribution_pp": -0.35853243,
+          "fut_net_wan": -48.16307007,
+          "net_wan": 199.91054338,
+          "stock_contribution_pp": 1.930054,
+          "stock_net_wan": 248.07361345
+        },
+        "2021": {
+          "fut_contribution_pp": -0.03388284,
+          "fut_net_wan": -15.76415411,
+          "net_wan": -194.61225909,
+          "stock_contribution_pp": -1.6306706,
+          "stock_net_wan": -178.84810498
+        },
+        "2022": {
+          "fut_contribution_pp": 0.06077779,
+          "fut_net_wan": 13.57362815,
+          "net_wan": -720.6503636,
+          "stock_contribution_pp": -4.19619968,
+          "stock_net_wan": -734.22399175
+        },
+        "2023": {
+          "fut_contribution_pp": -0.49743354,
+          "fut_net_wan": -102.10368219,
+          "net_wan": -509.80055296,
+          "stock_contribution_pp": -1.97473877,
+          "stock_net_wan": -407.69687077
+        },
+        "2024": {
+          "fut_contribution_pp": -0.83530196,
+          "fut_net_wan": -75.33594574,
+          "net_wan": 243.80367833,
+          "stock_contribution_pp": 2.99557077,
+          "stock_net_wan": 319.13962407
+        }
+      },
+      "yearly_pp": {
+        "2019": 0.4765561,
+        "2020": 1.57152157,
+        "2021": -1.66455345,
+        "2022": -4.13542188,
+        "2023": -2.47217231,
+        "2024": 2.16026881
+      }
+    },
+    "D-A": {
+      "cagr_pp": -0.98993488,
+      "calmar": -0.37504376,
+      "fut_ann_to": 0.02,
+      "fut_net_wan": -3.74573476,
+      "holdings": {
+        "days": 1455,
+        "mean_half_abs_weight_diff_pct": 9.695312,
+        "mean_jaccard": 0.805519,
+        "min_jaccard": 0.643478,
+        "yearly_mean_jaccard": {
+          "2019": 0.880794,
+          "2020": 0.849943,
+          "2021": 0.812979,
+          "2022": 0.761666,
+          "2023": 0.755784,
+          "2024": 0.771425
+        }
+      },
+      "mdd_pp": 1.67135112,
+      "net_wan": -1103.44117863,
+      "sharpe": -0.08108675,
+      "stock_ann_to": 0.03,
+      "stock_net_wan": -1099.69544387,
+      "total_return_pp": -11.03441179,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": 0.00524389,
+          "fut_net_wan": 0.52438872,
+          "net_wan": -21.64042456,
+          "stock_contribution_pp": -0.22164813,
+          "stock_net_wan": -22.16481328
+        },
+        "2020": {
+          "fut_contribution_pp": -0.34691258,
+          "fut_net_wan": -39.68396417,
+          "net_wan": 184.23240152,
+          "stock_contribution_pp": 1.91067703,
+          "stock_net_wan": 223.91636569
+        },
+        "2021": {
+          "fut_contribution_pp": -0.03188997,
+          "fut_net_wan": -11.7430884,
+          "net_wan": -376.7364718,
+          "stock_contribution_pp": -2.77057208,
+          "stock_net_wan": -364.9933834
+        },
+        "2022": {
+          "fut_contribution_pp": -0.05493118,
+          "fut_net_wan": -21.47055077,
+          "net_wan": -352.79660431,
+          "stock_contribution_pp": -1.99213556,
+          "stock_net_wan": -331.32605354
+        },
+        "2023": {
+          "fut_contribution_pp": -0.62260314,
+          "fut_net_wan": -121.01251425,
+          "net_wan": -290.50581565,
+          "stock_contribution_pp": -0.62290025,
+          "stock_net_wan": -169.4933014
+        },
+        "2024": {
+          "fut_contribution_pp": 0.68242563,
+          "fut_net_wan": 189.63999411,
+          "net_wan": -245.99426383,
+          "stock_contribution_pp": -1.35381476,
+          "stock_net_wan": -435.63425794
+        }
+      },
+      "yearly_pp": {
+        "2019": -0.21640425,
+        "2020": 1.56376445,
+        "2021": -2.80246205,
+        "2022": -2.04706673,
+        "2023": -1.24550339,
+        "2024": -0.67138914
+      }
+    },
+    "D-B": {
+      "cagr_pp": 0.28910078,
+      "calmar": -0.03457354,
+      "fut_ann_to": -0.03,
+      "fut_net_wan": -59.54492396,
+      "holdings": {
+        "days": 1455,
+        "mean_half_abs_weight_diff_pct": 6.758708,
+        "mean_jaccard": 0.867723,
+        "min_jaccard": 0.709091,
+        "yearly_mean_jaccard": {
+          "2019": 0.920999,
+          "2020": 0.872179,
+          "2021": 0.855978,
+          "2022": 0.864056,
+          "2023": 0.845814,
+          "2024": 0.847119
+        }
+      },
+      "mdd_pp": 0.46251641,
+      "net_wan": 313.7418838,
+      "sharpe": 0.02952711,
+      "stock_ann_to": 0.01,
+      "stock_net_wan": 373.28680776,
+      "total_return_pp": 3.13741884,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": -0.20174006,
+          "fut_net_wan": -20.17400573,
+          "net_wan": -15.7939021,
+          "stock_contribution_pp": 0.04380104,
+          "stock_net_wan": 4.38010363
+        },
+        "2020": {
+          "fut_contribution_pp": -0.12920558,
+          "fut_net_wan": -13.98338955,
+          "net_wan": 257.75828508,
+          "stock_contribution_pp": 2.29259736,
+          "stock_net_wan": 271.74167463
+        },
+        "2021": {
+          "fut_contribution_pp": 0.0215534,
+          "fut_net_wan": -7.51722727,
+          "net_wan": 74.21485442,
+          "stock_contribution_pp": 0.20110984,
+          "stock_net_wan": 81.73208169
+        },
+        "2022": {
+          "fut_contribution_pp": -0.08363093,
+          "fut_net_wan": 3.51074226,
+          "net_wan": -127.53095589,
+          "stock_contribution_pp": -0.64676198,
+          "stock_net_wan": -131.04169815
+        },
+        "2023": {
+          "fut_contribution_pp": -0.23218647,
+          "fut_net_wan": -34.83398439,
+          "net_wan": 176.92737523,
+          "stock_contribution_pp": 1.14488291,
+          "stock_net_wan": 211.76135962
+        },
+        "2024": {
+          "fut_contribution_pp": 0.19358932,
+          "fut_net_wan": 13.45294072,
+          "net_wan": -51.83377294,
+          "stock_contribution_pp": -0.72541303,
+          "stock_net_wan": -65.28671366
+        }
+      },
+      "yearly_pp": {
+        "2019": -0.15793902,
+        "2020": 2.16339178,
+        "2021": 0.22266324,
+        "2022": -0.73039291,
+        "2023": 0.91269645,
+        "2024": -0.53182371
+      }
+    },
+    "D-C": {
+      "cagr_pp": -0.15497039,
+      "calmar": 0.04809212,
+      "fut_ann_to": -0.07,
+      "fut_net_wan": 206.38955675,
+      "holdings": {
+        "days": 1455,
+        "mean_half_abs_weight_diff_pct": 5.535074,
+        "mean_jaccard": 0.891341,
+        "min_jaccard": 0.680672,
+        "yearly_mean_jaccard": {
+          "2019": 0.956145,
+          "2020": 0.991446,
+          "2021": 0.907958,
+          "2022": 0.879749,
+          "2023": 0.844373,
+          "2024": 0.767624
+        }
+      },
+      "mdd_pp": -0.49646749,
+      "net_wan": -169.74783489,
+      "sharpe": -0.00819033,
+      "stock_ann_to": 0.02,
+      "stock_net_wan": -376.13739164,
+      "total_return_pp": -1.69747835,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": -0.17133544,
+          "fut_net_wan": -17.13354373,
+          "net_wan": -69.29603476,
+          "stock_contribution_pp": -0.52162491,
+          "stock_net_wan": -52.16249103
+        },
+        "2020": {
+          "fut_contribution_pp": 0.01161985,
+          "fut_net_wan": 8.4791059,
+          "net_wan": -15.67814186,
+          "stock_contribution_pp": -0.01937697,
+          "stock_net_wan": -24.15724776
+        },
+        "2021": {
+          "fut_contribution_pp": 0.00199287,
+          "fut_net_wan": 4.02106571,
+          "net_wan": -182.12421271,
+          "stock_contribution_pp": -1.13990148,
+          "stock_net_wan": -186.14527842
+        },
+        "2022": {
+          "fut_contribution_pp": -0.11570897,
+          "fut_net_wan": -35.04417892,
+          "net_wan": 367.85375929,
+          "stock_contribution_pp": 2.20406412,
+          "stock_net_wan": 402.89793821
+        },
+        "2023": {
+          "fut_contribution_pp": -0.1251696,
+          "fut_net_wan": -18.90883206,
+          "net_wan": 219.29473731,
+          "stock_contribution_pp": 1.35183852,
+          "stock_net_wan": 238.20356937
+        },
+        "2024": {
+          "fut_contribution_pp": 1.51772759,
+          "fut_net_wan": 264.97593985,
+          "net_wan": -489.79794216,
+          "stock_contribution_pp": -4.34938553,
+          "stock_net_wan": -754.77388201
+        }
+      },
+      "yearly_pp": {
+        "2019": -0.69296035,
+        "2020": -0.00775713,
+        "2021": -1.1379086,
+        "2022": 2.08835515,
+        "2023": 1.22666892,
+        "2024": -2.83165794
+      }
+    },
+    "D-E": {
+      "cagr_pp": 0.46577186,
+      "calmar": -0.04081965,
+      "fut_ann_to": -0.04,
+      "fut_net_wan": 78.63267382,
+      "holdings": {
+        "days": 1455,
+        "mean_half_abs_weight_diff_pct": 5.942159,
+        "mean_jaccard": 0.884304,
+        "min_jaccard": 0.709091,
+        "yearly_mean_jaccard": {
+          "2019": 1.0,
+          "2020": 0.896991,
+          "2021": 0.858877,
+          "2022": 0.867848,
+          "2023": 0.848497,
+          "2024": 0.833187
+        }
+      },
+      "mdd_pp": 0.63194464,
+      "net_wan": 503.60824747,
+      "sharpe": 0.04320682,
+      "stock_ann_to": 0.0,
+      "stock_net_wan": 424.97557365,
+      "total_return_pp": 5.03608247,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": 0.0,
+          "fut_net_wan": 0.0,
+          "net_wan": 0.0,
+          "stock_contribution_pp": 0.0,
+          "stock_net_wan": 0.0
+        },
+        "2020": {
+          "fut_contribution_pp": -0.16917294,
+          "fut_net_wan": -20.3921345,
+          "net_wan": 332.8466643,
+          "stock_contribution_pp": 2.93046542,
+          "stock_net_wan": 353.2387988
+        },
+        "2021": {
+          "fut_contribution_pp": -0.0402735,
+          "fut_net_wan": -20.35592626,
+          "net_wan": 71.23424472,
+          "stock_contribution_pp": 0.13251327,
+          "stock_net_wan": 91.59017098
+        },
+        "2022": {
+          "fut_contribution_pp": -0.12578378,
+          "fut_net_wan": 1.41205073,
+          "net_wan": -146.16577951,
+          "stock_contribution_pp": -0.7122217,
+          "stock_net_wan": -147.57783024
+        },
+        "2023": {
+          "fut_contribution_pp": -0.1880982,
+          "fut_net_wan": -25.84594268,
+          "net_wan": 188.85965667,
+          "stock_contribution_pp": 1.12293474,
+          "stock_net_wan": 214.70559935
+        },
+        "2024": {
+          "fut_contribution_pp": 0.92068262,
+          "fut_net_wan": 143.81462653,
+          "net_wan": 56.83346129,
+          "stock_contribution_pp": -0.92897316,
+          "stock_net_wan": -86.98116524
+        }
+      },
+      "yearly_pp": {
+        "2019": 0.0,
+        "2020": 2.76129248,
+        "2021": 0.09223977,
+        "2022": -0.83800548,
+        "2023": 0.93483654,
+        "2024": -0.00829054
+      }
+    },
+    "E-B": {
+      "cagr_pp": -0.17667108,
+      "calmar": 0.00624611,
+      "fut_ann_to": 0.01,
+      "fut_net_wan": -138.17759778,
+      "holdings": {
+        "days": 1455,
+        "mean_half_abs_weight_diff_pct": 2.446004,
+        "mean_jaccard": 0.960235,
+        "min_jaccard": 0.828829,
+        "yearly_mean_jaccard": {
+          "2019": 0.920999,
+          "2020": 0.939025,
+          "2021": 0.996522,
+          "2022": 0.995047,
+          "2023": 0.989667,
+          "2024": 0.920248
+        }
+      },
+      "mdd_pp": -0.16942823,
+      "net_wan": -189.86636367,
+      "sharpe": -0.01367971,
+      "stock_ann_to": 0.01,
+      "stock_net_wan": -51.68876589,
+      "total_return_pp": -1.89866364,
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pp": -0.20174006,
+          "fut_net_wan": -20.17400573,
+          "net_wan": -15.7939021,
+          "stock_contribution_pp": 0.04380104,
+          "stock_net_wan": 4.38010363
+        },
+        "2020": {
+          "fut_contribution_pp": 0.03996736,
+          "fut_net_wan": 6.40874495,
+          "net_wan": -75.08837922,
+          "stock_contribution_pp": -0.63786806,
+          "stock_net_wan": -81.49712417
+        },
+        "2021": {
+          "fut_contribution_pp": 0.0618269,
+          "fut_net_wan": 12.83869899,
+          "net_wan": 2.9806097,
+          "stock_contribution_pp": 0.06859657,
+          "stock_net_wan": -9.85808929
+        },
+        "2022": {
+          "fut_contribution_pp": 0.04215285,
+          "fut_net_wan": 2.09869153,
+          "net_wan": 18.63482362,
+          "stock_contribution_pp": 0.06545972,
+          "stock_net_wan": 16.53613209
+        },
+        "2023": {
+          "fut_contribution_pp": -0.04408827,
+          "fut_net_wan": -8.98804171,
+          "net_wan": -11.93228144,
+          "stock_contribution_pp": 0.02194817,
+          "stock_net_wan": -2.94423973
+        },
+        "2024": {
+          "fut_contribution_pp": -0.7270933,
+          "fut_net_wan": -130.36168581,
+          "net_wan": -108.66723423,
+          "stock_contribution_pp": 0.20356013,
+          "stock_net_wan": 21.69445158
+        }
+      },
+      "yearly_pp": {
+        "2019": -0.15793902,
+        "2020": -0.59790071,
+        "2021": 0.13042347,
+        "2022": 0.10761257,
+        "2023": -0.02214009,
+        "2024": -0.52353318
+      }
+    }
+  },
+  "config": {
+    "benchmark": "H00300.CSI",
+    "commission_rate": "0.00025",
+    "delist_recovery_ratio": "1",
+    "dividend_tax": "Statutory",
+    "end_date": "2024-12-31",
+    "etf_min_commission": "5",
+    "future_close_today_commission_rate": "0.00023",
+    "future_close_yesterday_commission_rate": "0.000023",
+    "future_maintenance_margin_rate": "0.08",
+    "future_margin_rate": "0.12",
+    "future_open_commission_rate": "0.000023",
+    "future_slippage_ticks": 1,
+    "holdings_attribution": true,
+    "initial_cash": "100000000",
+    "log_level": "Info",
+    "lookback_days": 250,
+    "max_volume_ratio": "0.10",
+    "min_commission": "5",
+    "risk_free_daily_method": "simple_252",
+    "risk_free_rate": "0.02",
+    "slippage_bps": "15",
+    "slippage_limit_policy": "clamp",
+    "slippage_ticks": 0,
+    "stamp_duty": "Historical",
+    "start_date": "2019-01-02",
+    "subportfolios": [
+      {
+        "initial_cash": "85000000",
+        "kind": "stock"
+      },
+      {
+        "initial_cash": "15000000",
+        "kind": "index_futures"
+      }
+    ],
+    "transfer_fee_rate": "0.00001"
+  },
+  "end_date": "2024-12-31",
+  "industry_note": "行业历史时点口径待核",
+  "manifest_id": "2bfbc89a1090c5cbc7d8cfa1b8feb88ba1b092945e7e31f3ee0e4adc5ed1a6d9",
+  "params": {
+    "alpha_b_weight_pct": "33",
+    "alpha_c_weight_pct": "33",
+    "beta_prior_shrink_pct": "25",
+    "beta_window_days": "120",
+    "cap_balance_mode": "NONE",
+    "cap_balance_param": "0",
+    "cost_buffer_bps": "60",
+    "csi1000_slot_e_weight_pct": "50",
+    "csi1000_tilt_bps": "0",
+    "dd_guard_boost_pct": "10",
+    "dd_guard_enabled": "false",
+    "dd_guard_recover_pct": "-1",
+    "dd_guard_trigger_pct": "-1",
+    "deadband_bps": "15",
+    "enable_ih": "0",
+    "enable_im": "1",
+    "exclude_star": "true",
+    "fut_max_margin_pct": "-1",
+    "fut_max_share_bps": "1900",
+    "fut_min_share_bps": "1250",
+    "fut_target_share_bps": "1500",
+    "hedge_deadband_pct": "-1",
+    "hedge_mode": "CONSTITUENT_MATCHED",
+    "hedge_ratio_ic_pct": "-1",
+    "hedge_ratio_if_pct": "-1",
+    "hedge_ratio_ih_pct": "-1",
+    "hedge_ratio_im_pct": "-1",
+    "hedge_ratio_pct": "65",
+    "hold_buffer_1000_k": "220",
+    "hold_buffer_800_k": "180",
+    "hold_buffer_k": "450",
+    "hold_buffer_sat_k": "220",
+    "if_share_pct": "100",
+    "inv_vol_lookback_days": "0",
+    "max_sector_pct": "20",
+    "max_single_weight_bps": "300",
+    "max_stock_weight_bps": "9700",
+    "min_avg_amount_wan": "3000",
+    "min_circ_cap_yi": "20",
+    "min_list_days": "60",
+    "pre_im_cap_mode": "0",
+    "quota_1000_k": "20",
+    "quota_800_k": "48",
+    "rebalance_days": "5",
+    "risk_tier": "CUSTOM",
+    "roll_lead_days": "5",
+    "roll_policy": "FIXED_D_MINUS",
+    "roll_split_days": "3",
+    "routing_mode": "1",
+    "sat_signal_mode": "0",
+    "sat_tilt_bps": "-250",
+    "sat_vol_budget_pct": "0",
+    "satellite_max_pct": "35",
+    "top_k": "80",
+    "vol_ortho_lambda_pct": "0",
+    "vol_ortho_window": "20",
+    "weight_mode": "EQUAL",
+    "weight_power_bps": "50",
+    "weight_temp_bps": "200"
+  },
+  "plugin_sha256": "ecb7027efa5f0c4f0d3d756f0192a02a305e4150ccf5a60624d74f52c3d32b06",
+  "runs": {
+    "A": {
+      "bt": 2619,
+      "cagr_pct": 15.23790675094132,
+      "calmar": 1.7437015526170587,
+      "fut_ann_to": 9.16,
+      "fut_net_wan": -2941.29775723,
+      "liquidations": 0,
+      "mdd_pct": 8.73882731140045,
+      "net_wan": 12692.60258563,
+      "pr254": {
+        "bt": 2619,
+        "closed_fut_trades": 364,
+        "delta_nav_residual_bps": 1.5e-05,
+        "fut_recon_vs_ledger_yuan": 0.15,
+        "max_diff_by_prod_yuan": {
+          "IC": 0.000205,
+          "IF": 0.000157,
+          "IH": 0.0,
+          "IM": 0.000111
+        },
+        "pnl_identity_err_wan": -0.002586,
+        "status": "PASS"
+      },
+      "rejected": 0,
+      "routing": {
+        "days": 1455,
+        "mean_sel_1000": 20.0,
+        "mean_sel_800": 48.0,
+        "mean_sel_sat": 12.0,
+        "mode": 1,
+        "s1000_fallbacks": 0
+      },
+      "sharpe": 1.2387961170969726,
+      "slots": {
+        "alpha": 72089,
+        "alpha_b": 72079,
+        "alpha_c": 72106,
+        "alpha_d": 73654,
+        "alpha_e": 73655
+      },
+      "stock_ann_to": 4.73,
+      "stock_net_wan": 15633.90034286,
+      "task_id": 7304,
+      "total_return_pct": 126.9260258563,
+      "yearly_pct": {
+        "2019": 20.7565739238,
+        "2020": 19.70400529598865,
+        "2021": 20.245324600270305,
+        "2022": 0.6393084956353747,
+        "2023": 14.057137150721665,
+        "2024": 13.738247644511551
+      },
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pct": -12.00447719,
+          "fut_net_wan": -1200.44771886,
+          "net_wan": 2075.65739238,
+          "stock_contribution_pct": 32.76105111,
+          "stock_net_wan": 3276.10511124
+        },
+        "2020": {
+          "fut_contribution_pct": -9.85626254,
+          "fut_net_wan": -1190.20849626,
+          "net_wan": 2379.38817212,
+          "stock_contribution_pct": 29.56026784,
+          "stock_net_wan": 3569.59666838
+        },
+        "2021": {
+          "fut_contribution_pct": -4.35539781,
+          "fut_net_wan": -629.57473767,
+          "net_wan": 2926.47089565,
+          "stock_contribution_pct": 24.60072241,
+          "stock_net_wan": 3556.04563332
+        },
+        "2022": {
+          "fut_contribution_pct": 5.62251722,
+          "fut_net_wan": 977.27875585,
+          "net_wan": 111.1215114,
+          "stock_contribution_pct": -4.98320872,
+          "stock_net_wan": -866.15724445
+        },
+        "2023": {
+          "fut_contribution_pct": 2.75735762,
+          "fut_net_wan": 482.33458646,
+          "net_wan": 2458.96411094,
+          "stock_contribution_pct": 11.29977953,
+          "stock_net_wan": 1976.62952448
+        },
+        "2024": {
+          "fut_contribution_pct": -6.92014677,
+          "fut_net_wan": -1380.68014675,
+          "net_wan": 2741.00050314,
+          "stock_contribution_pct": 20.65839441,
+          "stock_net_wan": 4121.68064989
+        }
+      }
+    },
+    "B": {
+      "bt": 2658,
+      "cagr_pct": 13.958871086489811,
+      "calmar": 1.403231337899873,
+      "fut_ann_to": 9.21,
+      "fut_net_wan": -2885.49856803,
+      "liquidations": 0,
+      "mdd_pct": 9.947662020847655,
+      "net_wan": 11275.4195232,
+      "pr254": {
+        "bt": 2658,
+        "closed_fut_trades": 369,
+        "delta_nav_residual_bps": -0.0,
+        "fut_recon_vs_ledger_yuan": -0.0,
+        "max_diff_by_prod_yuan": {
+          "IC": 0.000205,
+          "IF": 0.000157,
+          "IH": 0.0,
+          "IM": 5.5e-05
+        },
+        "pnl_identity_err_wan": 0.000477,
+        "status": "PASS"
+      },
+      "rejected": 0,
+      "routing": {
+        "days": 1455,
+        "mean_sel_1000": 20.0,
+        "mean_sel_800": 48.0,
+        "mean_sel_sat": 12.0,
+        "mode": 1,
+        "s1000_fallbacks": 0
+      },
+      "sharpe": 1.1281822555631469,
+      "slots": {
+        "alpha": 72089,
+        "alpha_b": 72079,
+        "alpha_c": 72106,
+        "alpha_d": 74721,
+        "alpha_e": 74724
+      },
+      "stock_ann_to": 4.75,
+      "stock_net_wan": 14160.91809123,
+      "task_id": 7392,
+      "total_return_pct": 112.75419523200001,
+      "yearly_pct": {
+        "2019": 20.6981086992,
+        "2020": 19.104377967566972,
+        "2021": 17.220199305725917,
+        "2022": -0.6773653287517586,
+        "2023": 11.89893731409726,
+        "2024": 13.598682221259462
+      },
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pct": -11.79749324,
+          "fut_net_wan": -1179.74932441,
+          "net_wan": 2069.81086992,
+          "stock_contribution_pct": 32.49560194,
+          "stock_net_wan": 3249.56019433
+        },
+        "2020": {
+          "fut_contribution_pct": -10.07396954,
+          "fut_net_wan": -1215.90907088,
+          "net_wan": 2305.86228856,
+          "stock_contribution_pct": 29.17834751,
+          "stock_net_wan": 3521.77135944
+        },
+        "2021": {
+          "fut_contribution_pct": -4.40884118,
+          "fut_net_wan": -633.8005988,
+          "net_wan": 2475.51956943,
+          "stock_contribution_pct": 21.62904049,
+          "stock_net_wan": 3109.32016823
+        },
+        "2022": {
+          "fut_contribution_pct": 5.65121697,
+          "fut_net_wan": 952.29746282,
+          "net_wan": -114.14413702,
+          "stock_contribution_pct": -6.3285823,
+          "stock_net_wan": -1066.44159984
+        },
+        "2023": {
+          "fut_contribution_pct": 2.36694095,
+          "fut_net_wan": 396.1560566,
+          "net_wan": 1991.53092006,
+          "stock_contribution_pct": 9.53199637,
+          "stock_net_wan": 1595.37486346
+        },
+        "2024": {
+          "fut_contribution_pct": -6.43131046,
+          "fut_net_wan": -1204.49309336,
+          "net_wan": 2546.84001225,
+          "stock_contribution_pct": 20.02999268,
+          "stock_net_wan": 3751.33310561
+        }
+      }
+    },
+    "C": {
+      "bt": 2659,
+      "cagr_pct": 14.402942263006778,
+      "calmar": 1.3205656778716122,
+      "fut_ann_to": 9.25,
+      "fut_net_wan": -3151.43304874,
+      "liquidations": 0,
+      "mdd_pct": 10.90664592026983,
+      "net_wan": 11758.90924189,
+      "pr254": {
+        "bt": 2659,
+        "closed_fut_trades": 374,
+        "delta_nav_residual_bps": -0.0,
+        "fut_recon_vs_ledger_yuan": -0.0,
+        "max_diff_by_prod_yuan": {
+          "IC": 0.000205,
+          "IF": 0.000131,
+          "IH": 0.0,
+          "IM": 5.6e-05
+        },
+        "pnl_identity_err_wan": 0.000758,
+        "status": "PASS"
+      },
+      "rejected": 0,
+      "routing": {
+        "days": 1455,
+        "mean_sel_1000": 20.0,
+        "mean_sel_800": 48.0,
+        "mean_sel_sat": 12.0,
+        "mode": 1,
+        "s1000_fallbacks": 0
+      },
+      "sharpe": 1.165899704018516,
+      "slots": {
+        "alpha": 72089,
+        "alpha_b": 72079,
+        "alpha_c": 72106,
+        "alpha_d": 74720,
+        "alpha_e": 74723
+      },
+      "stock_ann_to": 4.74,
+      "stock_net_wan": 14910.34229063,
+      "task_id": 7393,
+      "total_return_pct": 117.58909241890001,
+      "yearly_pct": {
+        "2019": 21.2331300258,
+        "2020": 21.275526870840434,
+        "2021": 18.58077115102344,
+        "2022": -3.496113388026039,
+        "2023": 11.584964843398277,
+        "2024": 15.89851645052649
+      },
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pct": -11.82789786,
+          "fut_net_wan": -1182.78978641,
+          "net_wan": 2123.31300258,
+          "stock_contribution_pct": 33.06102789,
+          "stock_net_wan": 3306.10278899
+        },
+        "2020": {
+          "fut_contribution_pct": -10.21479497,
+          "fut_net_wan": -1238.37156633,
+          "net_wan": 2579.2987155,
+          "stock_contribution_pct": 31.49032184,
+          "stock_net_wan": 3817.67028183
+        },
+        "2021": {
+          "fut_contribution_pct": -4.38928065,
+          "fut_net_wan": -645.33889178,
+          "net_wan": 2731.85863656,
+          "stock_contribution_pct": 22.97005181,
+          "stock_net_wan": 3377.19752834
+        },
+        "2022": {
+          "fut_contribution_pct": 5.68329501,
+          "fut_net_wan": 990.852384,
+          "net_wan": -609.5288522,
+          "stock_contribution_pct": -9.1794084,
+          "stock_net_wan": -1600.3812362
+        },
+        "2023": {
+          "fut_contribution_pct": 2.25992408,
+          "fut_net_wan": 380.23090427,
+          "net_wan": 1949.16355798,
+          "stock_contribution_pct": 9.32504076,
+          "stock_net_wan": 1568.93265371
+        },
+        "2024": {
+          "fut_contribution_pct": -7.75544873,
+          "fut_net_wan": -1456.01609249,
+          "net_wan": 2984.80418147,
+          "stock_contribution_pct": 23.65396518,
+          "stock_net_wan": 4440.82027396
+        }
+      }
+    },
+    "D": {
+      "bt": 2649,
+      "cagr_pct": 14.247971870744406,
+      "calmar": 1.3686577962868776,
+      "fut_ann_to": 9.18,
+      "fut_net_wan": -2945.04349199,
+      "liquidations": 0,
+      "mdd_pct": 10.410178431305962,
+      "net_wan": 11589.161407,
+      "pr254": {
+        "bt": 2649,
+        "closed_fut_trades": 368,
+        "delta_nav_residual_bps": -0.0,
+        "fut_recon_vs_ledger_yuan": -0.0,
+        "max_diff_by_prod_yuan": {
+          "IC": 0.000205,
+          "IF": 0.000157,
+          "IH": 0.0,
+          "IM": 8.3e-05
+        },
+        "pnl_identity_err_wan": -0.001407,
+        "status": "PASS"
+      },
+      "rejected": 0,
+      "routing": {
+        "days": 1455,
+        "mean_sel_1000": 20.0,
+        "mean_sel_800": 48.0,
+        "mean_sel_sat": 12.0,
+        "mode": 1,
+        "s1000_fallbacks": 0
+      },
+      "sharpe": 1.1577093699619885,
+      "slots": {
+        "alpha": 72089,
+        "alpha_b": 72079,
+        "alpha_c": 72106,
+        "alpha_d": 74717,
+        "alpha_e": 74718
+      },
+      "stock_ann_to": 4.76,
+      "stock_net_wan": 14534.20489899,
+      "task_id": 7374,
+      "total_return_pct": 115.89161406999999,
+      "yearly_pct": {
+        "2019": 20.540169678199998,
+        "2020": 21.267769744177137,
+        "2021": 17.442862546141185,
+        "2022": -1.407758236952932,
+        "2023": 12.811633763960472,
+        "2024": 13.066858509309185
+      },
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pct": -11.9992333,
+          "fut_net_wan": -1199.92333014,
+          "net_wan": 2054.01696782,
+          "stock_contribution_pct": 32.53940298,
+          "stock_net_wan": 3253.94029796
+        },
+        "2020": {
+          "fut_contribution_pct": -10.20317512,
+          "fut_net_wan": -1229.89246043,
+          "net_wan": 2563.62057364,
+          "stock_contribution_pct": 31.47094487,
+          "stock_net_wan": 3793.51303407
+        },
+        "2021": {
+          "fut_contribution_pct": -4.38728778,
+          "fut_net_wan": -641.31782607,
+          "net_wan": 2549.73442385,
+          "stock_contribution_pct": 21.83015033,
+          "stock_net_wan": 3191.05224992
+        },
+        "2022": {
+          "fut_contribution_pct": 5.56758604,
+          "fut_net_wan": 955.80820508,
+          "net_wan": -241.67509291,
+          "stock_contribution_pct": -6.97534428,
+          "stock_net_wan": -1197.48329799
+        },
+        "2023": {
+          "fut_contribution_pct": 2.13475448,
+          "fut_net_wan": 361.32207221,
+          "net_wan": 2168.45829529,
+          "stock_contribution_pct": 10.67687928,
+          "stock_net_wan": 1807.13622308
+        },
+        "2024": {
+          "fut_contribution_pct": -6.23772114,
+          "fut_net_wan": -1191.04015264,
+          "net_wan": 2495.00623931,
+          "stock_contribution_pct": 19.30457965,
+          "stock_net_wan": 3686.04639195
+        }
+      }
+    },
+    "E": {
+      "bt": 2657,
+      "cagr_pct": 13.78220001014785,
+      "calmar": 1.4094774478762453,
+      "fut_ann_to": 9.22,
+      "fut_net_wan": -3023.67616581,
+      "liquidations": 0,
+      "mdd_pct": 9.778233792186187,
+      "net_wan": 11085.55315953,
+      "pr254": {
+        "bt": 2657,
+        "closed_fut_trades": 368,
+        "delta_nav_residual_bps": 1.2e-05,
+        "fut_recon_vs_ledger_yuan": 0.12,
+        "max_diff_by_prod_yuan": {
+          "IC": 0.000205,
+          "IF": 0.000157,
+          "IH": 0.0,
+          "IM": 5.5e-05
+        },
+        "pnl_identity_err_wan": -0.00316,
+        "status": "PASS"
+      },
+      "rejected": 0,
+      "routing": {
+        "days": 1455,
+        "mean_sel_1000": 20.0,
+        "mean_sel_800": 48.0,
+        "mean_sel_sat": 12.0,
+        "mode": 1,
+        "s1000_fallbacks": 0
+      },
+      "sharpe": 1.114502545457472,
+      "slots": {
+        "alpha": 72089,
+        "alpha_b": 72079,
+        "alpha_c": 72106,
+        "alpha_d": 74722,
+        "alpha_e": 74725
+      },
+      "stock_ann_to": 4.76,
+      "stock_net_wan": 14109.22932534,
+      "task_id": 7394,
+      "total_return_pct": 110.8555315953,
+      "yearly_pct": {
+        "2019": 20.540169678199998,
+        "2020": 18.506477262271858,
+        "2021": 17.350622773854408,
+        "2022": -0.5697527596418039,
+        "2023": 11.87679721966866,
+        "2024": 13.0751490458016
+      },
+      "yearly_pnl": {
+        "2019": {
+          "fut_contribution_pct": -11.9992333,
+          "fut_net_wan": -1199.92333014,
+          "net_wan": 2054.01696782,
+          "stock_contribution_pct": 32.53940298,
+          "stock_net_wan": 3253.94029796
+        },
+        "2020": {
+          "fut_contribution_pct": -10.03400218,
+          "fut_net_wan": -1209.50032593,
+          "net_wan": 2230.77390934,
+          "stock_contribution_pct": 28.54047945,
+          "stock_net_wan": 3440.27423527
+        },
+        "2021": {
+          "fut_contribution_pct": -4.34701428,
+          "fut_net_wan": -620.96189981,
+          "net_wan": 2478.50017913,
+          "stock_contribution_pct": 21.69763706,
+          "stock_net_wan": 3099.46207894
+        },
+        "2022": {
+          "fut_contribution_pct": 5.69336982,
+          "fut_net_wan": 954.39615435,
+          "net_wan": -95.5093134,
+          "stock_contribution_pct": -6.26312258,
+          "stock_net_wan": -1049.90546775
+        },
+        "2023": {
+          "fut_contribution_pct": 2.32285268,
+          "fut_net_wan": 387.16801489,
+          "net_wan": 1979.59863862,
+          "stock_contribution_pct": 9.55394454,
+          "stock_net_wan": 1592.43062373
+        },
+        "2024": {
+          "fut_contribution_pct": -7.15840376,
+          "fut_net_wan": -1334.85477917,
+          "net_wan": 2438.17277802,
+          "stock_contribution_pct": 20.23355281,
+          "stock_net_wan": 3773.02755719
+        }
+      }
+    }
+  },
+  "segment": 1,
+  "start_date": "2019-01-02",
+  "strategy_build_id": 60,
+  "study_id": 24
+}
