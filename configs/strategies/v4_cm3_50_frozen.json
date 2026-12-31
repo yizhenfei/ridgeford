@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "name": "ridgeford_v4_cm3_50_frozen",
+  "description": "Ridgeford v4 zero-fitting constituent-matched hedging (CM3 50%, B_other=0%, beta=1.0) on style_r2_total<=20% dual-size-leg neutralized + post_neutralize vol(0.65) model F#76812",
+  "study_id": 29,
+  "study_name": "ridgeford_abs_v4",
+  "holdout_policy": "rolling_continuation",
+  "reference_in_sample_bt_id": 2722,
+  "xray_100_bt_id": 2728,
+  "stress_test_bt_ids": {
+    "slip_2x_30bps_2t": 2736,
+    "margin_18_12_2t": 2737
+  },
+  "in_sample_start_date": "2019-01-02",
+  "in_sample_end_date": "2024-12-31",
+  "discovery_cutoff_date": "2024-12-31",
+  "strategy_name": "ridgeford_abs_v2_4fut",
+  "strategy_id": 25,
+  "strategy_build_id": 59,
+  "factor_bindings": {
+    "alpha": 76812
+  },
+  "factor_name": "v4_e3_dual_size_pn_vol65",
+  "factor_fee_bps": 15.0,
+  "parent_legs": [
+    76776,
+    76785
+  ],
+  "parent_leg_names": [
+    "v4_e3_leg_large_icir5d",
+    "v4_e3_leg_small_icir5d"
+  ],
+  "parent_leg_weights": {
+    "76776": 0.5,
+    "76785": 0.5
+  },
+  "post_neutralize": {
+    "style": "vol",
+    "controls": "sector_size",
+    "strength": 0.65,
+    "lookback_days": 20
+  },
+  "rolling_factor_sets": [
+    178,
+    179
+  ],
+  "closed_parent_set_id": 175,
+  "subportfolios": [
+    "stock:80000000",
+    "index_futures:20000000"
+  ],
+  "slippage_bps": 15,
+  "future_slippage_ticks": 1,
+  "future_margin_rate": 0.12,
+  "future_maintenance_margin_rate": 0.08,
+  "risk_free_rate": 0.02,
+  "holdings_attribution": true,
+  "design_doc": "docs/design/ridgeford-v4-style-balanced-factor-pool-design.md",
+  "conclusion_doc": "docs/proxy-hedging-research-conclusion.md",
+  "params": {
+    "top_k": "80",
+    "hold_buffer_k": "250",
+    "rebalance_days": "5",
+    "max_sector_pct": "20",
+    "max_single_weight_bps": "300",
+    "max_stock_weight_bps": "9700",
+    "min_avg_amount_wan": "3000",
+    "min_circ_cap_yi": "20",
+    "min_list_days": "60",
+    "exclude_star": "true",
+    "deadband_bps": "15",
+    "cost_buffer_bps": "60",
+    "inv_vol_lookback_days": "0",
+    "weight_mode": "EQUAL",
+    "alpha_b_weight_pct": "0",
+    "alpha_c_weight_pct": "0",
+    "vol_ortho_lambda_pct": "0",
+    "vol_ortho_window": "20",
+    "cap_balance_mode": "NONE",
+    "cap_balance_param": "0",
+    "risk_tier": "CUSTOM",
+    "fut_target_share_bps": "2000",
+    "fut_min_share_bps": "1500",
+    "fut_max_share_bps": "2500",
+    "fut_max_margin_pct": "70",
+    "satellite_max_pct": "100",
+    "sat_vol_budget_pct": "0",
+    "dd_guard_enabled": "false",
+    "dd_guard_trigger_pct": "-1",
+    "dd_guard_recover_pct": "-1",
+    "dd_guard_boost_pct": "10",
+    "pre_im_cap_mode": "1",
+    "hedge_ratio_pct": "50",
+    "hedge_ratio_ih_pct": "-1",
+    "hedge_ratio_if_pct": "-1",
+    "hedge_ratio_ic_pct": "-1",
+    "hedge_ratio_im_pct": "-1",
+    "if_share_pct": "100",
+    "hedge_mode": "CONSTITUENT_MATCHED",
+    "beta_window_days": "60",
+    "beta_prior_shrink_pct": "100",
+    "hedge_deadband_pct": "5",
+    "roll_policy": "FIXED_D_MINUS",
+    "roll_lead_days": "5",
+    "roll_split_days": "3",
+    "enable_ih": "0",
+    "enable_im": "1"
+  }
+}

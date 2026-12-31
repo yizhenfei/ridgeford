@@ -2,7 +2,8 @@
 
 本仓库承载岭渡基金（Ridgeford）A 股多因子绝对收益产品的因果筛选配置、Rust 策略源码、回测归因脚本、自动化挖掘手册、验收报告与研究路线图，通过远程 `qsuite` CLI 对接生产环境 `qsuited` 开展样本内研发。
 
-> **核心演进总览（V1 → V2 → V3）**：
+> **核心演进总览（V1 → V2 → V3 → V4）**：
+> - **V4 风格纯度筛选与暴露平衡演进（已定版，演进成功）**：**[docs/design/ridgeford-v4-style-balanced-factor-pool-design.md](docs/design/ridgeford-v4-style-balanced-factor-pool-design.md)** ｜ 冻结参数快照 **[configs/strategies/v4_cm3_50_frozen.json](configs/strategies/v4_cm3_50_frozen.json)**（锁定 V3 零拟合 `CM3 50%` 底座 `ridgeford_abs_v2_4fut build=59`，聚焦源头 `style_r2_total <= 20%` 纯度筛选与「大小盘双腿事前抵消 + `post_neutralize vol 0.65` 事后撇清」两段式风格平衡，定版模型 `F#76812` / 样本内锚点 `BT#2722`；严守铁律二，仓库不记录任何留出段表现）。
 > - **V3 单变量对冲精准度演进（已定版，演进成功）**：**[docs/design/ridgeford-v3-hedge-precision-design.md](docs/design/ridgeford-v3-hedge-precision-design.md)** ｜ 冻结参数快照 **[configs/strategies/v3_cm3_50_frozen.json](configs/strategies/v3_cm3_50_frozen.json)** ｜ 反代理对冲正式结论 **[docs/proxy-hedging-research-conclusion.md](docs/proxy-hedging-research-conclusion.md)**（严格锁定 V1 `F#66242` 底座与选股逻辑，复用 `ridgeford_abs_v2_4fut build=59`，定版零拟合 `CM3 50%`、`B_other = 0%`、`β ≡ 1.0`；严守铁律二，仓库不记录任何留出段表现）。
 > - **V2 探索总览与历史路线图（已归档）**：**[docs/roadmap/v2-research-progress-and-next-plan.md](docs/roadmap/v2-research-progress-and-next-plan.md)** — 完整汇总 V2 样本内（`2018–2024`）自动化挖掘规律、滞后缓冲带降换手、三指数真实成分匹配对冲（`IF+IC+IM`）与 `H35b` 分池对口打分路由探索（`ridgeford_abs_v2_dualpool` `id=26 build=60`）。
 
@@ -12,6 +13,7 @@
 
 | 课题 ID | 名称 | 标的池 / 基准 | 状态 / 治理口径 | 定位 |
 |---:|---|---|---|---|
+| **`29`** | `ridgeford_abs_v4` | `all-stock` / `H00300.CSI` | 演进定版（`rolling_continuation`） | V4 风格纯度筛选与暴露平衡升级（`F#76812`，`BT#2722`，演进成功） |
 | **`28`** | `ridgeford_abs_v3` | `all-stock` / `000300.SH` | 演进定版（`frozen_last_fold`） | V3 单变量对冲精准度升级（零拟合 `CM3 50%`，`BT#2696`，演进成功） |
 | **`26`** | `ridgeford_abs_v2_csi800` | `000906.SH` / `H00300.CSI` | `Seg1` 研发中 / **`Seg2 LOCKED`** | 原生中证 800 平行课题 |
 | **`27`** | `ridgeford_abs_v2_csi1000` | `000852.SH` / `H00852.CSI` | `Seg1` 研发中 / **`Seg2 LOCKED`** | 原生中证 1000 平行课题 |
@@ -39,11 +41,11 @@ ridgeford/
 │   ├── combines/                     # 严格因果滚动多因子合成配置 JSON
 │   ├── factor_sets/                  # 因果滚动正交因子集筛选 spec JSON
 │   ├── gp/                           # 受控遗传规划演化配置 JSON
-│   └── strategies/                   # 策略冻结参数快照（含 V3 CM3 50% v3_cm3_50_frozen.json）
+│   └── strategies/                   # 策略冻结参数快照（含 V3/V4 CM3 50% 冻结快照）
 ├── docs/
 │   ├── roadmap/
 │   │   └── v2-research-progress-and-next-plan.md # V2 样本内成果总览与四步路线图
-│   ├── design/                       # V3 对冲精准度设计文档、V2 组合架构、挖掘/生产手册与预冻结档案
+│   ├── design/                       # V4 风格平衡、V3 对冲精准度、V2 组合架构、挖掘/生产手册与预冻结档案
 │   ├── experiments/                  # 样本内（2018–2024）实验报告、验收报告与脱敏 JSON 快照
 │   ├── proxy-hedging-research-conclusion.md # 项目级反代理对冲研究结论与强制架构守则
 │   ├── research-discipline.md        # 核心研究纪律与脱敏门禁
@@ -55,7 +57,7 @@ ridgeford/
 ├── strategies/
 │   ├── ridgeford_abs_v2_dualpool/    # V2 5 槽位分池对口打分路由策略（IF+IC+IM，id=26, build_id=60）
 │   ├── ridgeford_abs_v2_pre/         # V2 主策略（IF+IC / CM3，远端已部署 id=24, build_id=58）
-│   ├── ridgeford_abs_v2_4fut/        # 四品种扩展策略 / V3 零拟合 CM3 50% 复用底座（id=25, build_id=59）
+│   ├── ridgeford_abs_v2_4fut/        # 四品种扩展策略 / V3·V4 零拟合 CM3 50% 复用底座（id=25, build_id=59）
 │   ├── ridgeford_roll_probe_pre/     # 展期执行探针策略
 │   ├── ridgeford_abs_hedged/         # 一代绝对收益对照策略
 │   └── csi300_air_staggered/         # 一代纯股对照策略
