@@ -35,6 +35,9 @@ pub struct HedgeTarget {
     pub diag_beta_ic: f64,
     pub diag_beta_im: f64,
     pub diag_net_exposure_est: f64,
+    pub diag_eff_hedge_ratio: Option<f64>,
+    pub diag_target_beta_saturated: bool,
+    pub diag_net_beta_total_est: Option<f64>,
 }
 
 pub trait HedgeEngine {
@@ -43,12 +46,39 @@ pub trait HedgeEngine {
         &mut self,
         ctx: &BarOpenContext<'_>,
         stock_notional_yuan: f64,
+        total_equity_yuan: f64,
         full_basket: &BTreeMap<Symbol, i32>,
         buckets: &BucketSnapshot,
         budget: &RiskBudgetConfig,
         dd_boost_pct: usize,
         im_tradable_today: bool,
     ) -> HedgeTarget;
+}
+
+/// 纯数学核心：按目标组合净 Beta 反推成分股统一对冲比例 h ∈ [0, 1]（严格零代理对冲）。
+pub fn solve_target_net_beta_hedge_ratio(
+    stock_notional_yuan: f64,
+    total_equity_yuan: f64,
+    gross_beta_stock: f64,
+    hedgeable_beta_stock: f64,
+    target_net_beta: f64,
+    dd_boost_pct: usize,
+) -> (f64, bool, f64) {
+    let equity_scale = if total_equity_yuan > 1e-6 {
+        (stock_notional_yuan / total_equity_yuan).clamp(0.0, 1.5)
+    } else {
+        1.0
+    };
+    let gross_beta_total = equity_scale * gross_beta_stock.max(0.0);
+    let hedgeable_beta_total = equity_scale * hedgeable_beta_stock.max(0.0);
+    if hedgeable_beta_total <= 1e-9 {
+        return (0.0, gross_beta_total > target_net_beta + 1e-9, gross_beta_total);
+    }
+    let h_raw = (gross_beta_total - target_net_beta) / hedgeable_beta_total;
+    let saturated = h_raw > 1.0 + 1e-9;
+    let h_eff = (h_raw.clamp(0.0, 1.0) + (dd_boost_pct as f64) / 100.0).clamp(0.0, 1.0);
+    let net_beta_total_est = (gross_beta_total - h_eff * hedgeable_beta_total).max(0.0);
+    (h_eff, saturated, net_beta_total_est)
 }
 
 /// 纯数学核心：求解 2 因子非负最小二乘 min_{b1>=0, b2>=0} Var(rp - b1*r1 - b2*r2)。
@@ -314,6 +344,7 @@ impl HedgeEngine for FixedHedgeEngine {
         &mut self,
         _ctx: &BarOpenContext<'_>,
         stock_notional_yuan: f64,
+        _total_equity_yuan: f64,
         _full_basket: &BTreeMap<Symbol, i32>,
         _buckets: &BucketSnapshot,
         budget: &RiskBudgetConfig,
@@ -332,6 +363,9 @@ impl HedgeEngine for FixedHedgeEngine {
             diag_beta_ic: 1.0 - if_frac,
             diag_beta_im: 0.0,
             diag_net_exposure_est: (1.0 - h).max(0.0),
+            diag_eff_hedge_ratio: None,
+            diag_target_beta_saturated: false,
+            diag_net_beta_total_est: None,
         }
     }
 }
@@ -360,6 +394,7 @@ impl HedgeEngine for ShrunkMinVarHedgeEngine {
         &mut self,
         ctx: &BarOpenContext<'_>,
         stock_notional_yuan: f64,
+        _total_equity_yuan: f64,
         full_basket: &BTreeMap<Symbol, i32>,
         buckets: &BucketSnapshot,
         budget: &RiskBudgetConfig,
@@ -412,6 +447,9 @@ impl HedgeEngine for ShrunkMinVarHedgeEngine {
             diag_beta_ic: b_ic,
             diag_beta_im: 0.0,
             diag_net_exposure_est: net_est,
+            diag_eff_hedge_ratio: None,
+            diag_target_beta_saturated: false,
+            diag_net_beta_total_est: None,
         }
     }
 }
@@ -430,6 +468,8 @@ pub struct ConstituentMatchedHedgeEngine {
     b300_hist: VecDeque<f64>,
     b500_hist: VecDeque<f64>,
     b1000_hist: VecDeque<f64>,
+    b1000_unhedged_hist: VecDeque<f64>,
+    b_other_hist: VecDeque<f64>,
 }
 
 impl ConstituentMatchedHedgeEngine {
@@ -448,6 +488,8 @@ impl ConstituentMatchedHedgeEngine {
             b300_hist: VecDeque::new(),
             b500_hist: VecDeque::new(),
             b1000_hist: VecDeque::new(),
+            b1000_unhedged_hist: VecDeque::new(),
+            b_other_hist: VecDeque::new(),
         }
     }
 
@@ -501,7 +543,73 @@ impl ConstituentMatchedHedgeEngine {
             diag_beta_ic: b_ic,
             diag_beta_im: diag_b_im,
             diag_net_exposure_est: net_est,
+            diag_eff_hedge_ratio: None,
+            diag_target_beta_saturated: false,
+            diag_net_beta_total_est: None,
         }
+    }
+
+    /// 目标组合净 Beta 锚定计算（严格成分匹配、严守零代理对冲、`h ∈ [0, 1]`）。
+    #[allow(clippy::too_many_arguments)]
+    pub fn compute_from_5bucket_betas_with_target_beta(
+        stock_notional_yuan: f64,
+        total_equity_yuan: f64,
+        shares: [f64; 5],
+        b_ih: f64,
+        b_if: f64,
+        b_ic: f64,
+        b_im: f64,
+        b_1000_unhedged: f64,
+        b_other: f64,
+        target_net_beta: f64,
+        dd_boost_pct: usize,
+        enable_ih: bool,
+        im_active_today: bool,
+    ) -> HedgeTarget {
+        let hedgeable_300 = if enable_ih {
+            shares[0] * b_ih + shares[1] * b_if
+        } else {
+            (shares[0] + shares[1]) * b_if
+        };
+        let hedgeable_500 = shares[2] * b_ic;
+        let (hedgeable_1000, unhedgeable_1000) = if im_active_today {
+            (shares[3] * b_im, 0.0)
+        } else {
+            (0.0, shares[3] * b_1000_unhedged)
+        };
+        let hedgeable_beta_stock = hedgeable_300 + hedgeable_500 + hedgeable_1000;
+        let unhedgeable_beta_stock = unhedgeable_1000 + shares[4] * b_other;
+        let gross_beta_stock = hedgeable_beta_stock + unhedgeable_beta_stock;
+
+        let (h_eff, saturated, net_beta_total_est) = solve_target_net_beta_hedge_ratio(
+            stock_notional_yuan,
+            total_equity_yuan,
+            gross_beta_stock,
+            hedgeable_beta_stock,
+            target_net_beta,
+            dd_boost_pct,
+        );
+
+        let mut target = Self::compute_from_5bucket_betas(
+            stock_notional_yuan,
+            shares,
+            b_ih,
+            b_if,
+            b_ic,
+            b_im,
+            h_eff,
+            h_eff,
+            h_eff,
+            h_eff,
+            enable_ih,
+            im_active_today,
+        );
+        target.diag_net_exposure_est =
+            ((1.0 - h_eff) * hedgeable_beta_stock + unhedgeable_beta_stock).max(0.0);
+        target.diag_eff_hedge_ratio = Some(h_eff);
+        target.diag_target_beta_saturated = saturated;
+        target.diag_net_beta_total_est = Some(net_beta_total_est);
+        target
     }
 }
 
@@ -510,13 +618,14 @@ impl HedgeEngine for ConstituentMatchedHedgeEngine {
         &mut self,
         ctx: &BarOpenContext<'_>,
         stock_notional_yuan: f64,
+        total_equity_yuan: f64,
         full_basket: &BTreeMap<Symbol, i32>,
         buckets: &BucketSnapshot,
         budget: &RiskBudgetConfig,
         dd_boost_pct: usize,
         im_tradable_today: bool,
     ) -> HedgeTarget {
-        let [w50_map, w300_ex50_map, w500_map, w1000_map, _] =
+        let [w50_map, w300_ex50_map, w500_map, w1000_map, w_other_map] =
             buckets.partition_5_weights(full_basket);
         let shares = buckets.bucket_weight_shares_5(full_basket);
         let alpha_b = (self.beta_prior_shrink_pct.min(100) as f64) / 100.0;
@@ -583,6 +692,52 @@ impl HedgeEngine for ConstituentMatchedHedgeEngine {
         } else {
             0.0
         };
+
+        if let Some(target_pct) = budget.target_net_beta_pct {
+            let b_other = if alpha_b >= 1.0 {
+                1.0
+            } else {
+                let raw_b_other = estimate_single_bucket_beta(
+                    ctx,
+                    &w_other_map,
+                    shares[4],
+                    IDX_CSI1000,
+                    self.beta_window_days,
+                    alpha_b,
+                );
+                push_sma(&mut self.b_other_hist, raw_b_other)
+            };
+            let b_1000_unhedged = if im_active_today {
+                0.0
+            } else if alpha_b >= 1.0 {
+                1.0
+            } else {
+                let raw_b1000_u = estimate_single_bucket_beta(
+                    ctx,
+                    &w1000_map,
+                    shares[3],
+                    IDX_CSI1000,
+                    self.beta_window_days,
+                    alpha_b,
+                );
+                push_sma(&mut self.b1000_unhedged_hist, raw_b1000_u)
+            };
+            return Self::compute_from_5bucket_betas_with_target_beta(
+                stock_notional_yuan,
+                total_equity_yuan,
+                shares,
+                b_ih,
+                b_if,
+                b_ic,
+                b_im,
+                b_1000_unhedged,
+                b_other,
+                (target_pct as f64) / 100.0,
+                dd_boost_pct,
+                self.enable_ih,
+                im_active_today,
+            );
+        }
 
         let h_ih = ((budget.hedge_ratio_ih_pct + dd_boost_pct).min(100) as f64) / 100.0;
         let h_if = ((budget.hedge_ratio_if_pct + dd_boost_pct).min(100) as f64) / 100.0;

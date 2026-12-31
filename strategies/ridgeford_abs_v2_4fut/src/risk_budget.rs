@@ -33,6 +33,7 @@ pub struct RiskBudgetConfig {
     pub hedge_ratio_if_pct: usize,
     pub hedge_ratio_ic_pct: usize,
     pub hedge_ratio_im_pct: usize,
+    pub target_net_beta_pct: Option<usize>,
     pub satellite_max_pct: usize,
     pub sat_vol_budget_pct: usize,
     pub fut_max_margin_pct: usize,
@@ -59,6 +60,7 @@ impl RiskBudgetConfig {
                 hedge_ratio_if_pct: if is_mech_b { 80 } else { 70 },
                 hedge_ratio_ic_pct: if is_mech_b { 80 } else { 70 },
                 hedge_ratio_im_pct: if is_mech_b { 80 } else { 70 },
+                target_net_beta_pct: None,
                 satellite_max_pct: 25,
                 sat_vol_budget_pct: 0,
                 fut_max_margin_pct: 60,
@@ -79,6 +81,7 @@ impl RiskBudgetConfig {
                 hedge_ratio_if_pct: if is_mech_b { 70 } else { 50 },
                 hedge_ratio_ic_pct: if is_mech_b { 70 } else { 50 },
                 hedge_ratio_im_pct: if is_mech_b { 70 } else { 50 },
+                target_net_beta_pct: None,
                 satellite_max_pct: 35,
                 sat_vol_budget_pct: 0,
                 fut_max_margin_pct: 70,
@@ -99,6 +102,7 @@ impl RiskBudgetConfig {
                 hedge_ratio_if_pct: if is_mech_b { 50 } else { 30 },
                 hedge_ratio_ic_pct: if is_mech_b { 50 } else { 30 },
                 hedge_ratio_im_pct: if is_mech_b { 50 } else { 30 },
+                target_net_beta_pct: None,
                 satellite_max_pct: 50,
                 sat_vol_budget_pct: 0,
                 fut_max_margin_pct: 70,
@@ -119,6 +123,7 @@ impl RiskBudgetConfig {
                 hedge_ratio_if_pct: 50,
                 hedge_ratio_ic_pct: 50,
                 hedge_ratio_im_pct: 50,
+                target_net_beta_pct: None,
                 satellite_max_pct: 100,
                 sat_vol_budget_pct: 0,
                 fut_max_margin_pct: 70,
@@ -144,6 +149,11 @@ impl RiskBudgetConfig {
                 "require dd_guard_recover_pct < dd_guard_trigger_pct when dd_guard_enabled"
                     .to_owned(),
             );
+        }
+        if let Some(tb) = self.target_net_beta_pct
+            && tb > 100
+        {
+            return Err("target_net_beta_pct must be <= 100".to_owned());
         }
         Ok(())
     }

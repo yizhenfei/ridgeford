@@ -201,6 +201,7 @@ pub mod risk_budget {
         pub hedge_ratio_if_pct: usize,
         pub hedge_ratio_ic_pct: usize,
         pub hedge_ratio_im_pct: usize,
+        pub target_net_beta_pct: Option<usize>,
         pub satellite_max_pct: usize,
         pub sat_vol_budget_pct: usize,
         pub fut_max_margin_pct: usize,
@@ -227,6 +228,7 @@ pub mod risk_budget {
                     hedge_ratio_if_pct: if is_mech_b { 80 } else { 70 },
                     hedge_ratio_ic_pct: if is_mech_b { 80 } else { 70 },
                     hedge_ratio_im_pct: if is_mech_b { 80 } else { 70 },
+                    target_net_beta_pct: None,
                     satellite_max_pct: 25,
                     sat_vol_budget_pct: 0,
                     fut_max_margin_pct: 60,
@@ -247,6 +249,7 @@ pub mod risk_budget {
                     hedge_ratio_if_pct: if is_mech_b { 70 } else { 50 },
                     hedge_ratio_ic_pct: if is_mech_b { 70 } else { 50 },
                     hedge_ratio_im_pct: if is_mech_b { 70 } else { 50 },
+                    target_net_beta_pct: None,
                     satellite_max_pct: 35,
                     sat_vol_budget_pct: 0,
                     fut_max_margin_pct: 70,
@@ -267,6 +270,7 @@ pub mod risk_budget {
                     hedge_ratio_if_pct: if is_mech_b { 50 } else { 30 },
                     hedge_ratio_ic_pct: if is_mech_b { 50 } else { 30 },
                     hedge_ratio_im_pct: if is_mech_b { 50 } else { 30 },
+                    target_net_beta_pct: None,
                     satellite_max_pct: 50,
                     sat_vol_budget_pct: 0,
                     fut_max_margin_pct: 70,
@@ -287,6 +291,7 @@ pub mod risk_budget {
                     hedge_ratio_if_pct: 50,
                     hedge_ratio_ic_pct: 50,
                     hedge_ratio_im_pct: 50,
+                    target_net_beta_pct: None,
                     satellite_max_pct: 100,
                     sat_vol_budget_pct: 0,
                     fut_max_margin_pct: 70,
@@ -312,6 +317,11 @@ pub mod risk_budget {
                     "require dd_guard_recover_pct < dd_guard_trigger_pct when dd_guard_enabled"
                         .to_owned(),
                 );
+            }
+            if let Some(tb) = self.target_net_beta_pct
+                && tb > 100
+            {
+                return Err("target_net_beta_pct must be <= 100".to_owned());
             }
             Ok(())
         }
@@ -2157,6 +2167,10 @@ pub mod telemetry {
         pub beta_obs_days: [usize; 4],
         pub sum_net_exp_est: f64,
         pub total_beta_obs_days: usize,
+        pub target_beta_days: usize,
+        pub target_beta_sat_days: usize,
+        pub sum_eff_hedge_ratio: f64,
+        pub sum_net_beta_total_est: f64,
         pub peak_margin_util: f64,
         pub sum_margin_util: f64,
         // IF 跳变诊断（保留兼容）
@@ -2206,6 +2220,10 @@ pub mod telemetry {
                 beta_obs_days: [0; 4],
                 sum_net_exp_est: 0.0,
                 total_beta_obs_days: 0,
+                target_beta_days: 0,
+                target_beta_sat_days: 0,
+                sum_eff_hedge_ratio: 0.0,
+                sum_net_beta_total_est: 0.0,
                 peak_margin_util: 0.0,
                 sum_margin_util: 0.0,
                 prev_if_active: false,
@@ -2303,6 +2321,24 @@ pub mod telemetry {
                 self.sum_margin_util += mu;
                 if mu > self.peak_margin_util {
                     self.peak_margin_util = mu;
+                }
+            }
+        }
+
+        pub fn record_target_beta_day(
+            &mut self,
+            eff_h: Option<f64>,
+            saturated: bool,
+            net_beta_total_est: Option<f64>,
+        ) {
+            if let Some(h) = eff_h {
+                self.target_beta_days += 1;
+                self.sum_eff_hedge_ratio += h;
+                if saturated {
+                    self.target_beta_sat_days += 1;
+                }
+                if let Some(nb) = net_beta_total_est {
+                    self.sum_net_beta_total_est += nb;
                 }
             }
         }
@@ -2586,6 +2622,17 @@ pub mod telemetry {
                     mean_b[2],
                     mean_b[3]
                 ));
+                if self.target_beta_days > 0 {
+                    let td = self.target_beta_days as f64;
+                    ctx.info(&format!(
+                        "v2_target_net_beta: days={}, mean_eff_h={:.2}%, sat_days={} ({:.1}%), mean_net_beta_total_est={:.3}",
+                        self.target_beta_days,
+                        (self.sum_eff_hedge_ratio / td) * 100.0,
+                        self.target_beta_sat_days,
+                        (self.target_beta_sat_days as f64 / td) * 100.0,
+                        self.sum_net_beta_total_est / td
+                    ));
+                }
             }
 
             let mean_td = |i: usize| -> f64 {
@@ -2745,6 +2792,9 @@ pub mod hedge_engine {
         pub diag_beta_ic: f64,
         pub diag_beta_im: f64,
         pub diag_net_exposure_est: f64,
+        pub diag_eff_hedge_ratio: Option<f64>,
+        pub diag_target_beta_saturated: bool,
+        pub diag_net_beta_total_est: Option<f64>,
     }
 
     pub trait HedgeEngine {
@@ -2753,12 +2803,39 @@ pub mod hedge_engine {
             &mut self,
             ctx: &BarOpenContext<'_>,
             stock_notional_yuan: f64,
+            total_equity_yuan: f64,
             full_basket: &BTreeMap<Symbol, i32>,
             buckets: &BucketSnapshot,
             budget: &RiskBudgetConfig,
             dd_boost_pct: usize,
             im_tradable_today: bool,
         ) -> HedgeTarget;
+    }
+
+    /// 纯数学核心：按目标组合净 Beta 反推成分股统一对冲比例 h ∈ [0, 1]（严格零代理对冲）。
+    pub fn solve_target_net_beta_hedge_ratio(
+        stock_notional_yuan: f64,
+        total_equity_yuan: f64,
+        gross_beta_stock: f64,
+        hedgeable_beta_stock: f64,
+        target_net_beta: f64,
+        dd_boost_pct: usize,
+    ) -> (f64, bool, f64) {
+        let equity_scale = if total_equity_yuan > 1e-6 {
+            (stock_notional_yuan / total_equity_yuan).clamp(0.0, 1.5)
+        } else {
+            1.0
+        };
+        let gross_beta_total = equity_scale * gross_beta_stock.max(0.0);
+        let hedgeable_beta_total = equity_scale * hedgeable_beta_stock.max(0.0);
+        if hedgeable_beta_total <= 1e-9 {
+            return (0.0, gross_beta_total > target_net_beta + 1e-9, gross_beta_total);
+        }
+        let h_raw = (gross_beta_total - target_net_beta) / hedgeable_beta_total;
+        let saturated = h_raw > 1.0 + 1e-9;
+        let h_eff = (h_raw.clamp(0.0, 1.0) + (dd_boost_pct as f64) / 100.0).clamp(0.0, 1.0);
+        let net_beta_total_est = (gross_beta_total - h_eff * hedgeable_beta_total).max(0.0);
+        (h_eff, saturated, net_beta_total_est)
     }
 
     /// 纯数学核心：求解 2 因子非负最小二乘 min_{b1>=0, b2>=0} Var(rp - b1*r1 - b2*r2)。
@@ -3024,6 +3101,7 @@ pub mod hedge_engine {
             &mut self,
             _ctx: &BarOpenContext<'_>,
             stock_notional_yuan: f64,
+            _total_equity_yuan: f64,
             _full_basket: &BTreeMap<Symbol, i32>,
             _buckets: &BucketSnapshot,
             budget: &RiskBudgetConfig,
@@ -3042,6 +3120,9 @@ pub mod hedge_engine {
                 diag_beta_ic: 1.0 - if_frac,
                 diag_beta_im: 0.0,
                 diag_net_exposure_est: (1.0 - h).max(0.0),
+                diag_eff_hedge_ratio: None,
+                diag_target_beta_saturated: false,
+                diag_net_beta_total_est: None,
             }
         }
     }
@@ -3070,6 +3151,7 @@ pub mod hedge_engine {
             &mut self,
             ctx: &BarOpenContext<'_>,
             stock_notional_yuan: f64,
+            _total_equity_yuan: f64,
             full_basket: &BTreeMap<Symbol, i32>,
             buckets: &BucketSnapshot,
             budget: &RiskBudgetConfig,
@@ -3122,6 +3204,9 @@ pub mod hedge_engine {
                 diag_beta_ic: b_ic,
                 diag_beta_im: 0.0,
                 diag_net_exposure_est: net_est,
+                diag_eff_hedge_ratio: None,
+                diag_target_beta_saturated: false,
+                diag_net_beta_total_est: None,
             }
         }
     }
@@ -3140,6 +3225,8 @@ pub mod hedge_engine {
         b300_hist: VecDeque<f64>,
         b500_hist: VecDeque<f64>,
         b1000_hist: VecDeque<f64>,
+        b1000_unhedged_hist: VecDeque<f64>,
+        b_other_hist: VecDeque<f64>,
     }
 
     impl ConstituentMatchedHedgeEngine {
@@ -3158,6 +3245,8 @@ pub mod hedge_engine {
                 b300_hist: VecDeque::new(),
                 b500_hist: VecDeque::new(),
                 b1000_hist: VecDeque::new(),
+                b1000_unhedged_hist: VecDeque::new(),
+                b_other_hist: VecDeque::new(),
             }
         }
 
@@ -3211,7 +3300,73 @@ pub mod hedge_engine {
                 diag_beta_ic: b_ic,
                 diag_beta_im: diag_b_im,
                 diag_net_exposure_est: net_est,
+                diag_eff_hedge_ratio: None,
+                diag_target_beta_saturated: false,
+                diag_net_beta_total_est: None,
             }
+        }
+
+        /// 目标组合净 Beta 锚定计算（严格成分匹配、严守零代理对冲、`h ∈ [0, 1]`）。
+        #[allow(clippy::too_many_arguments)]
+        pub fn compute_from_5bucket_betas_with_target_beta(
+            stock_notional_yuan: f64,
+            total_equity_yuan: f64,
+            shares: [f64; 5],
+            b_ih: f64,
+            b_if: f64,
+            b_ic: f64,
+            b_im: f64,
+            b_1000_unhedged: f64,
+            b_other: f64,
+            target_net_beta: f64,
+            dd_boost_pct: usize,
+            enable_ih: bool,
+            im_active_today: bool,
+        ) -> HedgeTarget {
+            let hedgeable_300 = if enable_ih {
+                shares[0] * b_ih + shares[1] * b_if
+            } else {
+                (shares[0] + shares[1]) * b_if
+            };
+            let hedgeable_500 = shares[2] * b_ic;
+            let (hedgeable_1000, unhedgeable_1000) = if im_active_today {
+                (shares[3] * b_im, 0.0)
+            } else {
+                (0.0, shares[3] * b_1000_unhedged)
+            };
+            let hedgeable_beta_stock = hedgeable_300 + hedgeable_500 + hedgeable_1000;
+            let unhedgeable_beta_stock = unhedgeable_1000 + shares[4] * b_other;
+            let gross_beta_stock = hedgeable_beta_stock + unhedgeable_beta_stock;
+
+            let (h_eff, saturated, net_beta_total_est) = solve_target_net_beta_hedge_ratio(
+                stock_notional_yuan,
+                total_equity_yuan,
+                gross_beta_stock,
+                hedgeable_beta_stock,
+                target_net_beta,
+                dd_boost_pct,
+            );
+
+            let mut target = Self::compute_from_5bucket_betas(
+                stock_notional_yuan,
+                shares,
+                b_ih,
+                b_if,
+                b_ic,
+                b_im,
+                h_eff,
+                h_eff,
+                h_eff,
+                h_eff,
+                enable_ih,
+                im_active_today,
+            );
+            target.diag_net_exposure_est =
+                ((1.0 - h_eff) * hedgeable_beta_stock + unhedgeable_beta_stock).max(0.0);
+            target.diag_eff_hedge_ratio = Some(h_eff);
+            target.diag_target_beta_saturated = saturated;
+            target.diag_net_beta_total_est = Some(net_beta_total_est);
+            target
         }
     }
 
@@ -3220,13 +3375,14 @@ pub mod hedge_engine {
             &mut self,
             ctx: &BarOpenContext<'_>,
             stock_notional_yuan: f64,
+            total_equity_yuan: f64,
             full_basket: &BTreeMap<Symbol, i32>,
             buckets: &BucketSnapshot,
             budget: &RiskBudgetConfig,
             dd_boost_pct: usize,
             im_tradable_today: bool,
         ) -> HedgeTarget {
-            let [w50_map, w300_ex50_map, w500_map, w1000_map, _] =
+            let [w50_map, w300_ex50_map, w500_map, w1000_map, w_other_map] =
                 buckets.partition_5_weights(full_basket);
             let shares = buckets.bucket_weight_shares_5(full_basket);
             let alpha_b = (self.beta_prior_shrink_pct.min(100) as f64) / 100.0;
@@ -3293,6 +3449,52 @@ pub mod hedge_engine {
             } else {
                 0.0
             };
+
+            if let Some(target_pct) = budget.target_net_beta_pct {
+                let b_other = if alpha_b >= 1.0 {
+                    1.0
+                } else {
+                    let raw_b_other = estimate_single_bucket_beta(
+                        ctx,
+                        &w_other_map,
+                        shares[4],
+                        IDX_CSI1000,
+                        self.beta_window_days,
+                        alpha_b,
+                    );
+                    push_sma(&mut self.b_other_hist, raw_b_other)
+                };
+                let b_1000_unhedged = if im_active_today {
+                    0.0
+                } else if alpha_b >= 1.0 {
+                    1.0
+                } else {
+                    let raw_b1000_u = estimate_single_bucket_beta(
+                        ctx,
+                        &w1000_map,
+                        shares[3],
+                        IDX_CSI1000,
+                        self.beta_window_days,
+                        alpha_b,
+                    );
+                    push_sma(&mut self.b1000_unhedged_hist, raw_b1000_u)
+                };
+                return Self::compute_from_5bucket_betas_with_target_beta(
+                    stock_notional_yuan,
+                    total_equity_yuan,
+                    shares,
+                    b_ih,
+                    b_if,
+                    b_ic,
+                    b_im,
+                    b_1000_unhedged,
+                    b_other,
+                    (target_pct as f64) / 100.0,
+                    dd_boost_pct,
+                    self.enable_ih,
+                    im_active_today,
+                );
+            }
 
             let h_ih = ((budget.hedge_ratio_ih_pct + dd_boost_pct).min(100) as f64) / 100.0;
             let h_if = ((budget.hedge_ratio_if_pct + dd_boost_pct).min(100) as f64) / 100.0;
@@ -4183,6 +4385,8 @@ pub struct Params {
     pub hedge_ratio_ic_pct: i32,
     #[param(default = -1, range = -1..=100, desc = "IM 腿/1000桶对冲比例覆盖 %（-1=同 hedge_ratio_pct）")]
     pub hedge_ratio_im_pct: i32,
+    #[param(default = -1, range = -1..=100, desc = "目标组合净 Beta 锚定 %（-1=关闭沿用 hedge_ratio_pct；仅 CONSTITUENT_MATCHED 有效，严守零代理对冲）")]
+    pub target_net_beta_pct: i32,
     #[param(default = 0, range = 0..=1, desc = "是否启用 IH 独立对冲上证 50 桶 B_50（0=关闭并入 IF，1=开启）")]
     pub enable_ih: usize,
     #[param(default = 0, range = 0..=1, desc = "是否启用 IM 独立对冲中证 1000 桶 B_1000（0=关闭，1=动态探测上市后开启）")]
@@ -4222,6 +4426,7 @@ impl HedgeEngine for HedgeEngineBox {
         &mut self,
         ctx: &BarOpenContext<'_>,
         stock_notional_yuan: f64,
+        total_equity_yuan: f64,
         full_basket: &BTreeMap<Symbol, i32>,
         buckets: &BucketSnapshot,
         budget: &RiskBudgetConfig,
@@ -4232,6 +4437,7 @@ impl HedgeEngine for HedgeEngineBox {
             Self::Fixed(e) => e.compute_target(
                 ctx,
                 stock_notional_yuan,
+                total_equity_yuan,
                 full_basket,
                 buckets,
                 budget,
@@ -4241,6 +4447,7 @@ impl HedgeEngine for HedgeEngineBox {
             Self::ShrunkMinVar(e) => e.compute_target(
                 ctx,
                 stock_notional_yuan,
+                total_equity_yuan,
                 full_basket,
                 buckets,
                 budget,
@@ -4250,6 +4457,7 @@ impl HedgeEngine for HedgeEngineBox {
             Self::ConstituentMatched(e) => e.compute_target(
                 ctx,
                 stock_notional_yuan,
+                total_equity_yuan,
                 full_basket,
                 buckets,
                 budget,
@@ -4313,7 +4521,7 @@ impl Strategy for RidgefordAbsV24Fut {
     fn metadata(&self) -> StrategyMeta {
         StrategyMeta {
             name: "ridgeford_abs_v2_4fut".into(),
-            version: "2.3.0-4fut".into(),
+            version: "2.4.0-4fut".into(),
             description: "Ridgeford v2 四品种股指期货精确成分对冲研究策略（ABI v6：IH+IF+IC+IM 动态乘数 + PIT五桶 + 5桶日终权重与4品种无偏基差遥测）".into(),
         }
     }
@@ -4368,6 +4576,33 @@ impl Strategy for RidgefordAbsV24Fut {
         }
         if params.hedge_ratio_im_pct >= 0 {
             budget.hedge_ratio_im_pct = params.hedge_ratio_im_pct as usize;
+        }
+        if params.target_net_beta_pct >= 0 {
+            if !is_mech_b {
+                return Err(
+                    "target_net_beta_pct is only supported with hedge_mode=CONSTITUENT_MATCHED"
+                        .to_owned(),
+                );
+            }
+            if params.hedge_ratio_ih_pct >= 0
+                || params.hedge_ratio_if_pct >= 0
+                || params.hedge_ratio_ic_pct >= 0
+                || params.hedge_ratio_im_pct >= 0
+            {
+                return Err(
+                    "target_net_beta_pct cannot be combined with per-leg hedge_ratio_{ih,if,ic,im}_pct overrides"
+                        .to_owned(),
+                );
+            }
+            if params.hedge_ratio_pct >= 0 {
+                ctx.info(&format!(
+                    "target_net_beta_pct ({}%) supersedes static hedge_ratio_pct ({}%)",
+                    params.target_net_beta_pct, params.hedge_ratio_pct
+                ));
+            }
+            budget.target_net_beta_pct = Some(params.target_net_beta_pct as usize);
+        } else {
+            budget.target_net_beta_pct = None;
         }
         if params.hedge_deadband_pct >= 0 {
             budget.hedge_deadband_pct = params.hedge_deadband_pct as usize;
@@ -4524,7 +4759,7 @@ impl Strategy for RidgefordAbsV24Fut {
             params.alpha_c_weight_pct,
         );
         ctx.info(&format!(
-            "ridgeford_abs_v2_4fut v2.3.0-4fut init: tier={}, slots=({:.0}/{:.0}/{:.0}%), weight_mode={}, top_k={}/{}, sec_cap={}%, hedge={} (en_ih={}, en_im={}, pre_im_cap={}, h_ih={}%, h_if={}%, h_ic={}%, h_im={}%, W={}d, shrink={}%), cap_mode={}({}), U_sat={}%, sat_vol={}%, roll={}({},{}), fut_share={}/{}/{}bps, dd_guard={}",
+            "ridgeford_abs_v2_4fut v2.4.0-4fut init: tier={}, slots=({:.0}/{:.0}/{:.0}%), weight_mode={}, top_k={}/{}, sec_cap={}%, hedge={} (en_ih={}, en_im={}, pre_im_cap={}, h_ih={}%, h_if={}%, h_ic={}%, h_im={}%, target_net_beta={:?}, W={}d, shrink={}%), cap_mode={}({}), U_sat={}%, sat_vol={}%, roll={}({},{}), fut_share={}/{}/{}bps, dd_guard={}",
             params.risk_tier,
             eff_wa * 100.0,
             eff_wb * 100.0,
@@ -4541,6 +4776,7 @@ impl Strategy for RidgefordAbsV24Fut {
             self.budget.hedge_ratio_if_pct,
             self.budget.hedge_ratio_ic_pct,
             self.budget.hedge_ratio_im_pct,
+            self.budget.target_net_beta_pct,
             params.beta_window_days,
             params.beta_prior_shrink_pct,
             params.cap_balance_mode,
@@ -4590,7 +4826,8 @@ impl Strategy for RidgefordAbsV24Fut {
 
         // 3. 双子账户现金触发带动态平衡
         let mut fut_needs_cash = false;
-        let has_any_hedge = self.budget.hedge_ratio_ih_pct > 0
+        let has_any_hedge = self.budget.target_net_beta_pct.is_some()
+            || self.budget.hedge_ratio_ih_pct > 0
             || self.budget.hedge_ratio_if_pct > 0
             || self.budget.hedge_ratio_ic_pct > 0
             || self.budget.hedge_ratio_im_pct > 0;
@@ -4683,11 +4920,17 @@ impl Strategy for RidgefordAbsV24Fut {
         let hedge_target = self.hedge_engine.compute_target(
             ctx,
             stock_notional,
+            total_eq.to_f64().max(0.0),
             &full_basket,
             &buckets,
             &self.budget,
             dd_boost,
             im_tradable_today,
+        );
+        self.telemetry.record_target_beta_day(
+            hedge_target.diag_eff_hedge_ratio,
+            hedge_target.diag_target_beta_saturated,
+            hedge_target.diag_net_beta_total_est,
         );
 
         let ih_plan = self.roll_scheduler.plan_leg(
@@ -5766,5 +6009,260 @@ mod tests {
         let b_overflow = run_case(&["alpha", "alpha_b", "alpha_c"], 70, 50);
         assert!(!b_overflow.is_empty());
         assert!(b_overflow.values().copied().sum::<i32>() <= 9700);
+    }
+
+    #[test]
+    fn test_target_net_beta_math_and_zero_proxy_invariants() {
+        let eq = 100_000_000.0;
+        let stock_n = 75_000_000.0; // equity_scale = 0.75
+        let shares = [0.10, 0.20, 0.30, 0.20, 0.20]; // hedgeable = 0.80 (with IH+IM), other = 0.20
+
+        // 1. 可达目标：所有 beta=1.0 -> gross_total=0.75, hedgeable_total=0.60, target=0.40 -> h=(0.75-0.40)/0.60
+        let t_hit = ConstituentMatchedHedgeEngine::compute_from_5bucket_betas_with_target_beta(
+            stock_n, eq, shares, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.40, 0, true, true,
+        );
+        let exp_h = (0.75 - 0.40) / 0.60;
+        assert!((t_hit.diag_eff_hedge_ratio.unwrap() - exp_h).abs() < 1e-12);
+        assert!(!t_hit.diag_target_beta_saturated);
+        assert!((t_hit.diag_net_beta_total_est.unwrap() - 0.40).abs() < 1e-12);
+        assert!((t_hit.ih_notional_yuan - stock_n * exp_h * 0.10).abs() < 1e-6);
+        assert!((t_hit.im_notional_yuan - stock_n * exp_h * 0.20).abs() < 1e-6);
+
+        // 2. 饱和封顶：目标过低（0.10 < unhedgeable 0.15）-> h 封顶 1.0，零代理超额空单
+        let t_sat = ConstituentMatchedHedgeEngine::compute_from_5bucket_betas_with_target_beta(
+            stock_n, eq, shares, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.10, 0, true, true,
+        );
+        assert!((t_sat.diag_eff_hedge_ratio.unwrap() - 1.0).abs() < 1e-12);
+        assert!(t_sat.diag_target_beta_saturated);
+        assert!((t_sat.diag_net_beta_total_est.unwrap() - 0.15).abs() < 1e-12);
+        assert!((t_sat.if_notional_yuan - stock_n * 0.20).abs() < 1e-6);
+
+        // 3. 纯 B_other 桶 -> h=0.0，四品种空单全 0（严格零代理对冲）
+        let t_other = ConstituentMatchedHedgeEngine::compute_from_5bucket_betas_with_target_beta(
+            stock_n,
+            eq,
+            [0.0, 0.0, 0.0, 0.0, 1.0],
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.1,
+            0.40,
+            0,
+            true,
+            true,
+        );
+        assert_eq!(t_other.diag_eff_hedge_ratio, Some(0.0));
+        assert!(t_other.diag_target_beta_saturated);
+        assert_eq!(t_other.ih_notional_yuan, 0.0);
+        assert_eq!(t_other.if_notional_yuan, 0.0);
+        assert_eq!(t_other.ic_notional_yuan, 0.0);
+        assert_eq!(t_other.im_notional_yuan, 0.0);
+
+        // 4. 目标高于 gross_beta -> h=0.0，不反向做多股指期货
+        let t_hi = ConstituentMatchedHedgeEngine::compute_from_5bucket_betas_with_target_beta(
+            stock_n, eq, shares, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.90, 0, true, true,
+        );
+        assert_eq!(t_hi.diag_eff_hedge_ratio, Some(0.0));
+        assert!(!t_hi.diag_target_beta_saturated);
+        assert!((t_hi.diag_net_beta_total_est.unwrap() - 0.75).abs() < 1e-12);
+
+        // 5. dd_boost 叠加并夹紧在 1.0
+        let t_boost = ConstituentMatchedHedgeEngine::compute_from_5bucket_betas_with_target_beta(
+            stock_n, eq, shares, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.40, 10, true, true,
+        );
+        assert!((t_boost.diag_eff_hedge_ratio.unwrap() - (exp_h + 0.10)).abs() < 1e-12);
+        let t_boost_cap =
+            ConstituentMatchedHedgeEngine::compute_from_5bucket_betas_with_target_beta(
+                stock_n, eq, shares, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.20, 20, true, true,
+            );
+        assert!((t_boost_cap.diag_eff_hedge_ratio.unwrap() - 1.0).abs() < 1e-12);
+
+        // 6. IM 上市前（im_active_today=false）：IM 严格为 0，仅按可对冲桶 (300+500) 反推
+        let t_pre_im = ConstituentMatchedHedgeEngine::compute_from_5bucket_betas_with_target_beta(
+            stock_n, eq, shares, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 0.40, 0, false, false,
+        );
+        // hedgeable_stock = 0.30 + 0.30 = 0.60 -> hedgeable_total = 0.45, gross_total = 0.75
+        let exp_h_pre = (0.75 - 0.40) / 0.45;
+        assert_eq!(t_pre_im.im_notional_yuan, 0.0);
+        assert!((t_pre_im.diag_eff_hedge_ratio.unwrap() - exp_h_pre).abs() < 1e-12);
+        assert!((t_pre_im.if_notional_yuan - stock_n * exp_h_pre * 0.30).abs() < 1e-6);
+        assert!((t_pre_im.ic_notional_yuan - stock_n * exp_h_pre * 0.30).abs() < 1e-6);
+    }
+
+    #[test]
+    fn test_target_net_beta_init_validation() {
+        let try_init = |pairs: &[(&str, &str)]| -> StrategyResult<Option<usize>> {
+            let mut ctx = MockContext::new(vec![DateInt::from_ymd(2024, 1, 2).unwrap()])
+                .with_futures_subportfolio(Money::cny_yuan(20_000_000));
+            ctx.set_day_phase(0, TradingPhase::Init);
+            let mut pmap = BTreeMap::new();
+            for &(k, v) in pairs {
+                pmap.insert(k.to_owned(), v.to_owned());
+            }
+            let parsed = Params::from_map(&pmap).expect("params");
+            let mut strat = RidgefordAbsV24Fut::default();
+            let mut ic = InitContext::new(&mut ctx);
+            strat.init(&mut ic, parsed)?;
+            Ok(strat.budget.target_net_beta_pct)
+        };
+
+        assert_eq!(
+            try_init(&[("hedge_mode", "CONSTITUENT_MATCHED")]).unwrap(),
+            None
+        );
+        assert_eq!(
+            try_init(&[
+                ("hedge_mode", "CONSTITUENT_MATCHED"),
+                ("hedge_ratio_pct", "50"),
+                ("target_net_beta_pct", "40"),
+            ])
+            .unwrap(),
+            Some(40)
+        );
+        assert!(
+            try_init(&[("hedge_mode", "FIXED"), ("target_net_beta_pct", "40")]).is_err()
+        );
+        assert!(
+            try_init(&[
+                ("hedge_mode", "SHRUNK_MINVAR"),
+                ("target_net_beta_pct", "40"),
+            ])
+            .is_err()
+        );
+        assert!(
+            try_init(&[
+                ("hedge_mode", "CONSTITUENT_MATCHED"),
+                ("hedge_ratio_if_pct", "50"),
+                ("target_net_beta_pct", "40"),
+            ])
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn test_target_net_beta_mock_context_e2e() {
+        let mk_ctx = || {
+            let mut ctx = MockContext::synthetic("cn_a", &["alpha"]);
+            ctx.set_cash(Money::cny_yuan(80_000_000));
+            let mut ctx = ctx.with_futures_subportfolio(Money::cny_yuan(20_000_000));
+            let d0 = ctx.current_date();
+            let d_delist = DateInt(d0.0 + 30);
+            for (code, prod, idx, mult, px) in [
+                ("IF2303.CCFX", FutureProduct::If, IDX_CSI300, 300, 4000),
+                ("IC2303.CCFX", FutureProduct::Ic, IDX_CSI500, 200, 6000),
+            ] {
+                let s = sym(code);
+                let info = FutureInfoView {
+                    symbol: s,
+                    product: prod,
+                    underlying_index: sym(idx),
+                    multiplier: mult,
+                    tick_size: Price::cny_raw(200),
+                    list_date: DateInt(d0.0 - 30),
+                    delist_date: d_delist,
+                    last_delivery_date: d_delist,
+                };
+                let bars: Vec<FutureBarView> = (0..3)
+                    .map(|i| FutureBarView {
+                        symbol: s,
+                        trade_date: DateInt(d0.0 + i),
+                        pre_close: Price::cny_yuan(px),
+                        pre_settle: Price::cny_yuan(px),
+                        open: Price::cny_yuan(px),
+                        high: Price::cny_yuan(px + 10),
+                        low: Price::cny_yuan(px - 10),
+                        close: Price::cny_yuan(px),
+                        settle: Price::cny_yuan(px),
+                        volume: Qty::shares(5000),
+                        amount: Money::cny_yuan(px * 5000 * i64::from(mult)),
+                        open_interest: Qty::shares(10000),
+                        limit_up: Price::cny_yuan(px + 400),
+                        limit_down: Price::cny_yuan(px - 400),
+                    })
+                    .collect();
+                ctx.add_future(info, bars);
+            }
+            ctx
+        };
+
+        let run_case = |hedge_ratio_pct: &str, target_net_beta_pct: &str| {
+            let mut ctx = mk_ctx();
+            let mut strat = RidgefordAbsV24Fut::default();
+            let mut pmap = BTreeMap::new();
+            pmap.insert("top_k".to_owned(), "10".to_owned());
+            pmap.insert("hold_buffer_k".to_owned(), "20".to_owned());
+            pmap.insert("min_avg_amount_wan".to_owned(), "0".to_owned());
+            pmap.insert("min_circ_cap_yi".to_owned(), "0".to_owned());
+            pmap.insert("min_list_days".to_owned(), "0".to_owned());
+            pmap.insert("risk_tier".to_owned(), "CUSTOM".to_owned());
+            pmap.insert("hedge_mode".to_owned(), "CONSTITUENT_MATCHED".to_owned());
+            pmap.insert("hedge_ratio_pct".to_owned(), hedge_ratio_pct.to_owned());
+            pmap.insert(
+                "target_net_beta_pct".to_owned(),
+                target_net_beta_pct.to_owned(),
+            );
+            pmap.insert("beta_prior_shrink_pct".to_owned(), "100".to_owned());
+            pmap.insert("roll_policy".to_owned(), "FIXED_D_MINUS".to_owned());
+            pmap.insert("roll_lead_days".to_owned(), "5".to_owned());
+            let parsed = Params::from_map(&pmap).expect("params");
+
+            ctx.set_day_phase(0, TradingPhase::Init);
+            {
+                let mut ic = InitContext::new(&mut ctx);
+                strat.init(&mut ic, parsed).expect("init");
+            }
+            for day in 0..3 {
+                ctx.set_day_phase(day, TradingPhase::OnBarOpen);
+                {
+                    let mut oc = BarOpenContext::new(&mut ctx);
+                    strat.on_bar_open(&mut oc).expect("open");
+                }
+                ctx.set_day_phase(day, TradingPhase::AfterTrading);
+                {
+                    let mut ac = AfterTradingContext::new(&mut ctx);
+                    strat.on_after_trading(&mut ac).expect("after");
+                }
+            }
+            ctx.set_day_phase(2, TradingPhase::Finish);
+            {
+                let mut fc = FinishContext::new(&mut ctx);
+                strat.on_finish(&mut fc).expect("finish");
+            }
+            (strat.telemetry, ctx.logs().to_vec())
+        };
+
+        // 1. 关闭锚定（target_net_beta_pct = -1）：完全走原路径，零 target_beta 记账与日志
+        let (tel_off, logs_off) = run_case("50", "-1");
+        assert_eq!(tel_off.target_beta_days, 0);
+        assert!(tel_off.hedge_days >= 1);
+        assert!(
+            logs_off
+                .iter()
+                .all(|(_, msg)| !msg.contains("v2_target_net_beta:"))
+        );
+
+        // 2. 开启锚定且静态 hedge_ratio_pct = 0：仍正常激活；MockContext 合成池 w_300=100%, equity_scale=0.776 -> h=(0.776-0.40)/0.776
+        let (tel_on, logs_on) = run_case("0", "40");
+        let exp_h = (0.776_f64 - 0.40_f64) / 0.776_f64;
+        assert_eq!(tel_on.target_beta_days, 2);
+        assert_eq!(tel_on.target_beta_sat_days, 0);
+        assert!(((tel_on.sum_eff_hedge_ratio / 2.0) - exp_h).abs() < 1e-9);
+        assert!(((tel_on.sum_net_beta_total_est / 2.0) - 0.40).abs() < 1e-9);
+        assert!(tel_on.sum_notional_yuan[1] > 0.0); // IF shorts opened
+        assert_eq!(tel_on.sum_notional_yuan[0], 0.0); // IH disabled
+        assert_eq!(tel_on.sum_notional_yuan[2], 0.0); // zero CSI500 weight -> zero IC proxy
+        assert_eq!(tel_on.sum_notional_yuan[3], 0.0); // IM disabled
+        assert!(
+            logs_on
+                .iter()
+                .any(|(_, msg)| msg.contains("supersedes static hedge_ratio_pct (0%)"))
+        );
+        assert!(
+            logs_on
+                .iter()
+                .any(|(_, msg)| msg.contains("v2_target_net_beta:"))
+        );
     }
 }
