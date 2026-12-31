@@ -1,5 +1,5 @@
 name = "ridgeford_abs_v2_4fut"
-version = "2.3.0-4fut"
+version = "2.4.0-4fut"
 description = "Ridgeford v2 四品种股指期货精确成分对冲研究策略（ABI v6：IH+IF+IC+IM 动态乘数 + PIT五桶 + 5桶日终权重与4品种无偏基差遥测）"
 market = "cn_a"
 source = "strategy.rs"

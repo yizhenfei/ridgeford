@@ -91,6 +91,10 @@ pub struct StrategyTelemetry {
     pub beta_obs_days: [usize; 4],
     pub sum_net_exp_est: f64,
     pub total_beta_obs_days: usize,
+    pub target_beta_days: usize,
+    pub target_beta_sat_days: usize,
+    pub sum_eff_hedge_ratio: f64,
+    pub sum_net_beta_total_est: f64,
     pub peak_margin_util: f64,
     pub sum_margin_util: f64,
     // IF 跳变诊断（保留兼容）
@@ -140,6 +144,10 @@ impl Default for StrategyTelemetry {
             beta_obs_days: [0; 4],
             sum_net_exp_est: 0.0,
             total_beta_obs_days: 0,
+            target_beta_days: 0,
+            target_beta_sat_days: 0,
+            sum_eff_hedge_ratio: 0.0,
+            sum_net_beta_total_est: 0.0,
             peak_margin_util: 0.0,
             sum_margin_util: 0.0,
             prev_if_active: false,
@@ -237,6 +245,24 @@ impl StrategyTelemetry {
             self.sum_margin_util += mu;
             if mu > self.peak_margin_util {
                 self.peak_margin_util = mu;
+            }
+        }
+    }
+
+    pub fn record_target_beta_day(
+        &mut self,
+        eff_h: Option<f64>,
+        saturated: bool,
+        net_beta_total_est: Option<f64>,
+    ) {
+        if let Some(h) = eff_h {
+            self.target_beta_days += 1;
+            self.sum_eff_hedge_ratio += h;
+            if saturated {
+                self.target_beta_sat_days += 1;
+            }
+            if let Some(nb) = net_beta_total_est {
+                self.sum_net_beta_total_est += nb;
             }
         }
     }
@@ -520,6 +546,17 @@ impl StrategyTelemetry {
                 mean_b[2],
                 mean_b[3]
             ));
+            if self.target_beta_days > 0 {
+                let td = self.target_beta_days as f64;
+                ctx.info(&format!(
+                    "v2_target_net_beta: days={}, mean_eff_h={:.2}%, sat_days={} ({:.1}%), mean_net_beta_total_est={:.3}",
+                    self.target_beta_days,
+                    (self.sum_eff_hedge_ratio / td) * 100.0,
+                    self.target_beta_sat_days,
+                    (self.target_beta_sat_days as f64 / td) * 100.0,
+                    self.sum_net_beta_total_est / td
+                ));
+            }
         }
 
         let mean_td = |i: usize| -> f64 {
