@@ -5,10 +5,9 @@
 - **独立工作区 / 分支**：设计文档 PR #1（`d4b8ae5`）与项目级反代理对冲结论 PR #2（`0c77fd0`）均已合入 `main`
 - **合规边界与并发保护**：
   - 严守 `docs/research-discipline.md` 铁律一（零手写因子）与铁律二（**全文零截断日后具体定量指标、零留出段 Run ID、零截断日后市场行情描述**，全部实证锚点严格限定在 `2018-01-02 ~ 2024-12-31` 样本内）；
-  - 本次 V3 独立 worktree 与并发活跃分支 `research/gp-fingerprint-p2`（主目录 `/data/projects/ridgeford`）物理隔离，零互相改写；
   - 既有历史研究课题：`Study 22`（`ridgeford_csi300_air_v1`）保持只读；`Study 24`（`ridgeford_abs_v2`）已正式归档（`status = completed`）；`Study 26`、`Study 27` 维持 `Segment 2` 锁定状态不动；**`Study 28`（`ridgeford_abs_v3`）** 已完成治理收口（`holdout_policy = frozen_last_fold`，`F#66242` `accepted`）。
 - **关联资产**：
-  - V1 规格快照：[study-v1-spec.md](../study-v1-spec.md)
+  - V1 规格快照：[study-v1-spec.md](../archive/v1/study-v1-spec.md)
   - 研究核心纪律：[research-discipline.md](../research-discipline.md)
   - 反代理对冲正式结论：[proxy-hedging-research-conclusion.md](../proxy-hedging-research-conclusion.md)
   - 冻结参数快照：[v3_cm3_50_frozen.json](../../configs/strategies/v3_cm3_50_frozen.json)
@@ -89,7 +88,7 @@ flowchart TD
     P1["Phase 1｜零改码精准度消融矩阵\n复用 ridgeford_abs_v2_4fut build=59\n锁定 F#66242 / h=50% / 80:20 / B_other=0%\n依次隔离：R1展期 → CM2 → CM3 → CM4 → Beta收缩 → 死区"]
     G1{"精准度瓶颈判定\n组合回归滞后 / 桶<5断崖 /\n非Actual-MV偏差 / 整手量化误差?"}
     P2["Phase 2｜条件触发深度升级\n新建 strategies/ridgeford_abs_v3/\n1) 个股自底向上 EWMA 收缩 Beta\n2) Actual-MV 实际持仓市值定额\n3) 整手量化残余误差控制与 PR#254 闭环"]
-    END["冻结决策与验收闭环\nRT 8/8 + FG-11 平坦高原 + PR#254 闭合\n提交 PM/主人审批，决定是否推进 V3 Seg2"]
+    END["冻结决策与验收闭环\nRT 8/8 + FG-11 平坦高原 + PR#254 闭合\n提交 PM / 投委会审批，决定是否推进 V3 Seg2"]
 
     P0 --> P1 --> G1
     G1 -->|"存在显著可修误差"| P2 --> END
@@ -125,7 +124,7 @@ flowchart TD
 
 ### 3.3 Phase 2（条件触发）：`strategies/ridgeford_abs_v3/` 深度精准度升级
 
-仅当 Phase 1 评测表明仍存在**结构性、可通过算法修复的显著残余误差**时，在 `/data/projects/ridgeford-v3` 复制迁建新目录 `strategies/ridgeford_abs_v3/`（保持 `ridgeford_abs_hedged` 与 `ridgeford_abs_v2_4fut` 只读不动），聚焦以下 3 项精准度升级：
+仅当 Phase 1 评测表明仍存在**结构性、可通过算法修复的显著残余误差**时，在独立工作区中复制迁建新目录 `strategies/ridgeford_abs_v3/`（保持 `ridgeford_abs_hedged` 与 `ridgeford_abs_v2_4fut` 只读不动），聚焦以下 3 项精准度升级：
 
 1. **升级 1｜个股自底向上 EWMA 收缩 Beta 聚合（Bottom-Up Stock-Level EWMA Beta）**
    - **现状缺陷**：现有 `estimate_single_bucket_beta` 对桶内组合做历史静态权重回测回归，存在两处失真：① 5 日错峰换仓造成篮子成分漂移与历史收益率失配（回归滞后）；② 桶内持股数 `< 5` 只或权重 `< 3%` 时硬回退 `β = 1.0`，产生跳变断崖。
@@ -190,7 +189,7 @@ flowchart TD
 - [x] **既有课题收尾**：`Study 24`（`ridgeford_abs_v2`）已执行 `qsuite study update 24 --status completed` 正式归档。
 - [x] **文档与反代理结论入库**：V3 设计文档（PR #1，`d4b8ae5`）与项目级反代理对冲结论（PR #2，`0c77fd0`）均已合入 `main`。
 - [x] **跨课题信号采纳与治理口径定版**：`F#66242` 已在 `Study 28` 完成 `Segment 1` 评测（`eval_id = 1169521`）并标记为 `accepted`；`Study 28` 正式定版采用 `holdout_policy = frozen_last_fold`，避免跨课题重建 `FS#67` 引入新因子漂移。
-- [x] **策略演进定版与参数快照沉淀**：V3 单变量对冲精准度演进确认成功，零拟合 `CM3 50%`（`BT#2696`，复用 `ridgeford_abs_v2_4fut build=59`）已固化至 [v3_cm3_50_frozen.json](../../configs/strategies/v3_cm3_50_frozen.json)；严守铁律二，仓库不记录任何留出段表现或 Run ID。
+- [x] **策略演进定版与参数快照沉淀**：V3 单变量对冲精准度演进正式定版，零拟合 `CM3 50%`（`BT#2696`，复用 `ridgeford_abs_v2_4fut build=59`）已固化至 [v3_cm3_50_frozen.json](../../configs/strategies/v3_cm3_50_frozen.json)；严守铁律二，仓库不记录任何留出段表现或 Run ID。
 
 ---
 

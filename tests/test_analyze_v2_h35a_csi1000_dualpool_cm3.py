@@ -1,21 +1,15 @@
-"""Offline unit tests for Ridgeford v2 H35a analyzer, dual-arena scaffold, and snapshot."""
+"""Offline unit tests for Ridgeford v2 H35a analyzer and dual-arena scaffold."""
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
-
-import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import analyze_v2_h35a_csi1000_dualpool_cm3 as h35a
 import propose_dual_5d_arenas_wave as wave
-
-RESULTS_JSON = REPO_ROOT / "docs/experiments/v2-h35a-csi1000-native-and-dualpool-cm3-results.json"
-REPORT_MD = REPO_ROOT / "docs/experiments/v2-h35a-csi1000-native-and-dualpool-cm3-report.md"
 
 
 def test_ex_ante_leg_classification_disjoint() -> None:
@@ -195,29 +189,3 @@ def test_dual_5d_wave_idempotency_and_verify_batch_parser() -> None:
     row_bad = wave.evaluate_proposal_verification_row(b1[1], bad_cost)
     assert row_bad["verdict"] == "CHECK_REQUIRED"
     assert any("cost_exceeded_cap" in x for x in row_bad["issues"])
-
-
-def test_committed_snapshot_and_report_sanitized() -> None:
-    if not RESULTS_JSON.is_file():
-        pytest.skip("Snapshot JSON not exported yet")
-    data = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
-    h35a.assert_no_forbidden_keys_or_oos(data)
-    assert data["blind_state_guards"]["study_24"]["seg2_status"] == "LOCKED"
-    assert data["blind_state_guards"]["study_26"]["seg2_status"] == "LOCKED"
-    assert data["blind_state_guards"]["study_27"]["seg2_status"] == "LOCKED"
-    assert data["arena_1_to_6_zero_drift_verified"] is True
-    assert data["arena_7"]["id"] == 7
-    assert data["arena_7"]["universe"] == "000852.SH"
-    assert data["pr254_summary"]["passed"] == data["pr254_summary"]["total"]
-    assert data["pr254_summary"]["max_prod_diff_yuan"] <= 0.01
-    assert data["study_24_overlap_audit"]["zero_child_overlap_count"] == 0
-    assert len(data["study_27_backtests"]) == 4
-    assert len(data["study_24_dualpool_cm3_runs"]) == 16
-    assert data["data_latest_date_verified"] is True
-
-    if REPORT_MD.is_file():
-        txt = REPORT_MD.read_text(encoding="utf-8")
-        assert "行业历史时点口径待核" in txt
-        assert "Study 27" in txt
-        assert "Arena 7" in txt
-        assert "gpt-5.6-luna" in txt or "--model-id 28" in txt

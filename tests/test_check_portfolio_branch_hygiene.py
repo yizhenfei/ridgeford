@@ -92,7 +92,9 @@ PRESET_DEFINITIONS = {
         "- BT#2331: 14.48% / 11.80% / 1.091\n"
     )
     for rel in hy.DESIGN_MANUALS:
-        (base_dir / rel).write_text(valid_doc, encoding="utf-8")
+        p = base_dir / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(valid_doc, encoding="utf-8")
 
 
 def _seed_minimal_g6_strategies(base_dir: Path) -> None:
@@ -456,7 +458,7 @@ def test_live_repository_passes_all_7_hygiene_gates() -> None:
     # Portfolio-feature-branch-only pre-merge diff assertions (not applicable on consolidated main)
     is_consolidated_or_main = (
         report["gates"]["G7"]["total_files"] == 0
-        or (ROOT / "docs" / "roadmap" / "v2-research-progress-and-next-plan.md").exists()
+        or (ROOT / "docs" / "archive" / "v2" / "v2-research-progress-and-next-plan.md").exists()
     )
     if not is_consolidated_or_main:
         assert report["overall_status"] == "PASS", json.dumps(

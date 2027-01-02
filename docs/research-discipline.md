@@ -1,7 +1,7 @@
 # Ridgeford（岭渡）量化研究核心纪律（Research Discipline）
 
-- **版本**：v2.1（2026-12-26 精修：将「铁律二」细化为清晰的两层边界——严禁样本外具体指标与截断日后市场实况入库，同时允许并鼓励剥离时间、数字与事件后的时间无关机制性复盘原则与架构注意事项入库）
-- **适用范围**：Ridgeford 全仓库所有代际课题（含已封存的一代基线 Study `22` 及新一代 v2 独立课题）与全部研究员 / 自动化 Agent
+- **版本**：v3.0（2027-01-02 V4 封版对齐：覆盖 `Study 22 / 24 / 26 / 27 / 28 / 29` 全代际；修复因子集 `round_trip_cost_bps` 防双扣规则；补充 `frozen_last_fold` 定版模式与 V4 风格纯度筛选口径；明确仓库仅记录「演进定版」标签、不记录终验胜负裁决）
+- **适用范围**：Ridgeford 全仓库所有代际课题（含已归档 `Study 22 / 24`、已定版 `Study 28 / 29`、平行活跃 `Study 26 / 27` 及后续新课题）与全部研究员 / 自动化 Agent
 
 本文档固化岭渡基金「防前视偏差、防未来信息污染、防过拟合、真实交易成本、可审计复现」的硬性研究红线。任何阶段的因子研发、组合建模、策略迭代、文档撰写与代码提交均须无条件遵守。
 
@@ -19,7 +19,9 @@
 2. **QSuite 平台因果滚动正交因子集筛选**：通过 `qsuite factor-set create --spec` 在 Study 当前已解锁样本段内执行因果滚动窗口筛选，强制开启：
    - `"exclude_sources": ["manual"]`（彻底排除全部人工手写因子）；
    - `"max_discovery_end_date": "2024-12-31"` 与 `rolling.watermark_mode = "segment_end"`（严格发现水印防火墙，零透支截断期后信息）；
-   - `"exact_orthogonal": true` 与 `"round_trip_cost_bps": 35.0`（扣费净收益与精确正交去冗余）。
+   - `"exact_orthogonal": true` 与防双重扣费费率口径：
+     - **原生启用 `fee_bps = 15.0` 的课题**（`Study 24 / 26 / 27 / 29` 及后续新课题）：**必须省略 `round_trip_cost_bps` 或显式置 `0.0`**，严禁再填 `35.0`（否则将在已扣 `30 bps RT` 的净收益上叠加再扣，触发等效 `65 bps RT` 双重扣费）；
+     - 仅历史 `fee_bps = 0.0` 课题（已封存 `Study 22`）曾在筛选层以 `"round_trip_cost_bps": 35.0` 补偿交易成本。
 
 ### 1.3 能力缺口处置原则
 当现有自动化挖掘靶场或因子集筛选条件无法满足特定研究方向（例如：缺少按底层字段族系设置配额、缺少 `sector_size` 且 `<= 2024-12-31` 的自动化 LLM 靶场、缺少组合层部分波动率正交化能力等）时：
@@ -41,7 +43,7 @@
 ### 2.2 第一层边界：严禁写入仓库 / 推送 GitHub 的内容（Zero-Tolerance Prohibition）
 以下全部内容，**一律严禁写入 `ridgeford` 仓库的任何代码、文档、脚本、配置文件、注释或 Git 提交信息（commit message），严禁推送至 GitHub 远端（含任何公开或私有分支）**：
 
-1. **样本外具体定量指标与运行记录**：任何课题（含历史存量课题、一代 Study `22` 及未来 v2+ 课题）在截断日（`> 2024-12-31`）之后的样本外（Holdout / Segment 2）具体指标与运行标识，包括但不限于 CAGR、Sharpe、MaxDD、Calmar、IR、RankIC、胜率、超额收益、换手率、Run ID、分年/分月收益率、回撤区间及终验通过/否决裁决；
+1. **样本外具体定量指标、运行记录与终验裁决**：任何课题（含历史存量课题、已归档 `Study 22 / 24`、已定版 `Study 28 / 29`、平行活跃 `Study 26 / 27` 及后续新课题）在截断日（`> 2024-12-31`）之后的样本外（Holdout / Segment 2）具体指标与运行标识，包括但不限于 CAGR、Sharpe、MaxDD、Calmar、IR、RankIC、胜率、超额收益、换手率、Run ID、分年/分月收益率、回撤区间及终验通过/否决裁决（仓库追踪文档仅使用「演进定版」等中性状态标签，不记录留出段胜负裁决）；
 2. **截断日后的具体年份/季度/市场走势**：任何截断日（`2024-12-31`）之后的真实市场指数涨跌幅、具体年份或季度的行情强弱、板块/风格轮动事件、基差实况、微观流动性冲击或事后市场复盘；
 3. **面向样本外片段的参数拟合与定向补丁**：任何试图针对留出段走势回溯调整参数阈值、筛选窗口、对冲比例或特化规则的设计与代码改动。
 
@@ -93,17 +95,21 @@ git diff --cached | rg -n '(2025|2026|holdout|OOS|Seg2|Segment 2|样本外|留�
 
 ## 3. 样本内外严格隔离与课题生命周期红线（Segment 2 锁定）
 
-- **研发边界**：每个正式研究课题（一代已封存基线 Study `22` 及新一代独立 v2 课题）的全部因子筛选、特征合成、组合训练、超参消融与策略风控调试，严格限定在 **Segment 1（`2018-01-02 ~ 2024-12-31`）** 内完成。
-- **留出段锁定**：**Segment 2（`2025-01-02 ~ 最新`）** 保持严格 **`LOCKED`（`unlocked_at = null`）**，严禁通过 CLI 或任何方式尝试提前解锁、偷看或推进（`study advance`）。
+- **研发边界**：每个正式研究课题的全部因子筛选、特征合成、组合训练、超参消融与策略风控调试，严格限定在 **Segment 1（`2018-01-02 ~ 2024-12-31`）** 内完成。
+- **留出段锁定**：**Segment 2（`2025-01-02 ~ 最新`）** 在研发阶段保持严格 **`LOCKED`（`unlocked_at = null`）**，严禁通过 CLI 或任何方式尝试提前解锁、偷看或推进（`study advance`）。
+- **续滚策略口径**：正式课题按研究目标选择 `rolling_continuation`（如 V4 `Study 29` 等需滚动因子集与模型因果续滚的课题）或 `frozen_last_fold`（如 V3 `Study 28` 等跨课题严格锁定既定冻结信号的课题）。
 - **一次性终验与逻辑封存**：仅在最终阶段冻结全部因子集、模型与策略参数并经人工审批后，由负责人在 QSuite Web 控制台一次性手动推进 Segment 2 完成终验审计；**一旦某课题完成留出终验，该课题即视为逻辑封存（只读历史对照基线），严禁继续向其执行任何 QSuite 写操作**，下一代迭代必须新建零污染独立 Study。
-- **阶段核验**：每个活跃研究里程碑开始前与结束提交前，必须执行 `qsuite study show --study <id> --json` 留存核验快照，确认 `current_segment_seq == 1`、`holdout_policy == "rolling_continuation"`、`ignore_discovery_watermark == false` 且 Segment 2 `unlocked_at == null`。
+- **阶段核验**：每个活跃研究里程碑开始前与结束提交前，必须执行 `qsuite study show --study <id> --json` 留存核验快照，确认 `current_segment_seq == 1`、`holdout_policy` 与课题契约一致（`rolling_continuation` 或 `frozen_last_fold`）、`ignore_discovery_watermark == false` 且 Segment 2 `unlocked_at == null`。
 
 ---
 
 ## 4. 发现水印与中性化口径红线
 
 - **严格发现水印**：全部正式课题强制持久化 `ignore_discovery_watermark = false`，且所有因果滚动因子集 spec 显式声明 `"max_discovery_end_date": "2024-12-31"` 与 `rolling.watermark_mode = "segment_end"`，杜绝截断日后发现的因子泄漏进历史研发段。
-- **中性化口径与平台兼容性**：一代 Study `22` 持久化 `neutralize = sector_size`（行业 + 市值双重中性化）；v2 课题继续拒绝全风格硬清零中性化，坚持 `sector_size` + 组合层温和部分波动率正交化（$\lambda_v \in \{0.50, 0.75\}$，目标 `|corr_vol| <= 0.25`）。在 `qsuited` 修复 `eval.rs` lowercase serde 缺陷前，因子集 spec JSON 中**显式省略 `neutralize` 字段**以自动继承所在 Study 配置，且**不调用**已知返回 HTTP 404 的 `qsuite factor-set accept`。
+- **中性化与风格平衡演进口径**：
+  - 全系列课题维持 `sector_size`（行业 + 市值双重中性化；凡依赖底层申万行业分类的结果均统一标注**「行业历史时点口径待核」**），并拒绝无节制的全风格硬清零中性化；
+  - V4（`Study 29`）定版采用「源头 `style_r2_total <= 20%` 纯度筛选 + 供给对称维度的事前双腿抵消（`size`）+ 单边偏斜维度的事后温和 `post_neutralize` 撇波动率（`strength = 0.65`, `lookback_days = 20`）」，将组合暴露控制在 `|corr_vol| <= 0.25`、`corr_size ≈ 0`；
+  - **历史 V1 平台兼容备注**（仅供追溯 `Study 22` 时期 spec，不再作为新课题通用阻塞项）：早期 `qsuited` 修复 `eval.rs` lowercase serde 缺陷前，因子集 spec 曾需省略 `neutralize` 字段；早期 `qsuite factor-set accept` 曾返回 HTTP 404，相关背景见归档文档 [study-v1-spec.md](archive/v1/study-v1-spec.md)。
 
 ---
 
