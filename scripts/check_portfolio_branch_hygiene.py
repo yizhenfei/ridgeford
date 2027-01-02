@@ -91,6 +91,7 @@ ALLOWED_NAMESPACE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^tests/(?:.*v2.*|.*portfolio.*|test_accept_qsuite_[a-z0-9_]+)\.py$"),
     re.compile(r"^docs/design/.+$"),
     re.compile(r"^docs/experiments/.+$"),
+    re.compile(r"^docs/archive/.+$"),
 )
 
 # Forbidden transient / cache / private artifact patterns for G3.
@@ -129,9 +130,9 @@ EXPECTED_CHAMPION_SPECS: dict[int, dict[str, Any]] = {
 }
 
 DESIGN_MANUALS: tuple[str, ...] = (
-    "docs/design/ridgeford-v2-portfolio-architecture.md",
-    "docs/design/ridgeford-v2-production-runbook.md",
-    "docs/design/ridgeford-v2-prefreeze-review-dossier.md",
+    "docs/archive/v2/ridgeford-v2-portfolio-architecture.md",
+    "docs/archive/v2/ridgeford-v2-production-runbook.md",
+    "docs/archive/v2/ridgeford-v2-prefreeze-review-dossier.md",
 )
 
 # Stale champion preset patterns that must not appear as the *current* champions preset.
@@ -974,7 +975,7 @@ def classify_merge_category(file_path: str) -> str:
         return "probe_strategy_prestudy"
     if file_path in PRODUCTION_CORE_SCRIPTS or file_path.startswith("tests/"):
         return "core_tools_and_tests"
-    if file_path.startswith("docs/design/"):
+    if file_path.startswith(("docs/design/", "docs/archive/")):
         return "architecture_and_ops_manuals"
     if file_path.startswith("docs/experiments/"):
         return "insample_experiment_ledgers"

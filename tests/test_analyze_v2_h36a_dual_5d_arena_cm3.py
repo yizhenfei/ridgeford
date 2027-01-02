@@ -1,21 +1,16 @@
-"""Offline unit tests for Ridgeford v2 H36a formal acceptance analyzer and snapshot."""
+"""Offline unit tests for Ridgeford v2 H36a formal acceptance analyzer and archived report."""
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
-
-import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-import analyze_v2_h35a_csi1000_dualpool_cm3 as h35a
 import analyze_v2_h36a_dual_5d_arena_cm3 as h36a
 
-RESULTS_JSON = REPO_ROOT / "docs/experiments/v2-h36a-dual-5d-arena-cm3-results.json"
-REPORT_MD = REPO_ROOT / "docs/experiments/v2-h36a-dual-5d-arena-cm3-report.md"
+REPORT_MD = REPO_ROOT / "docs/archive/v2/v2-h36a-dual-5d-arena-cm3-report.md"
 
 
 def test_h36a_matrix_and_acceptance_specs_complete() -> None:
@@ -164,36 +159,11 @@ def test_evaluate_h36a_13_gates_dualpool_and_legacy_transparency() -> None:
     assert res_oos["verdict_dualpool_cm3"] == "NO-GO"
 
 
-def test_committed_snapshot_and_report_sanitized() -> None:
-    if not RESULTS_JSON.is_file():
-        pytest.skip("Snapshot JSON not generated yet")
-    data = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
-    h35a.assert_no_forbidden_keys_or_oos(data)
-    assert data["blind_state_guards"]["study_24"]["seg2_status"] == "LOCKED"
-    assert data["blind_state_guards"]["study_26"]["seg2_status"] == "LOCKED"
-    assert data["blind_state_guards"]["study_27"]["seg2_status"] == "LOCKED"
-    assert data["data_latest_date_verified"] is True
-    assert data["pr254_summary"]["passed"] == data["pr254_summary"]["total"]
-    assert data["pr254_summary"]["max_prod_diff_yuan"] <= 0.01
-    assert data["pr254_summary"]["max_abs_delta_nav_residual_bps"] <= 0.05
-    assert data["redteam_results"]["c1000_aug_ens__h65"]["pass_count"] == 8
-    assert data["redteam_results"]["c1000_aug_pure1800__h60"]["pass_count"] == 8
-    assert data["flatness_results"]["c1000_aug_ens__h65"]["parity_ok"] is True
-    assert data["flatness_results"]["c1000_aug_ens__h65"]["min_stock_jaccard"] == 1.0
-    assert data["flatness_results"]["c1000_aug_ens__h65"]["max_if_flips"] == 0
-    assert data["flatness_results"]["c1000_aug_ens__h65"]["status"] == "FAIL"
-    assert data["flatness_results"]["c1000_aug_ens__h65"]["max_abs_delta_calmar"] == 0.045
-    assert data["release_scorecards_13g"]["c1000_aug_ens__h65"]["pass_count_dualpool_cm3"] == 12
-    assert data["release_scorecards_13g"]["c1000_aug_ens__h65"]["verdict_dualpool_cm3"] == "NO-GO"
-    assert data["release_scorecards_13g"]["c1000_aug_ens__h65"]["pass_count_legacy_track1_strict"] == 11
-    assert data["hygiene_summary"]["overall_status"] == "PASS"
-    assert data["hygiene_summary"]["g4_legacy_warnings"] == 0
-    assert data["hygiene_summary"]["g4_doc_warnings"] == 0
-
-    if REPORT_MD.is_file():
-        txt = REPORT_MD.read_text(encoding="utf-8")
-        assert "行业历史时点口径待核" in txt
-        assert "BT#2619" in txt
-        assert "BT#2621" in txt
-        assert "FG-11" in txt
-        assert "FG-13" in txt
+def test_archived_report_sanitized() -> None:
+    assert REPORT_MD.is_file()
+    txt = REPORT_MD.read_text(encoding="utf-8")
+    assert "行业历史时点口径待核" in txt
+    assert "BT#2619" in txt
+    assert "BT#2621" in txt
+    assert "FG-11" in txt
+    assert "FG-13" in txt

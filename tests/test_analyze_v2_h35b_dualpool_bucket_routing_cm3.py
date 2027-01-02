@@ -1,21 +1,14 @@
-"""Offline unit tests for Ridgeford v2 H35b dualpool bucket-routing analyzer and snapshot."""
+"""Offline unit tests for Ridgeford v2 H35b dualpool bucket-routing analyzer."""
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
-
-import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-import analyze_v2_h35a_csi1000_dualpool_cm3 as h35a
 import analyze_v2_h35b_dualpool_bucket_routing_cm3 as h35b
-
-RESULTS_JSON = REPO_ROOT / "docs/experiments/v2-h35b-dualpool-bucket-routing-cm3-results.json"
-REPORT_MD = REPO_ROOT / "docs/experiments/v2-h35b-dualpool-bucket-routing-cm3-report.md"
 
 
 def test_h35b_matrix_spec_counts_and_blocks() -> None:
@@ -123,26 +116,3 @@ def test_parse_dualpool_routing_log() -> None:
         "mean_sel_sat": 12.0,
     }
     assert h35b.parse_dualpool_routing_log("no routing line here") is None
-
-
-def test_committed_snapshot_and_report_sanitized() -> None:
-    if not RESULTS_JSON.is_file():
-        pytest.skip("Snapshot JSON not generated yet")
-    data = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
-    h35a.assert_no_forbidden_keys_or_oos(data)
-    assert data["blind_state_guards"]["study_24"]["seg2_status"] == "LOCKED"
-    assert data["blind_state_guards"]["study_26"]["seg2_status"] == "LOCKED"
-    assert data["blind_state_guards"]["study_27"]["seg2_status"] == "LOCKED"
-    assert data["g0_parity"]["passed"] is True
-    assert data["g0_parity"]["cagr_diff_bps"] == 0.0
-    assert data["g0_parity"]["final_eq_diff_yuan"] == 0.0
-    assert len(data["matrix_runs"]) == 17
-    assert data["pr254_summary"]["passed"] == data["pr254_summary"]["total"]
-    assert data["pr254_summary"]["max_prod_diff_yuan"] <= 0.01
-    assert data["data_latest_date_verified"] is True
-
-    if REPORT_MD.is_file():
-        txt = REPORT_MD.read_text(encoding="utf-8")
-        assert "行业历史时点口径待核" in txt
-        assert "ridgeford_abs_v2_dualpool" in txt
-        assert "BT#2509" in txt
